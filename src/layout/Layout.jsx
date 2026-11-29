@@ -1,14 +1,64 @@
-import { Outlet } from "react-router";
-
+import { NavLink, Outlet } from "react-router";
 import Navbar from "./Navbar";
 
 export default function Layout() {
   return (
-    <>
-      <Navbar />
-      <main>
-        <Outlet />
-      </main>
-    </>
+    <div className="app-shell">
+      <aside className="sidebar">
+        <NavLink className="sidebar-brand" to="/">
+          <span className="brand-mark">B</span>
+          <span>BlockQuest</span>
+        </NavLink>
+
+        <nav className="primary-nav" aria-label="Main navigation">
+          <NavLink
+            to="/"
+            end
+            className={({ isActive }) =>
+              `nav-link ${isActive ? "selected" : ""}`
+            }
+          >
+            <span>📚</span>
+            <span>Learn</span>
+          </NavLink>
+
+          <div className="nav-link nav-link--soon" aria-disabled="true">
+            <span>⚔️</span>
+            <span>Challenges</span>
+            <small>Next</small>
+          </div>
+
+          <div className="nav-link nav-link--soon" aria-disabled="true">
+            <span>🎯</span>
+            <span>Practice</span>
+            <small>Next</small>
+          </div>
+
+          <div className="nav-link nav-link--soon" aria-disabled="true">
+            <span>📈</span>
+            <span>Progress</span>
+            <small>Next</small>
+          </div>
+
+          <div className="nav-link nav-link--soon" aria-disabled="true">
+            <span>👤</span>
+            <span>Profile</span>
+            <small>Next</small>
+          </div>
+        </nav>
+
+        <div className="sidebar-note">
+          <strong>Every expert starts with one block.</strong>
+          <p>Keep your learning quest moving.</p>
+        </div>
+      </aside>
+
+      <div className="main-column">
+        <Navbar />
+        <main className="page-content">
+          <Outlet />
+        </main>
+      </div>
+    </div>
   );
 }

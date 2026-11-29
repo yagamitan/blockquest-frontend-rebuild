@@ -62,9 +62,20 @@ export default function LessonList() {
     : 0;
 
   return (
-    <main className="lesson-page">
-      <h1 className="page-title">BlockQuest</h1>
-      <p className="page-subtitle">Choose a lesson to begin learning.</p>
+    <section className="lesson-page">
+      <div className="welcome-banner">
+        <div>
+          <h1 className="page-title">BlockQuest</h1>
+          <p className="page-subtitle">
+            Pick a lesson and build your crypto knowledge one block at a time.
+          </p>
+        </div>
+        <img
+          className="welcome-banner__mascot"
+          src="/images/blockquest-mascot.png"
+          alt="BlockQuest mascot"
+        />
+      </div>
 
       <section className="course-progress">
         <h2>Course progress</h2>
@@ -90,22 +101,34 @@ export default function LessonList() {
       {error && <p role="alert">{error}</p>}
 
       <ul className="lesson-list">
-        {lessons.map((lesson) => (
+        {lessons.map((lesson, index) => (
           <li className="lesson-card" key={lesson.id}>
+            <p className="lesson-step">Lesson {index + 1}</p>
             <h2>
               <Link to={`/lessons/${lesson.id}`}>{lesson.title}</Link>
             </h2>
-            <p>{lesson.category}</p>
-            <p>{lesson.summary}</p>
+            <p className="lesson-category">{lesson.category}</p>
+            <p className="lesson-summary">{lesson.summary}</p>
             {progress.some(
               (item) => item.lesson_id === lesson.id && item.completed,
-            ) && <p>✅️ Completed</p>}
+            ) && (
+              <p className="lesson-status lesson-status--completed">
+                ✅️ Completed
+              </p>
+            )}
             {progress.some(
               (item) => item.lesson_id === lesson.id && !item.completed,
-            ) && <p>🟡 In progress</p>}
+            ) && (
+              <p className="lesson-status lesson-status--in-progress">
+                🟡 In progress
+              </p>
+            )}
+            <Link className="lesson-card__action" to={`/lessons/${lesson.id}`}>
+              Open lesson <span aria-hidden="true">→</span>
+            </Link>
           </li>
         ))}
       </ul>
-    </main>
+    </section>
   );
 }

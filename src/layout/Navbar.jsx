@@ -7,7 +7,7 @@ export default function Navbar() {
   return (
     <header id="navbar">
       <NavLink id="brand" to="/">
-        <p>BlockQuest</p>
+        <p>YOUR LEARNING QUEST</p>
       </NavLink>
       <nav>
         {token ? (
