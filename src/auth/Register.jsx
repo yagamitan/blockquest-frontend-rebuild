@@ -11,7 +11,7 @@ export default function Register() {
   const [error, setError] = useState(null);
 
   const onRegister = async (formData) => {
-    const username = formData.get("username");
+    const username = formData.get("username").trim();
     const password = formData.get("password");
     try {
       await register({ username, password });
@@ -27,11 +27,17 @@ export default function Register() {
       <form action={onRegister}>
         <label>
           Username
-          <input type="text" name="username" />
+          <input type="text" name="username" required autoComplete="username" />
         </label>
         <label>
           Password
-          <input type="password" name="password" required />
+          <input
+            type="password"
+            name="password"
+            required
+            minLength={8}
+            autoComplete="new-password"
+          />
         </label>
         <button>Register</button>
         {error && <output>{error}</output>}

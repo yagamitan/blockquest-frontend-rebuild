@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
 
 const API = import.meta.env.VITE_API;
 
@@ -8,7 +8,11 @@ export function AuthProvider({ children }) {
   const [token, setToken] = useState(sessionStorage.getItem("token"));
 
   useEffect(() => {
-    if (token) sessionStorage.setItem("token", token);
+    if (token) {
+      sessionStorage.setItem("token", token);
+    } else {
+      sessionStorage.removeItem("token");
+    }
   }, [token]);
 
   const register = async (credentials) => {
@@ -33,10 +37,10 @@ export function AuthProvider({ children }) {
     setToken(result);
   };
 
-  const logout = () => {
+  const logout = useCallback(() => {
     setToken(null);
     sessionStorage.removeItem("token");
-  };
+  }, []);
 
   const value = { token, register, login, logout };
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

@@ -1,8 +1,150 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { useAuth } from "../auth/AuthContext";
-import { Link, useParams } from "react-router";
+import { Link, useParams, useSearchParams } from "react-router";
 
 const API = import.meta.env.VITE_API;
+
+const lessonComics = {
+  0: [
+    {
+      src: "/images/lessons/crypto-lesson-01-scene-01.png",
+      alt: "Sean asks Mr. B whether paying by phone is cryptocurrency.",
+    },
+    {
+      src: "/images/lessons/crypto-lesson-01-scene-02.png",
+      alt: "Sean asks whether arcade game gems are cryptocurrency, and Mr. B explains that the arcade controls their ledger.",
+    },
+  ],
+  1: [
+    {
+      src: "/images/lessons/crypto-lesson-01-scene-03-v2.png",
+      alt: "Sean asks who records a bank transfer as Mr. B points to one bank ledger.",
+    },
+    {
+      src: "/images/lessons/crypto-lesson-01-scene-04.png",
+      alt: "Sean and Mr. B explore a neon network observatory where many computers check a shared ledger.",
+    },
+  ],
+  2: [
+    {
+      src: "/images/lessons/crypto-lesson-01-scene-05.png",
+      alt: "Sean reaches toward a crypto asset beside linked blockchain records as Mr. B explains their different roles.",
+    },
+    {
+      src: "/images/lessons/crypto-lesson-01-scene-06.png",
+      alt: "Sean and Mr. B visit a private records archive that uses linked data without a public crypto asset.",
+    },
+  ],
+  3: [
+    {
+      src: "/images/lessons/crypto-lesson-01-scene-07.png",
+      alt: "Mr. B introduces Nori, the network scout, as they inspect a public ledger together.",
+    },
+    {
+      src: "/images/lessons/crypto-lesson-01-scene-08.png",
+      alt: "Nori, Sean, and Mr. B compare visibility, participation, and shared control from above a holographic clue table.",
+    },
+  ],
+  4: [
+    {
+      src: "/images/lessons/crypto-lesson-01-scene-09.png",
+      alt: "Sean asks whether ETH is Ethereum's native coin as Mr. B points to the network core.",
+    },
+    {
+      src: "/images/lessons/crypto-lesson-01-scene-10.png",
+      alt: "Sean and Mr. B look at tokens issued by smart contracts on an existing network.",
+    },
+  ],
+  5: [
+    {
+      src: "/images/lessons/crypto-lesson-01-scene-11.png",
+      alt: "Sean, Mr. B, and Nori compare game gems at the cafe table after cake and coffee.",
+    },
+    {
+      src: "/images/lessons/crypto-lesson-01-scene-12.png",
+      alt: "Sean, Mr. B, and Nori inspect a public transaction record in an old records archive.",
+    },
+  ],
+  6: [
+    {
+      src: "/images/lessons/crypto-lesson-01-scene-13.png",
+      alt: "The team discusses how a public ledger can reveal transaction history at a rainy train station.",
+    },
+    {
+      src: "/images/lessons/crypto-lesson-01-scene-14.png",
+      alt: "Mr. B explains that an accurate record does not guarantee a safe or valuable deal.",
+    },
+  ],
+  7: [
+    {
+      src: "/images/lessons/crypto-lesson-01-scene-15.png",
+      alt: "Sean, Mr. B, and Nori review ledger, blockchain, coin, and token clues in a rooftop greenhouse.",
+    },
+    {
+      src: "/images/lessons/crypto-lesson-01-scene-16.png",
+      alt: "Sean, Mr. B, and Nori celebrate clearing the first quest as Mr. B guards his cake.",
+    },
+    {
+      src: "/images/lessons/crypto-lesson-01-scene-17.png",
+      alt: "A dramatic manga-style teaser points the team toward the next quest: how a blockchain works.",
+    },
+  ],
+};
+
+const loadingGifs = {
+  0: "/images/lessons/blockquest-loading-motion.gif",
+  1: "/images/lessons/blockquest-loading-page-2.gif",
+  3: "/images/lessons/blockquest-loading-page-4.gif",
+  5: "/images/lessons/blockquest-loading-page-6.gif",
+};
+
+const keyTermsByLesson = {
+  1: [
+    [
+      { term: "Digital payment", meaning: "A payment sent electronically. A bank may still control and record it." },
+      { term: "Cryptocurrency", meaning: "A digital asset whose transfers follow a crypto network's rules." },
+    ],
+    [
+      { term: "Ledger", meaning: "An organized record of payments, ownership, or other activity." },
+      { term: "Node", meaning: "A computer that runs network software and checks activity against its rules." },
+    ],
+    [
+      { term: "Blockchain", meaning: "A ledger that groups records into linked blocks." },
+      { term: "Hash", meaning: "A short digital fingerprint that helps reveal changes to data." },
+    ],
+    [
+      { term: "Public", meaning: "Records can be inspected, depending on the network's design." },
+      { term: "Permissionless", meaning: "People can try to participate by following the network's rules." },
+      { term: "Decentralized", meaning: "Control and decisions are shared across participants." },
+    ],
+    [
+      { term: "Native coin", meaning: "An asset built into a network's own protocol, such as ETH on Ethereum." },
+      { term: "Token", meaning: "An asset created on an existing network, often by a smart contract." },
+      { term: "Gas fee", meaning: "A fee paid to process an action on a network such as Ethereum." },
+    ],
+    [
+      { term: "Issuer", meaning: "A person, organization, or program that creates or distributes an asset." },
+      { term: "Transferability", meaning: "Whether an asset can move between users or beyond its original service." },
+    ],
+    [
+      { term: "Transparency", meaning: "How much network activity people can inspect." },
+      { term: "Confirmation time", meaning: "How long a transaction takes to be accepted under a network's rules." },
+      { term: "Irreversible", meaning: "A transaction may be difficult or impossible to undo after it is confirmed." },
+    ],
+  ],
+  2: [
+    [
+      { term: "Private key", meaning: "Secret information used to authorize transactions. Never share it." },
+      { term: "Node", meaning: "A computer that checks transactions using the network's rules." },
+      { term: "Transaction pool", meaning: "A waiting area for transactions before they enter a block." },
+    ],
+    [
+      { term: "Block producer", meaning: "A participant selected by network rules to propose a block." },
+      { term: "Proof of Work", meaning: "Bitcoin's method of choosing block producers through computational work." },
+      { term: "Proof of Stake", meaning: "A method that uses staked assets and validators to help check blocks." },
+    ],
+  ],
+};
 
 function renderInlineMarkdown(text) {
   const parts = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(https?:\/\/[^)]+\))/g);
@@ -26,82 +168,98 @@ function renderInlineMarkdown(text) {
 }
 
 function renderLessonContent(content) {
-  return content.split(/\n\n+/).map((block, index) => {
-    const [firstLine, ...remainingLines] = block.split("\n");
-    const heading = firstLine.startsWith("## ") ? firstLine.slice(3) : null;
-    const paragraph = heading
-      ? remainingLines.join(" ")
-      : block.replace(/\n/g, " ");
+  const [firstLine, ...remainingLines] = content.split("\n");
+  const heading = firstLine.startsWith("## ") ? firstLine.slice(3) : null;
+  const body = heading ? remainingLines.join("\n") : content;
+  const paragraphs = body
+    .split(/\n\n+/)
+    .map((paragraph) => paragraph.replace(/\n/g, " ").trim())
+    .filter(Boolean);
 
-    return (
-      <section key={index}>
-        {heading && <h2>{heading}</h2>}
-        {paragraph && <p>{renderInlineMarkdown(paragraph)}</p>}
-      </section>
-    );
-  });
+  return (
+    <section className="lesson-reading-card">
+      {heading && <h2>{heading}</h2>}
+      {paragraphs.map((paragraph, index) => (
+        <p key={index}>{renderInlineMarkdown(paragraph)}</p>
+      ))}
+    </section>
+  );
 }
 
 export default function LessonDetail() {
   const { id } = useParams();
+  const [searchParams] = useSearchParams();
   const [lesson, setLesson] = useState(null);
   const [error, setError] = useState("");
-  const [selectedOptions, setSelectedOptions] = useState({});
-  const { token } = useAuth();
-  const [quizResult, setQuizResult] = useState(null);
-  const [quizError, setQuizError] = useState("");
+  const { token, logout } = useAuth();
+  const [sectionIndex, setSectionIndex] = useState(0);
+  const [accessChecked, setAccessChecked] = useState(false);
+  const [lockedBy, setLockedBy] = useState(null);
+  const reviewMode = searchParams.get("review") === "1";
+  const reviewScore = searchParams.get("score");
+  const reviewTotal = searchParams.get("total");
 
   useEffect(() => {
+    const controller = new AbortController();
+    setLesson(null);
+    setError("");
+    setSectionIndex(0);
+    setAccessChecked(false);
+    setLockedBy(null);
+
     async function loadLesson() {
       try {
-        const response = await fetch(`${API}/lessons/${id}`);
+        const [response, courseResponse, progressResponse] = await Promise.all([
+          fetch(`${API}/lessons/${id}`, { signal: controller.signal }),
+          fetch(`${API}/lessons`, { signal: controller.signal }),
+          token
+            ? fetch(`${API}/lessons/progress`, {
+                headers: { Authorization: `Bearer ${token}` },
+                signal: controller.signal,
+              })
+            : Promise.resolve(null),
+        ]);
 
         if (!response.ok) {
           throw new Error("Could not load this lesson.");
         }
+        if (!courseResponse.ok) {
+          throw new Error("Could not check chapter access.");
+        }
+        if (progressResponse && !progressResponse.ok) {
+          if (progressResponse.status === 401) {
+            logout();
+            throw new Error("Log in again to check your lesson progress.");
+          }
+          throw new Error("Could not check lesson progress.");
+        }
 
-        const data = await response.json();
+        const [data, course, progress] = await Promise.all([
+          response.json(),
+          courseResponse.json(),
+          progressResponse ? progressResponse.json() : Promise.resolve([]),
+        ]);
+        const courseIndex = course.findIndex((item) => item.id === data.id);
+        const completedIds = new Set(
+          progress.filter((item) => item.completed).map((item) => item.lesson_id),
+        );
+        const firstIncompleteLesson = course
+          .slice(0, courseIndex)
+          .find((item) => !completedIds.has(item.id));
+
+        setLockedBy(firstIncompleteLesson || null);
         setLesson(data);
+        setSectionIndex(0);
       } catch (error) {
-        setError(error.message);
+        if (error.name !== "AbortError") setError(error.message);
+      } finally {
+        setAccessChecked(true);
       }
     }
 
     loadLesson();
-  }, [id]);
-
-  async function handleSubmit() {
-    setQuizError("");
-    setQuizResult(null);
-
-    if (lesson.questions.some((question) => !selectedOptions[question.id])) {
-      setQuizError("Please answer every question first.");
-      return;
-    }
-    try {
-      const response = await fetch(`${API}/lessons/${id}/quiz`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({
-          answers: lesson.questions.map((question) => ({
-            questionId: question.id,
-            selectedOption: selectedOptions[question.id],
-          })),
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error(await response.text());
-      }
-      const result = await response.json();
-      setQuizResult(result);
-    } catch (error) {
-      setQuizError(error.message);
-    }
-  }
+    return () => controller.abort();
+  }, [id, token, logout]);
 
   if (error) {
     return <p role="alert">{error}</p>;
@@ -111,105 +269,160 @@ export default function LessonDetail() {
     return <p>Loading lesson...</p>;
   }
 
+  if (!accessChecked) {
+    return <p>Checking chapter access...</p>;
+  }
+
+  if (lockedBy) {
+    return (
+      <article className="lesson-detail-page">
+        <section className="exam-notice exam-notice--locked">
+          <p className="quiz-kicker">CHAPTER LOCKED</p>
+          <h1>Clear the previous exam first</h1>
+          <p>Pass “{lockedBy.title}” to unlock this chapter.</p>
+          <Link className="lesson-card__action" to={`/lessons/${lockedBy.id}`}>
+            Review previous chapter <span aria-hidden="true">→</span>
+          </Link>
+        </section>
+      </article>
+    );
+  }
+
+  const lessonSections = lesson.content
+    .split("\n## ")
+    .map((section, index) => (index === 0 ? section : `## ${section}`))
+    .filter((section) => section.trim());
+  const isLastSection = sectionIndex === lessonSections.length - 1;
+  const comicScenes =
+    lesson.id === 1
+      ? isLastSection
+        ? lessonComics[7]
+        : lessonComics[sectionIndex]
+      : null;
+  const showComic = Boolean(comicScenes);
+  const endingScene = isLastSection && lesson.id === 1 ? lessonComics[7][2] : null;
+  const comicScenesToShow = endingScene
+    ? comicScenes.slice(0, -1)
+    : comicScenes;
+  const pageKeyTerms = keyTermsByLesson[lesson.lesson_order]?.[sectionIndex] ?? [];
+
   return (
-    <main className="lesson-detail-page">
+    <article className="lesson-detail-page">
       <p>
         <Link className="back-to-lessons" to="/">
           Back to lessons
         </Link>
       </p>
-      <p className="lesson-category">{lesson.category}</p>
-      <h1>{lesson.title}</h1>
-      <p className="lesson-summary">{lesson.summary}</p>
-      <div className="lesson-content">
-        {renderLessonContent(lesson.content)}
-      </div>
-
-      {lesson.questions?.length > 0 && (
-        <section className="quick-check">
-          <h2>Quick check</h2>
-          {lesson.questions.map((question) => (
-            <fieldset key={question.id}>
-              <legend>{question.prompt}</legend>
-
-              {[
-                ["A", question.option_a],
-                ["B", question.option_b],
-                ["C", question.option_c],
-              ].map(([option, text]) => (
-                <label key={option}>
-                  <input
-                    type="radio"
-                    name={`question-${question.id}`}
-                    value={option}
-                    checked={selectedOptions[question.id] === option}
-                    onChange={(event) => {
-                      setQuizResult(null);
-                      setQuizError("");
-                      setSelectedOptions({
-                        ...selectedOptions,
-                        [question.id]: event.target.value,
-                      });
-                    }}
-                  />{" "}
-                  {text}
-                </label>
-              ))}
-            </fieldset>
-          ))}
-          <button type="button" onClick={handleSubmit}>
-            Check answers
-          </button>
-
-          {quizError && <p role="alert">{quizError}</p>}
-
-          {quizResult && (
-            <div className="quiz-results" role="status" aria-live="polite">
-              <p>
-                Your score: {quizResult.score} / {quizResult.total}
-              </p>
-              {quizResult.completed ? (
-                <p className="quiz-win">
-                  🎉 Level cleared! Your crypto brain just powered up.
-                </p>
-              ) : (
-                <p className="quiz-retry">
-                  🧩 Not quite—check the clues and take another shot!
-                </p>
-              )}
-
-              {quizResult.results.map((result, index) => {
-                const question = lesson.questions.find(
-                  (item) => item.id === result.questionId,
-                );
-                const correctAnswer = {
-                  A: question.option_a,
-                  B: question.option_b,
-                  C: question.option_c,
-                }[result.correctOption];
-
-                return (
-                  <p
-                    key={result.questionId}
-                    className={
-                      result.correct ? "answer-correct" : "answer-incorrect"
-                    }
-                  >
-                    Question {index + 1}:{" "}
-                    {result.correct ? "Correct" : "Not quite"} —{" "}
-                    {result.explanation}
-                    {!result.correct && (
-                      <span className="correct-answer">
-                        Correct answer: {correctAnswer}
-                      </span>
-                    )}
-                  </p>
-                );
-              })}
-            </div>
-          )}
-        </section>
+      <header className="lesson-intro">
+        <p className="lesson-category">{lesson.category}</p>
+        <h1>{lesson.title}</h1>
+        <p className="lesson-summary">{lesson.summary}</p>
+      </header>
+      {reviewMode && sectionIndex === 0 && (
+        <p className="review-banner" role="status">
+          Review the full lesson before trying again. Last score: {reviewScore} / {reviewTotal}.
+        </p>
       )}
-    </main>
+      <div className="lesson-step-header">
+        <p className="lesson-step-count">
+          Section {sectionIndex + 1} of {lessonSections.length}
+        </p>
+      </div>
+      <progress
+        className="lesson-step-progress"
+        value={sectionIndex + 1}
+        max={lessonSections.length}
+      />
+      <div
+        className={
+          showComic
+            ? `lesson-comic-layout${endingScene ? " lesson-comic-layout--ending" : ""}`
+            : undefined
+        }
+      >
+        <div className="lesson-content">
+          {renderLessonContent(lessonSections[sectionIndex])}
+          {pageKeyTerms.length > 0 && (
+            <aside className="lesson-key-terms" aria-label="Key terms for this page">
+              <p className="lesson-key-terms__title">KEY TERMS</p>
+              <dl>
+                {pageKeyTerms.map(({ term, meaning }) => (
+                  <div className="lesson-key-terms__item" key={term}>
+                    <dt>{term}</dt>
+                    <dd>{meaning}</dd>
+                  </div>
+                ))}
+              </dl>
+            </aside>
+          )}
+          <div className="lesson-navigation">
+            <button
+              type="button"
+              className="lesson-nav-button lesson-nav-button--back"
+              onClick={() => setSectionIndex((current) => current - 1)}
+              disabled={sectionIndex === 0}
+            >
+              <span aria-hidden="true">←</span> Back
+            </button>
+            <span className="lesson-navigation-hint">One block at a time</span>
+            {!isLastSection && (
+              <button
+                type="button"
+                className="lesson-nav-button lesson-nav-button--next"
+                onClick={() => setSectionIndex((current) => current + 1)}
+              >
+                Continue quest <span aria-hidden="true">→</span>
+              </button>
+            )}
+          </div>
+        </div>
+        <div className="lesson-scene-sequence">
+          {showComic && (
+            <aside className="lesson-comic" aria-label="Connected comic scenes">
+              {comicScenesToShow.map((scene, index) => (
+                <Fragment key={scene.src}>
+                  <img src={scene.src} alt={scene.alt} />
+                  {lesson.id === 1 && sectionIndex < 7 && index === 0 && (
+                    <div className="lesson-comic-interstitial">
+                      <img
+                        className="lesson-comic-interstitial-image"
+                        src={loadingGifs[sectionIndex % 2 === 0 ? 0 : sectionIndex]}
+                        alt="Loading the next lesson scene."
+                      />
+                    </div>
+                  )}
+                </Fragment>
+              ))}
+            </aside>
+          )}
+          {isLastSection && (
+            <section className="exam-launch" aria-label="Start the final exam">
+              <div className="exam-launch__copy">
+                <p className="quiz-kicker">FINAL GATE · CHAPTER CHECKPOINT</p>
+                <h2>One last checkpoint before the next chapter.</h2>
+                <p>
+                  Answer all 10 questions. Get at least 6 right to pass and unlock the next chapter. Score lower, and Mr. B sends you back to review before your next try.
+                </p>
+              </div>
+              <div className="exam-launch__action">
+                <div className="exam-launch__pass-mark" aria-label="Passing requirement">
+                  <span>PASS REQUIREMENT</span>
+                  <strong>At least 6 correct answers</strong>
+                  <span>out of 10 questions</span>
+                </div>
+                <Link className="exam-launch__button" to={`/lessons/${id}/exam`}>
+                  Take the final exam <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </section>
+          )}
+          {endingScene && (
+            <section className="lesson-ending-card" aria-label="Next lesson preview">
+              <img src={endingScene.src} alt={endingScene.alt} />
+            </section>
+          )}
+        </div>
+      </div>
+    </article>
   );
 }

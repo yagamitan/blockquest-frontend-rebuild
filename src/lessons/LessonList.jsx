@@ -5,7 +5,7 @@ import { useAuth } from "../auth/AuthContext";
 const API = import.meta.env.VITE_API;
 
 export default function LessonList() {
-  const { token } = useAuth();
+  const { token, logout } = useAuth();
   const [progress, setProgress] = useState([]);
   const [lessons, setLessons] = useState([]);
   const [error, setError] = useState("");
@@ -42,6 +42,11 @@ export default function LessonList() {
         });
 
         if (!response.ok) {
+          if (response.status === 401) {
+            logout();
+            setError("Your session expired. Log in again to save progress.");
+            return;
+          }
           throw new Error("Could not load learning progress.");
         }
         const data = await response.json();
@@ -51,15 +56,24 @@ export default function LessonList() {
       }
     }
     loadProgress();
-  }, [token]);
+  }, [token, logout]);
 
+  const progressByLessonId = new Map(
+    progress.map((item) => [item.lesson_id, item.completed]),
+  );
   const completedCount = lessons.filter((lesson) =>
-    progress.some((item) => item.lesson_id === lesson.id && item.completed),
+    progressByLessonId.get(lesson.id),
   ).length;
 
   const progressPercent = lessons.length
     ? Math.round((completedCount / lessons.length) * 100)
     : 0;
+
+  function isLessonUnlocked(index) {
+    return index === 0 || lessons
+      .slice(0, index)
+      .every((lesson) => progressByLessonId.get(lesson.id));
+  }
 
   return (
     <section className="lesson-page">
@@ -67,13 +81,17 @@ export default function LessonList() {
         <div>
           <h1 className="page-title">BlockQuest</h1>
           <p className="page-subtitle">
-            Pick a lesson and build your crypto knowledge one block at a time.
+            Welcome aboard, new recruit!
+          </p>
+          <p className="welcome-banner__dialogue">
+            <strong>Mr. B:</strong> I&apos;m your blockchain guide. I&apos;ll explain the
+            blocks; you keep your private keys away from strangers. Deal?
           </p>
         </div>
         <img
-          className="welcome-banner__mascot"
-          src="/images/blockquest-mascot.png"
-          alt="BlockQuest mascot"
+          className="welcome-banner__mr-b"
+          src="/images/mr-b.png"
+          alt="Mr. B, your blockchain guide"
         />
       </div>
 
@@ -102,30 +120,40 @@ export default function LessonList() {
 
       <ul className="lesson-list">
         {lessons.map((lesson, index) => (
-          <li className="lesson-card" key={lesson.id}>
+          <li
+            className={`lesson-card${isLessonUnlocked(index) ? "" : " lesson-card--locked"}`}
+            key={lesson.id}
+          >
             <p className="lesson-step">Lesson {index + 1}</p>
             <h2>
-              <Link to={`/lessons/${lesson.id}`}>{lesson.title}</Link>
+              {isLessonUnlocked(index) ? (
+                <Link to={`/lessons/${lesson.id}`}>{lesson.title}</Link>
+              ) : (
+                <span>{lesson.title}</span>
+              )}
             </h2>
             <p className="lesson-category">{lesson.category}</p>
             <p className="lesson-summary">{lesson.summary}</p>
-            {progress.some(
-              (item) => item.lesson_id === lesson.id && item.completed,
-            ) && (
+            {progressByLessonId.get(lesson.id) && (
               <p className="lesson-status lesson-status--completed">
                 ✅️ Completed
               </p>
             )}
-            {progress.some(
-              (item) => item.lesson_id === lesson.id && !item.completed,
-            ) && (
+            {progressByLessonId.has(lesson.id) &&
+              !progressByLessonId.get(lesson.id) && (
               <p className="lesson-status lesson-status--in-progress">
                 🟡 In progress
               </p>
             )}
-            <Link className="lesson-card__action" to={`/lessons/${lesson.id}`}>
-              Open lesson <span aria-hidden="true">→</span>
-            </Link>
+            {isLessonUnlocked(index) ? (
+              <Link className="lesson-card__action" to={`/lessons/${lesson.id}`}>
+                Open lesson <span aria-hidden="true">→</span>
+              </Link>
+            ) : (
+              <p className="lesson-status lesson-status--locked">
+                🔒 Pass the previous lesson exam to unlock this chapter.
+              </p>
+            )}
           </li>
         ))}
       </ul>

@@ -35,12 +35,6 @@ export default function Layout() {
           </div>
 
           <div className="nav-link nav-link--soon" aria-disabled="true">
-            <span>📈</span>
-            <span>Progress</span>
-            <small>Next</small>
-          </div>
-
-          <div className="nav-link nav-link--soon" aria-disabled="true">
             <span>👤</span>
             <span>Profile</span>
             <small>Next</small>

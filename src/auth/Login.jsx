@@ -27,11 +27,16 @@ export default function Login() {
       <form action={onLogin}>
         <label>
           Username
-          <input type="username" name="username" required />
+          <input type="text" name="username" required autoComplete="username" />
         </label>
         <label>
           Password
-          <input type="password" name="password" required />
+          <input
+            type="password"
+            name="password"
+            required
+            autoComplete="current-password"
+          />
         </label>
         <button>Login</button>
         {error && <output>{error}</output>}
