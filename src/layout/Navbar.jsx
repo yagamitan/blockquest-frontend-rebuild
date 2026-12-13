@@ -11,7 +11,13 @@ export default function Navbar() {
       </NavLink>
       <nav>
         {token ? (
-          <button onClick={logout}>Log out</button>
+          <>
+            <span className="player-rank">
+              <span aria-hidden="true">🧭</span>
+              Explorer
+            </span>
+            <button onClick={logout}>Log out</button>
+          </>
         ) : (
           <>
             <NavLink to="/login">Log in</NavLink>

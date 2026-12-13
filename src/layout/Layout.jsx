@@ -25,19 +25,25 @@ export default function Layout() {
           <div className="nav-link nav-link--soon" aria-disabled="true">
             <span>⚔️</span>
             <span>Challenges</span>
-            <small>Next</small>
+            <small>Coming soon</small>
           </div>
 
           <div className="nav-link nav-link--soon" aria-disabled="true">
             <span>🎯</span>
             <span>Practice</span>
-            <small>Next</small>
+            <small>Coming soon</small>
+          </div>
+
+          <div className="nav-link nav-link--soon" aria-disabled="true">
+            <span>🏁</span>
+            <span>Quests</span>
+            <small>Coming soon</small>
           </div>
 
           <div className="nav-link nav-link--soon" aria-disabled="true">
             <span>👤</span>
             <span>Profile</span>
-            <small>Next</small>
+            <small>Coming soon</small>
           </div>
         </nav>
 

@@ -4,6 +4,45 @@ import { useAuth } from "../auth/AuthContext";
 
 const API = import.meta.env.VITE_API;
 
+const electiveRoutes = [
+  {
+    icon: "₿",
+    title: "Bitcoin",
+    description:
+      "Explore Bitcoin, proof of work, mining, and how the network records transactions.",
+  },
+  {
+    icon: "◆",
+    title: "Ethereum & Smart Contracts",
+    description:
+      "Learn how Ethereum works and how smart contracts power tokens and apps.",
+  },
+  {
+    icon: "🔐",
+    title: "Wallets & Safety",
+    description:
+      "Understand public and private keys, hot and cold wallets, and common crypto scams.",
+  },
+  {
+    icon: "📊",
+    title: "Tokenomics & Market Data",
+    description:
+      "Learn about circulating supply, total supply, and market capitalization.",
+  },
+  {
+    icon: "📈",
+    title: "Trading & Technical Analysis",
+    description:
+      "Explore exchanges, charts, spot trading, and risk management.",
+  },
+  {
+    icon: "🌐",
+    title: "Networks & Ecosystems",
+    description:
+      "Compare blockchain networks, including Solana, Avalanche, and Layer 2s.",
+  },
+];
+
 export default function LessonList() {
   const { token, logout } = useAuth();
   const [progress, setProgress] = useState([]);
@@ -76,9 +115,10 @@ export default function LessonList() {
   }
 
   return (
-    <section className="lesson-page">
+    <section className="lesson-page lesson-home">
       <div className="welcome-banner">
         <div>
+          <p className="welcome-banner__eyebrow">YOUR FIRST CRYPTO QUEST</p>
           <h1 className="page-title">BlockQuest</h1>
           <p className="page-subtitle">
             Welcome aboard, new recruit!
@@ -96,10 +136,10 @@ export default function LessonList() {
       </div>
 
       <section className="course-progress">
-        <h2>Course progress</h2>
-        <p>
-          {completedCount} of {lessons.length} lessons completed
-        </p>
+        <div className="course-progress__summary">
+          <h2>Course progress</h2>
+          <p>{completedCount} of {lessons.length} lessons completed</p>
+        </div>
         <div
           className="course-progress__track"
           role="progressbar"
@@ -113,50 +153,87 @@ export default function LessonList() {
             style={{ width: `${progressPercent}%` }}
           />
         </div>
-        <p>{progressPercent}% complete</p>
+        <p className="course-progress__percent">
+          {progressPercent}% complete
+        </p>
       </section>
 
       {error && <p role="alert">{error}</p>}
 
-      <ul className="lesson-list">
-        {lessons.map((lesson, index) => (
-          <li
-            className={`lesson-card${isLessonUnlocked(index) ? "" : " lesson-card--locked"}`}
-            key={lesson.id}
-          >
-            <p className="lesson-step">Lesson {index + 1}</p>
-            <h2>
-              {isLessonUnlocked(index) ? (
-                <Link to={`/lessons/${lesson.id}`}>{lesson.title}</Link>
-              ) : (
-                <span>{lesson.title}</span>
+      <section className="course-section">
+        <div className="course-section__intro">
+          <h2>Main Quest</h2>
+          <p>Build your blockchain foundations one lesson at a time.</p>
+        </div>
+
+        <ul className="lesson-list">
+          {lessons.map((lesson, index) => (
+            <li
+              className={`lesson-card${isLessonUnlocked(index) ? "" : " lesson-card--locked"}`}
+              key={lesson.id}
+            >
+              <p className="lesson-step">Lesson {index + 1}</p>
+              <h2>
+                {isLessonUnlocked(index) ? (
+                  <Link to={`/lessons/${lesson.id}`}>{lesson.title}</Link>
+                ) : (
+                  <span>{lesson.title}</span>
+                )}
+              </h2>
+              <p className="lesson-category">{lesson.category}</p>
+              <p className="lesson-summary">{lesson.summary}</p>
+              {progressByLessonId.get(lesson.id) && (
+                <p className="lesson-status lesson-status--completed">
+                  ✅️ Completed
+                </p>
               )}
-            </h2>
-            <p className="lesson-category">{lesson.category}</p>
-            <p className="lesson-summary">{lesson.summary}</p>
-            {progressByLessonId.get(lesson.id) && (
-              <p className="lesson-status lesson-status--completed">
-                ✅️ Completed
-              </p>
-            )}
-            {progressByLessonId.has(lesson.id) &&
-              !progressByLessonId.get(lesson.id) && (
-              <p className="lesson-status lesson-status--in-progress">
-                🟡 In progress
-              </p>
-            )}
-            {isLessonUnlocked(index) ? (
-              <Link className="lesson-card__action" to={`/lessons/${lesson.id}`}>
-                Open lesson <span aria-hidden="true">→</span>
-              </Link>
-            ) : (
-              <p className="lesson-status lesson-status--locked">
-                🔒 Pass the previous lesson exam to unlock this chapter.
-              </p>
-            )}
-          </li>
-        ))}
-      </ul>
+              {progressByLessonId.has(lesson.id) &&
+                !progressByLessonId.get(lesson.id) && (
+                  <p className="lesson-status lesson-status--in-progress">
+                    🟡 In progress
+                  </p>
+                )}
+              {isLessonUnlocked(index) &&
+                !progressByLessonId.has(lesson.id) && (
+                  <p className="lesson-status lesson-status--ready">
+                    ✨ Ready to start
+                  </p>
+                )}
+              {isLessonUnlocked(index) ? (
+                <Link className="lesson-card__action" to={`/lessons/${lesson.id}`}>
+                  Open lesson <span aria-hidden="true">→</span>
+                </Link>
+              ) : (
+                <p className="lesson-status lesson-status--locked">
+                  🔒 Pass the previous lesson exam to unlock this chapter.
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="course-section">
+        <div className="course-section__intro">
+          <h2>Side Quests</h2>
+          <p>Explore more crypto topics and discover new learning paths.</p>
+        </div>
+
+        <div className="route-grid">
+          {electiveRoutes.map((route) => (
+            <article className="route-card" key={route.title}>
+              <h3>
+                <span className="route-card__icon" aria-hidden="true">
+                  {route.icon}
+                </span>
+                {route.title}
+              </h3>
+              <p>{route.description}</p>
+              <p className="route-card__hint">🔒 Coming soon</p>
+            </article>
+          ))}
+        </div>
+      </section>
     </section>
   );
 }
