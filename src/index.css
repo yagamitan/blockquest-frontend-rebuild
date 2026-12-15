@@ -52,11 +52,6 @@
   margin: 0;
 }
 
-.lesson-nav-button--top {
-  padding: 0.6rem 1rem;
-  border-radius: 0.85rem;
-}
-
 .lesson-step-progress {
   width: 100%;
   margin-bottom: 1.25rem;
@@ -403,48 +398,12 @@
   line-height: 1.2;
 }
 
-.route-card__icon {
-  display: inline-flex;
-  width: 3rem;
-  height: 3rem;
-  flex: 0 0 3rem;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #cfe3e5;
-  border-radius: 0.7rem;
-  background: #e8f5f2;
-  font-size: 1.45rem;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 85%),
-    0 4px 10px rgb(15 23 42 / 10%);
-}
-
 .route-card__content {
   display: flex;
   flex: 1;
   flex-direction: column;
   align-self: stretch;
   min-width: 0;
-}
-
-.route-card:nth-child(3n + 2) .route-card__icon {
-  border-color: #d8d5f5;
-  background: #f0efff;
-}
-
-.route-card:nth-child(3n) .route-card__icon {
-  border-color: #f0d9aa;
-  background: #fff6e3;
-}
-
-.route-card:first-child .route-card__icon {
-  border-color: #f6cf9b;
-  background: #fff2df;
-  color: #f7931a;
-}
-
-.route-card:nth-child(2) .route-card__icon {
-  color: #627eea;
 }
 
 .route-card__content > p:not(.route-card__hint) {
@@ -1291,14 +1250,6 @@ body {
   font-weight: 800;
 }
 
-.answer-correct {
-  color: #047857;
-}
-
-.answer-incorrect {
-  color: #b91c1c;
-}
-
 .quiz-results--retry {
   border-color: #edd49b;
   background: linear-gradient(145deg, #fffaf0, #fff);
@@ -1401,13 +1352,6 @@ body {
   border-color: #f59e0b;
   background: #fef3c7;
   color: #92400e;
-}
-
-.correct-answer {
-  display: block;
-  margin-top: 0.4rem;
-  color: #047857;
-  font-weight: 700;
 }
 
 .app-shell {
@@ -1810,20 +1754,6 @@ body {
   margin-bottom: 0;
 }
 
-.exam-notice__badge {
-  display: grid;
-  width: 4.5rem;
-  height: 4.5rem;
-  flex: 0 0 4.5rem;
-  place-items: center;
-  border: 3px solid #f2b84b;
-  border-radius: 50%;
-  background: #fff8e6;
-  color: #8a5400;
-  font-size: 1.15rem;
-  font-weight: 900;
-}
-
 .exam-notice--locked {
   display: block;
   max-width: 760px;
@@ -2053,10 +1983,6 @@ body {
   margin-top: 1.25rem;
 }
 
-.quick-check--lesson-ending {
-  margin-top: 0.75rem;
-}
-
 .lesson-comic {
   grid-area: comic;
   align-self: start;
@@ -2071,14 +1997,6 @@ body {
   border-radius: 0.75rem;
   background: #fff7e8;
   box-shadow: 0 10px 24px rgb(15 23 42 / 14%);
-}
-
-.lesson-panel-label {
-  margin: 0 0 0.8rem;
-  color: #0f766e;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
 }
 
 .lesson-comic img {
@@ -2144,17 +2062,6 @@ body {
 .lesson-home .route-card__scene--tokenomics { background-position: left bottom; }
 .lesson-home .route-card__scene--trading { background-position: center bottom; }
 .lesson-home .route-card__scene--networks { background-position: right bottom; }
-
-.lesson-home .route-card__icon {
-  width: 3.6rem;
-  height: 3.6rem;
-  flex-basis: 3.6rem;
-  border-radius: 50%;
-  font-size: 1.8rem;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 85%),
-    0 5px 12px rgb(15 23 42 / 12%);
-}
 
 .sidebar {
   background:
