@@ -6,8 +6,11 @@ export default function Layout() {
     <div className="app-shell">
       <aside className="sidebar">
         <NavLink className="sidebar-brand" to="/">
-          <span className="brand-mark">B</span>
-          <span>BlockQuest</span>
+          <img
+            className="brand-logo"
+            src="/images/blockquest-logo.gif"
+            alt="BlockQuest"
+          />
         </NavLink>
 
         <nav className="primary-nav" aria-label="Main navigation">
@@ -21,6 +24,8 @@ export default function Layout() {
             <span>📚</span>
             <span>Learn</span>
           </NavLink>
+
+          <div className="nav-divider" aria-hidden="true" />
 
           <div className="nav-link nav-link--soon" aria-disabled="true">
             <span>⚔️</span>
@@ -52,6 +57,8 @@ export default function Layout() {
             <small>Coming soon</small>
           </div>
         </nav>
+
+        <div className="sidebar-landmark" aria-hidden="true" />
 
         <div className="sidebar-note">
           <strong>Every expert starts with one block.</strong>
