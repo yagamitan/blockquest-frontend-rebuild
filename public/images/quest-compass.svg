@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe19a" />
+      <stop offset=".5" stop-color="#c78a32" />
+      <stop offset="1" stop-color="#805522" />
+    </linearGradient>
+    <radialGradient id="glass">
+      <stop offset="0" stop-color="#fffdf4" />
+      <stop offset="1" stop-color="#f4e7c7" />
+    </radialGradient>
+  </defs>
+
+  <circle cx="60" cy="60" r="55" fill="#153044" stroke="url(#brass)" stroke-width="7" />
+  <circle cx="60" cy="60" r="46" fill="url(#glass)" stroke="#f4d48c" stroke-width="2" />
+  <circle cx="60" cy="60" r="39" fill="none" stroke="#0f766e" stroke-opacity=".45" stroke-width="1.5" />
+
+  <g stroke="#8a6535" stroke-width="2" stroke-linecap="round">
+    <path d="M60 17v7" />
+    <path d="M60 17v7" transform="rotate(45 60 60)" />
+    <path d="M60 17v7" transform="rotate(90 60 60)" />
+    <path d="M60 17v7" transform="rotate(135 60 60)" />
+    <path d="M60 17v7" transform="rotate(180 60 60)" />
+    <path d="M60 17v7" transform="rotate(225 60 60)" />
+    <path d="M60 17v7" transform="rotate(270 60 60)" />
+    <path d="M60 17v7" transform="rotate(315 60 60)" />
+  </g>
+
+  <text x="60" y="34" text-anchor="middle" fill="#805522" font-size="9" font-weight="bold">N</text>
+  <text x="86" y="63" text-anchor="middle" fill="#805522" font-size="8">E</text>
+  <text x="60" y="94" text-anchor="middle" fill="#805522" font-size="8">S</text>
+  <text x="34" y="63" text-anchor="middle" fill="#805522" font-size="8">W</text>
+
+  <path d="M60 37 68 60 60 55 52 60Z" fill="#c94f3d" stroke="#8f342b" stroke-width="1" />
+  <path d="M60 83 52 60 60 65 68 60Z" fill="#0f766e" stroke="#09534e" stroke-width="1" />
+  <circle cx="60" cy="60" r="5" fill="url(#brass)" stroke="#805522" stroke-width="1.5" />
+
+  <circle cx="32" cy="42" r="2" fill="#20b8a6" />
+  <circle cx="88" cy="42" r="2" fill="#20b8a6" />
+  <circle cx="32" cy="78" r="2" fill="#20b8a6" />
+  <circle cx="88" cy="78" r="2" fill="#20b8a6" />
+</svg>
