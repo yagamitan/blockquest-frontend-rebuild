@@ -1,4 +1,5 @@
 import { LocalText, useLanguage } from "../language/LanguageContext";
+import HomeLoadoutCard from "../players/HomeLoadoutCard";
 import WorldEntrance from "../players/WorldEntrance";
 import { Link } from "react-router";
 import { useEffect, useState } from "react";
@@ -232,6 +233,7 @@ export default function LessonList() {
             <span className="quest-map-panel__track"><span style={{ width: `${progressPercent}%` }} /></span>
             <p>{completedCount} of {lessons.length} lessons completed</p>
           </div>
+          <HomeLoadoutCard/>
           {nextLesson && <Link className="quest-guide__next" to={`/lessons/${nextLesson.id}`}><LocalText>Continue quest →</LocalText></Link>}
         </aside>
       </div>

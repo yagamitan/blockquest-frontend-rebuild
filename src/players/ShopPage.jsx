@@ -97,6 +97,7 @@ export default function ShopPage() {
           {filter === "owned" && !shop.owned.length && <p><LocalText>Your collection is empty. Explore the relics above.</LocalText></p>}
         </>}
       </>}
+      {token && <p><Link to="/world?tab=wardrobe"><LocalText>Manage your equipment vault →</LocalText></Link></p>}
       <GearMarket token={token} />
       <Link to="/"><LocalText>← Back to Main Quest</LocalText></Link>
     </section>

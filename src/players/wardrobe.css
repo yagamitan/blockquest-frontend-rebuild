@@ -1,0 +1,20 @@
+.wardrobe,.world-window{padding:20px;border:1px solid #547c87;border-radius:16px;background:linear-gradient(135deg,#102b38,#142137);color:#e6f3ef;margin:16px 0}
+.wardrobe-layout,.world-window__columns{display:grid;grid-template-columns:minmax(200px,.7fr) minmax(0,1.3fr);gap:20px}
+.wardrobe-stage{display:grid;place-items:center;align-content:center;background:radial-gradient(ellipse at 50% 65%,#236f75,#10212e 70%);border:1px solid #528a87;border-radius:14px}
+.wardrobe-stage svg{width:min(100%,320px);max-height:390px}
+.wardrobe-slots,.wardrobe-actions,.world-window form{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.wardrobe button,.world-window button{border:1px solid #58898e;border-radius:8px;background:#153b47;color:#e6f6f0;padding:8px 12px;cursor:pointer}
+.wardrobe button[aria-pressed=true]{border-color:#67e2c4;background:#205a59}
+.wardrobe button:disabled,.world-window button:disabled{opacity:.5;cursor:not-allowed}
+.wardrobe-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.wardrobe-items button{display:flex;align-items:center;gap:8px;text-align:left}
+.wardrobe-items .gear-illustration{width:50px;height:50px;object-fit:contain}.wardrobe-items small{display:block;color:#a8c8c9}
+.world-window__columns{grid-template-columns:1fr 2fr}
+.world-window ul{list-style:none;padding:0;margin:0}.world-window li{padding:8px 0;border-bottom:1px solid #42616b;overflow-wrap:anywhere}
+.world-window li p{margin:4px 0;white-space:pre-wrap}.world-window time{font-size:.72rem;color:#a5c0c5}
+.world-window__messages{max-height:280px;overflow:auto}.world-window input{flex:1;min-width:130px;padding:9px;border-radius:8px}
+.home-loadout{padding:12px;border:1px solid #70968c;border-radius:12px;background:linear-gradient(145deg,#123a43,#1a293d);color:#eaf7e9;margin-top:12px}
+.home-loadout svg{display:block;width:100%;height:150px}.home-loadout h3,.home-loadout p{margin:4px 0 8px}.home-loadout a{color:#94f0d4}
+@media(max-width:760px){.wardrobe-layout,.world-window__columns{grid-template-columns:1fr}}
+
+.world-gear-art .gear-illustration{width:100%;height:115px;object-fit:contain}

@@ -5,14 +5,17 @@ import VillageExplorer from "./VillageExplorer";
 import DuelHall from "./DuelHall";
 import "./village.css";
 import { useCallback, useEffect, useState } from "react";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
+import Wardrobe from "./Wardrobe";
+import WorldWindow from "./WorldWindow";
+import {GearPicture} from "./CompanionGear";
 import { useAuth } from "../auth/AuthContext";
 import ExplorerFigure from "./ExplorerFigure";
 import "./world-hall.css";
 
 const API=import.meta.env.VITE_API;
 const defaultAppearance={species:"human",presentation:"neutral",skin:"#d9a278",hair:"#302b42",style:"swept",build:"average"};
-const labels={head:"Head",body:"Body",legs:"Legs",feet:"Feet",focus:"Arcane focus",charm:"Charm"};
+const labels={head:"Head",body:"Body",legs:"Legs",feet:"Feet",focus:"Arcane focus",charm:"Charm",wings:"Wings",pet:"Pet",aura:"Aura"};
 const spellLabels={pulse:"Arcane pulse",skill:"Class skill",prism:"Prism Wave",guard:"Guard",restore:"Recovery packet"};
 const stories=[
   "Sean follows Mr. B through a harbor where each glowing block records a new arrival.",
@@ -73,10 +76,11 @@ export default function WorldHall({initialTab="world"}) {
   const {token}=useAuth();
   const {t}=useLanguage();
   const [data,setData]=useState(null), [draft,setDraft]=useState(null);
+  const [params,setParams]=useSearchParams();
   const [tab,setTab]=useState(initialTab), [filter,setFilter]=useState("all");
   const [message,setMessage]=useState(""), [busy,setBusy]=useState(false);
   const [error,setError]=useState("");
-  useEffect(()=>{setTab(initialTab);},[initialTab]);
+  useEffect(()=>{const requested=params.get("tab");setTab(["world","chronicle","forge","status","wardrobe","armory","window","arena","duels"].includes(requested)?requested:initialTab);},[initialTab,params]);
   const visit=useCallback(async place=>{
     if(!token) return;
     try {
@@ -135,8 +139,8 @@ export default function WorldHall({initialTab="world"}) {
       <p><LocalText>From Genesis Harbor to the Validator Citadel, explore the world behind the lessons.</LocalText></p>
     </header>
     <div className="world-tabs" aria-label="World sections">
-      {[["world","World map"],["chronicle","Story cards"],["forge","Character forge"],["armory","Armory"],["arena","Guardian trials"],["duels","Arena & rankings"]].map(([key,label])=>
-        <button key={key} aria-pressed={tab===key} onClick={()=>{setTab(key);setMessage("");setError("");}}>{t(label)}</button>)}
+      {[["world","World map"],["chronicle","Story cards"],["forge","Character forge"],["status","Explorer status"],["wardrobe","Equipment vault"],["armory","Armory"],["window","World window"],["arena","Guardian trials"],["duels","Arena & rankings"]].map(([key,label])=>
+        <button key={key} aria-pressed={tab===key} onClick={()=>{setTab(key);setParams({tab:key});setMessage("");setError("");}}>{t(label)}</button>)}
     </div>
     {!token && <div className="world-notice"><Link to="/login"><LocalText>Log in</LocalText></Link> to save your character and enter trials.</div>}
     {error && <p role="alert">{error} <button onClick={()=>reload().catch(e=>setError(e.message))}>{t("Reload")}</button></p>}
@@ -144,6 +148,10 @@ export default function WorldHall({initialTab="world"}) {
     {token && !data && !error && <p><LocalText>Loading your explorer...</LocalText></p>}
     {tab==="world" && (!token || data ? <VillageExplorer profile={profile}
       onVisit={visit} onSection={setTab}/> : <p><LocalText>Loading village...</LocalText></p>)}
+    {tab==="world" && <WorldWindow token={token}/>}
+    {tab==="window" && <WorldWindow token={token}/>}
+    {tab==="status" && (data ? <section className="world-panel"><h2>{t("Explorer status")}</h2><div className="figure-stage"><ExplorerFigure player={profile}/></div><p>Lv. {data.level} · HP {data.stats.hp} · Power {data.stats.power} · Armor {data.stats.armor}</p><p>{t(data.classes[profile.classKey].name)}</p><button onClick={()=>{setTab("wardrobe");setParams({tab:"wardrobe"});}}>{t("Manage equipment")}</button></section> : <Link to="/login">{t("Log in")}</Link>)}
+    {tab==="wardrobe" && (data ? <Wardrobe data={data} busy={busy} onSave={act}/> : <p><Link to="/login">{t("Log in")}</Link></p>)}
     {tab==="chronicle" && <ChronicleGame profile={profile}/>}
     {tab==="duels" && <DuelHall/>}
     {tab==="forge" && (data && draft ? <div className="forge-layout">
@@ -171,6 +179,7 @@ export default function WorldHall({initialTab="world"}) {
         <p>{t(data.classes[draft.classKey].skill)} · {draft.classKey==="warden"?t("Restores health on use"):draft.classKey==="mage"?t("Returns extra mana"):t("High spell power")}</p>
         <button disabled={busy} onClick={()=>act("customize",draft)}>{t("Save character")}</button>
         <p className="world-stats">HP {data.stats.hp} · Power {data.stats.power} · Armor {data.stats.armor}</p>
+        <button onClick={()=>{setTab("wardrobe");setParams({tab:"wardrobe"});}}>{t("Manage equipment")}</button>
       </div>
     </div> : <p><LocalText>Log in to customize your explorer.</LocalText></p>)}
     {tab==="armory" && (data ? <>
@@ -183,12 +192,12 @@ export default function WorldHall({initialTab="world"}) {
       <div className="world-tabs">{["all",...Object.keys(labels),"cards"].map(k=><button key={k} aria-pressed={filter===k} onClick={()=>setFilter(k)}>{t(labels[k] || k)}</button>)}</div>
       <div className="world-locations">
         {items.filter(g=>filter==="all" || filter===g.slot).map(g=><article key={g.key} className="world-location">
-          <img className="world-gear-art" src={"/images/gear/"+g.key+".webp"} alt={t(g.name)}/>
+          <div className="world-gear-art"><GearPicture item={g.key}/></div>
           <small>{t(g.rarity)} · {t(labels[g.slot])}</small><h3>{t(g.name)}</h3>
           <p>{["hp","power","armor"].filter(k=>g[k]).map(k=>"+"+g[k]+" "+k).join(" · ")}</p>
           {profile.equipped[g.slot]===g.key ? <span><LocalText>Equipped</LocalText></span> : profile.owned.includes(g.key)
             ? <button disabled={busy || active} onClick={()=>act("equip",g.key)}>{t("Equip")}</button>
-            : <button disabled={busy} onClick={()=>act("buy",g.key)}>{t("Buy")} · {g.cost} {t("coins")}</button>}
+            : <button disabled={busy} onClick={()=>act("buy",g.key)}>{t("Buy")} · {g.gems ? g.gems+" gems" : g.cost+" "+t("coins")}</button>}
         </article>)}
         {(filter==="all" || filter==="cards") && data.cards.map(c=><article key={c.key} className="world-location">
           <GearMark slot="card"/><small>{t("Ability card")}</small><h3>{t(c.name)}</h3><p>{t(c.description)}</p>

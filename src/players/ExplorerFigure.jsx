@@ -1,4 +1,5 @@
 import { useId } from "react";
+import AuraArt from "./AuraArt";
 import {Wings, Pet, premiumArt} from "./CompanionGear";
 import LegacyExplorerFigure from "./LegacyExplorerFigure";
 
@@ -18,7 +19,7 @@ export default function ExplorerFigure({player,className=""}) {
  const hi=Math.max(0,hairs.indexOf(a.hair)), ei=Math.max(0,eyes.indexOf(a.eyes));
  const hood=e.head==="apprentice-hood";
  const positions=painted ? {
-  head:hood?[91,27,140,153]:e.head==="fork-visor"?[112,103,96,29]:[95,29,130,69],
+  head:e.head==="pirate-hat"?[83,12,154,92]:e.head==="shinobi-visor"?[94,87,132,38]:hood?[91,27,140,153]:e.head==="fork-visor"?[112,103,96,29]:[95,29,130,69],
   body:[73,170,174,133], legs:[119,275,82,123], feet:[109,329,102,87],
   focus:e.focus==="genesis-crystal"?[244,204,47,64]:[230,178,30,151],
   charm:[146,191,28,39]
@@ -38,14 +39,16 @@ export default function ExplorerFigure({player,className=""}) {
   <defs><mask id={mask} maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="450">
    <rect width="320" height="450" fill="white"/>
    <ellipse cx="160" cy={painted?125:113} rx={painted?43:36} ry={painted?43:38} fill="black"/>
-  </mask><clipPath id={mask+"-body"}><path d={(headStyle<0?"M0 0 H320 V170 H0Z ":"")+(e.body?"M120 170 H200 L207 230 L200 280 H120 L113 230Z M0 280 H320 V450 H0Z":"M0 170 H320 V450 H0Z")}/></clipPath></defs>
+  </mask><clipPath id={mask+"-bare"}><rect width="320" height="383"/></clipPath><clipPath id={mask+"-body"}><path d={(headStyle<0?"M0 0 H320 V170 H0Z ":"")+(e.body?"M120 170 H200 L207 230 L200 280 H120 L113 230Z M0 280 H320 V450 H0Z":"M0 170 H320 V450 H0Z")}/></clipPath></defs>
+  {e.aura && <AuraArt item={e.aura}/>}
   <Wings item={e.wings}/>
   {painted ? <>
    <ellipse cx="160" cy="413" rx="55" ry="9" fill="#071624" opacity=".35"/>
-   <g clipPath={"url(#"+mask+"-body)"}>
+   <g clipPath={!e.feet?"url(#"+mask+"-bare)":undefined}><g clipPath={"url(#"+mask+"-body)"}>
     <image href={file("human-"+skinIndex+"-"+hi)} x="47" y="32" width="227.4" height="383.2" preserveAspectRatio="none"/>
     <image href={file("eyes-"+ei)} x="47" y="32" width="227.4" height="383.2" preserveAspectRatio="none"/>
-   </g>
+   </g></g>
+   {!e.feet && <g fill={a.skin || "#d9a278"} stroke="#795445" strokeWidth="1"><path d="M119 377 Q117 386 109 394 Q104 402 111 405 L133 404 Q139 401 137 394 L134 377Z"/><path d="M186 377 L183 395 Q181 402 188 404 L210 405 Q217 402 211 395 Q203 386 201 377Z"/></g>}
    {headStyle>=0 && <path d="M149 146 L171 146 L174 181 Q160 187 146 181Z"
      fill={a.species==="automaton"?"#576778":a.skin || "#d9a278"} stroke="#493b44" strokeWidth="1.2"/>}
    {headStyle>=0 && <g>

@@ -45,7 +45,7 @@ export default function GearMarket({ token }) {
     })}
     {preview&&<button onClick={()=>setPreview(null)}>{t("Close preview")}</button>}
    </div></div>
-   <div className="gear-filters">{["All","head","body","legs","feet","focus","charm","wings","pet","Owned"].map(s=>
+   <div className="gear-filters">{["All","head","body","legs","feet","focus","charm","wings","pet","aura","Owned"].map(s=>
     <button key={s} aria-pressed={filter===s} onClick={()=>setFilter(s)}>{t(s)}</button>)}</div>
    <div className="gear-grid">{data.gear.filter(g=>filter==="All"||g.slot===filter||(filter==="Owned"&&profile.owned.includes(g.key))).map(g=>{
     const owned=profile.owned.includes(g.key), equipped=profile.equipped[g.slot]===g.key;

@@ -6,3 +6,7 @@
 .companion-pet{animation:pet-float 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes pet-float{50%{transform:translateY(-7px) rotate(3deg)}}
 @media(prefers-reduced-motion:reduce){.companion-wing-l,.companion-wing-r,.companion-pet{animation:none}}
+
+.aura-spark{animation:aura-twinkle 2.5s ease-in-out infinite}
+@keyframes aura-twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.aura-spark{animation:none}}
