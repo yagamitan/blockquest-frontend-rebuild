@@ -1,0 +1,8 @@
+.companion-wings{filter:drop-shadow(0 0 5px #39d9ff75)}
+.companion-wing-l,.companion-wing-r{transform-box:view-box;transform-origin:160px 205px;animation-duration:2.8s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+.companion-wing-l{animation-name:wing-left}.companion-wing-r{animation-name:wing-right}
+@keyframes wing-left{50%{transform:rotate(5deg) scaleX(.96)}}
+@keyframes wing-right{50%{transform:rotate(-5deg) scaleX(.96)}}
+.companion-pet{animation:pet-float 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pet-float{50%{transform:translateY(-7px) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.companion-wing-l,.companion-wing-r,.companion-pet{animation:none}}

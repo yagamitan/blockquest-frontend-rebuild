@@ -12,3 +12,6 @@
 .gear-market button:disabled{opacity:.55;cursor:default}
 
 .gear-illustration{display:block;width:100%;height:150px;object-fit:contain;background:radial-gradient(ellipse,#28505d,transparent 70%)}
+
+.gem-wallet{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px;border:1px solid #8864c9;border-radius:14px;background:linear-gradient(120deg,#201943,#12374a);color:#f3eaff;margin:14px 0}
+.gem-wallet p{margin:4px 0;font-size:.9rem}.gem-wallet strong,.gear-gem{color:#c5a7ff}.gem-wallet small{opacity:.8}.gem-wallet button:disabled{opacity:.55;cursor:not-allowed}

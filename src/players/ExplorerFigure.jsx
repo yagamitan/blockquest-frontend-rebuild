@@ -1,10 +1,11 @@
 import { useId } from "react";
+import {Wings, Pet, premiumArt} from "./CompanionGear";
 import LegacyExplorerFigure from "./LegacyExplorerFigure";
 
 const skins=["#f3d2af","#d9a278","#a96f4f","#704735","#53362d"];
 const hairs=["#302b42","#75452f","#e5bd70","#e2e6ef","#5a72c7","#b85b91"];
 const eyes=["#44c9bd","#6389e8","#b47ae8","#e6ad47","#69af69"];
-const file=key=>"/images/wearables/"+key+".webp";
+const file=key=>premiumArt[key]?"/images/gear/"+premiumArt[key][0]+"."+(premiumArt[key][2]||"webp"):"/images/wearables/"+key+".webp";
 
 export default function ExplorerFigure({player,className=""}) {
  const mask=useId().replace(/:/g,"");
@@ -30,7 +31,7 @@ export default function ExplorerFigure({player,className=""}) {
  function layer(slot) {
   if(!e[slot])return null;
   const [x,y,width,height]=positions[slot];
-  return <image transform={slot==="focus"&&e.focus!=="genesis-crystal"?"rotate(12 245 265)":undefined} key={slot} href={file(e[slot])} x={x} y={y} width={width} height={height}
+  return <image style={premiumArt[e[slot]]?{filter:"hue-rotate("+premiumArt[e[slot]][1]+"deg)"}:undefined} transform={slot==="focus"&&e.focus!=="genesis-crystal"?"rotate(12 245 265)":undefined} key={slot} href={file(e[slot])} x={x} y={y} width={width} height={height}
     preserveAspectRatio="none" mask={slot==="head"&&hood?"url(#"+mask+")":undefined}/>;
  }
  return <svg className={"explorer-figure "+className} viewBox="0 0 320 450" role="img" aria-label="Explorer wearing selected equipment">
@@ -38,6 +39,7 @@ export default function ExplorerFigure({player,className=""}) {
    <rect width="320" height="450" fill="white"/>
    <ellipse cx="160" cy={painted?125:113} rx={painted?43:36} ry={painted?43:38} fill="black"/>
   </mask><clipPath id={mask+"-body"}><path d={(headStyle<0?"M0 0 H320 V170 H0Z ":"")+(e.body?"M120 170 H200 L207 230 L200 280 H120 L113 230Z M0 280 H320 V450 H0Z":"M0 170 H320 V450 H0Z")}/></clipPath></defs>
+  <Wings item={e.wings}/>
   {painted ? <>
    <ellipse cx="160" cy="413" rx="55" ry="9" fill="#071624" opacity=".35"/>
    <g clipPath={"url(#"+mask+"-body)"}>
@@ -58,6 +60,7 @@ export default function ExplorerFigure({player,className=""}) {
    <LegacyExplorerFigure player={{...player,equipped:{}}}/>
   </svg>}
   {["legs","feet","body","head","focus","charm"].map(layer)}
+  <Pet item={e.pet}/>
   {e.body && <g fill={a.skin || "#d9a278"} stroke="#805746" strokeWidth="1.2" strokeLinejoin="round">
    <path d="M79 274 Q74 276 72 284 L70 291 Q71 294 74 291 L78 284 L76 292 Q78 295 81 290 L86 282Z"/>
    {!e.focus && <path d="M241 274 Q246 276 248 284 L250 291 Q249 294 246 291 L242 284 L244 292 Q242 295 239 290 L234 282Z"/>}

@@ -1,6 +1,8 @@
 import { useId } from "react";
 
 export const sets = {
+  "Cyber Knight": ["cyber-visor","cyber-knight","cyber-greaves"],
+  "Crimson Knight": ["crimson-visor","crimson-knight","crimson-greaves"],
   "Nebula Regalia": ["oracle-crown","nebula-coat","prism-leggings"],
   "Harbor Sentinel": ["fork-visor","harbor-mantle","validator-greaves"],
   "Festival Circuit": ["penguin-cap","pixel-robe","pudding-shoes"],

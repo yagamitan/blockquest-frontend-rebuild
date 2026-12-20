@@ -1,6 +1,8 @@
 import { useLanguage } from "../language/LanguageContext";
 import { useEffect, useState } from "react";
 import ExplorerFigure from "./ExplorerFigure";
+import GemWallet from "./GemWallet";
+import {GearPicture} from "./CompanionGear";
 import GearArt, { sets } from "./GearArt";
 import "./gear-market.css";
 
@@ -33,6 +35,7 @@ export default function GearMarket({ token }) {
   <h2>{t("Equipment Forge")}</h2><p>{t("Collect armor, focus weapons and charms. Equip pieces from a set to unlock combat bonuses.")}</p>
   {message&&<p role="status">{message}</p>}
   {!data?<p>{t("Loading equipment…")}</p>:<>
+   <GemWallet token={token} balance={data.gems}/>
    <div className="gear-stage"><ExplorerFigure player={shown}/><div>
     <h3>{preview?t("Preview on character")+": "+t(preview.name):t("Your explorer")}</h3>
     <p>HP {data.stats.hp} · Power {data.stats.power} · Armor {data.stats.armor}</p>
@@ -42,16 +45,17 @@ export default function GearMarket({ token }) {
     })}
     {preview&&<button onClick={()=>setPreview(null)}>{t("Close preview")}</button>}
    </div></div>
-   <div className="gear-filters">{["All","head","body","legs","feet","focus","charm","Owned"].map(s=>
+   <div className="gear-filters">{["All","head","body","legs","feet","focus","charm","wings","pet","Owned"].map(s=>
     <button key={s} aria-pressed={filter===s} onClick={()=>setFilter(s)}>{t(s)}</button>)}</div>
    <div className="gear-grid">{data.gear.filter(g=>filter==="All"||g.slot===filter||(filter==="Owned"&&profile.owned.includes(g.key))).map(g=>{
     const owned=profile.owned.includes(g.key), equipped=profile.equipped[g.slot]===g.key;
     return <article className="gear-card" key={g.key}>
-     <img className="gear-illustration" src={"/images/gear/"+g.key+".webp"} alt={g.name}/><small>{t(g.rarity)} · {t(g.slot)}</small><h3>{t(g.name)}</h3>
+     <GearPicture item={g.key}/><small>{t(g.rarity)} · {t(g.slot)}</small><h3>{t(g.name)}</h3>
      <p>{[g.hp&&`+${g.hp} HP`,g.power&&`+${g.power} Power`,g.armor&&`+${g.armor} Armor`].filter(Boolean).join(" · ")}</p>
+     {g.gems>0&&<p className="gear-gem">◆ {g.gems} gems</p>}
      {setName(g.key)&&<p className="gear-set">{t(setName(g.key))} Set</p>}
      <button onClick={()=>setPreview(g)}>{t("Preview on character")}</button>
-     <button disabled={busy||equipped} onClick={()=>act(owned?"equip":"buy",g.key)}>{equipped?t("Equipped"):owned?t("Equip"):data.admin?t("Unlock"):`${t("Buy")} · ${g.cost} ${t("coins")}`}</button>
+     <button disabled={busy||equipped} onClick={()=>act(owned?"equip":"buy",g.key)}>{equipped?t("Equipped"):owned?t("Equip"):data.admin?t("Unlock"):g.gems ? t("Buy")+" · "+g.gems+" gems" : t("Buy")+" · "+g.cost+" "+t("coins")}</button>
     </article>;
    })}</div>
    <h3>{t("Skills & spell scrolls")}</h3>

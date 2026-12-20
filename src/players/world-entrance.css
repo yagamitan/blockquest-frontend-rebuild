@@ -12,3 +12,9 @@
 .world-entrance__light{position:absolute;right:13%;top:20%;width:15%;height:57%;border-radius:50%;background:#56f4de;filter:blur(30px);opacity:.07;pointer-events:none;animation:gate-glow 4s ease-in-out infinite alternate}
 @keyframes gate-glow{to{opacity:.24}}
 @media(prefers-reduced-motion:reduce){.world-entrance__light{animation:none}}
+
+.world-entrance{min-height:156px;padding:18px 24px;margin:16px 0;background-size:auto 155%;background-position:right 48%;background-color:#102735}
+.world-entrance::before{background:linear-gradient(90deg,#081e2c 0%,#0b2738f2 35%,#0b273886 59%,transparent 82%)}
+.world-entrance h2{font-size:clamp(23px,2.1vw,32px);margin-bottom:5px}
+.world-entrance__eyebrow{margin-bottom:4px}.world-entrance__copy>p:not(.world-entrance__eyebrow){margin-bottom:8px;font-size:.9rem}
+.world-entrance__tags{display:none}.world-entrance__button{padding:7px 13px;font-size:.9rem}
