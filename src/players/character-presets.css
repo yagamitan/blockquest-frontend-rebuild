@@ -1,0 +1,11 @@
+.character-presets-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.character-presets-grid button{padding:0;overflow:hidden;border:1px solid #527d84;border-radius:12px;background:#102a36;color:#e9f5ef;cursor:pointer}
+.character-presets-grid img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.character-presets-grid span{display:block;padding:8px 4px;font-size:.82rem}
+.character-presets-grid button:hover{border-color:#e9bd68;box-shadow:0 0 0 2px #e9bd6850}
+
+.character-presets-grid button[aria-pressed="true"]{border-color:#ffd483;box-shadow:0 0 0 2px #e9bd6880}
+.character-presets-grid button{transition:box-shadow .2s,border-color .2s}
+.character-presets-grid img{object-position:center 35%}
+
+.world-gear-art{display:block;width:100%;max-width:160px;aspect-ratio:1;object-fit:contain;margin:auto}

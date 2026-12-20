@@ -1,0 +1,39 @@
+.atlas-shell,.chronicle{background:#102535;color:#e7f0ed;border:1px solid #6b918b;border-radius:18px;overflow:hidden}
+.atlas-shell .village-hud,.atlas-shell .village-bottom{background:linear-gradient(110deg,#123747,#172940)}
+.atlas-screen{background:#102d3d}
+.atlas-screen .village-view{cursor:crosshair;aspect-ratio:16/9}
+.atlas-shell .village-destinations{justify-content:flex-start;gap:8px}
+.atlas-shell .village-dialog{margin-top:12px}
+.atlas-glints path{animation:atlas-glimmer 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.atlas-walking{animation:atlas-step .22s ease-in-out infinite alternate}
+@keyframes atlas-glimmer{0%,70%,100%{opacity:0;transform:scale(.25)}82%{opacity:.85;transform:scale(1)}}
+@keyframes atlas-step{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.atlas-glints path,.atlas-walking{animation:none}}
+.chronicle{padding:20px;margin:12px 0}
+.chronicle-head,.chronicle-intro,.chronicle-turn{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.chronicle-head small,.chronicle-missions small{color:#85dfca;letter-spacing:.1em;font-weight:700}
+.chronicle-head h2,.chronicle h3,.chronicle h4{font-family:Georgia,serif;color:#f4d99e;margin:5px 0}
+.chronicle-head a{color:#91e6ce}
+.chronicle-intro{padding:12px;margin:14px 0;background:#193c48;border-radius:10px}
+.chronicle-missions{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0 22px}
+.chronicle-missions article{border:1px solid #688b87;border-radius:12px;padding:110px 14px 14px;background:linear-gradient(0deg,#102b38 42%,#102b3822 80%),var(--mission-art) center top/auto 185px no-repeat,#102b38;display:flex;flex-direction:column;align-items:flex-start}
+.chronicle-missions p{flex:1;margin:5px 0 12px}
+.chronicle button{border:1px solid #6caa9e;border-radius:8px;padding:8px 13px;background:#17594e;color:#edfff5;font-weight:700;cursor:pointer}
+.chronicle button:hover:not(:disabled){background:#28776a}
+.chronicle button:disabled{opacity:.5;cursor:not-allowed}
+.chronicle-arena{min-height:270px;position:relative;overflow:hidden;border:1px solid #7e918a;border-radius:15px;margin:15px 0;background:linear-gradient(0deg,#0d2038b0,transparent 70%),url("/images/chronicle/arena.webp") center/cover}
+.chronicle-enemy{position:absolute;left:38%;bottom:12px;width:24%;height:78%;object-fit:contain;filter:drop-shadow(0 9px 10px #091426aa)}
+.chronicle-player-stat,.chronicle-enemy-stat{position:absolute;bottom:14px;display:grid;gap:4px;color:#fff2c7;text-shadow:0 1px 4px #071424;background:#102539bb;border:1px solid #bba16b;border-radius:9px;padding:10px}
+.chronicle-player-stat{left:12px}.chronicle-enemy-stat{right:12px}
+.chronicle progress{accent-color:#c294f3;width:100%}
+.chronicle-turn{padding:10px 0;color:#add9cd}
+.chronicle-hand{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px;margin:12px 0}
+.chronicle button.chronicle-card{position:relative;display:flex;flex-direction:column;gap:5px;text-align:left;padding:5px 5px 10px;background:#193347;border:2px solid #6399af;overflow:hidden;color:#f7ebcb}
+.chronicle button.chronicle-card.guard{border-color:#ceaa62}.chronicle button.chronicle-card.heal{border-color:#62ba8b}
+.chronicle-card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:5px}
+.chronicle-card strong,.chronicle-card small{padding:0 5px}
+.card-cost{position:absolute;top:9px;left:9px;border-radius:50%;background:#10263d;border:1px solid #a9e9ef;width:26px;height:26px;display:grid;place-items:center}
+.chronicle-reward{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px;background:#1a3d47;border-radius:12px}
+.chronicle .chronicle-reset{background:#253b4b;margin-top:12px}
+.chronicle-fighter{position:absolute;left:15%;bottom:12px;height:78%;width:22%;filter:drop-shadow(0 8px 9px #091426aa)}
+.chronicle-fighter svg{height:100%;width:100%}

@@ -1,0 +1,19 @@
+.founder-cameo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 20px 0;
+  padding: 12px;
+  border: 1px solid #8d784a;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #17353c, #10212d);
+  color: #e5e9dd;
+}
+.founder-cameo img {
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.founder-cameo small { color: #e9c77e; letter-spacing: .08em; }
+.founder-cameo p { margin: 4px 0 0; }.founder-cameo-portrait { width: 68px; height: 68px; flex: 0 0 68px; border-radius: 10px; }

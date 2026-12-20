@@ -1,3 +1,5 @@
+import { LocalText } from "../language/LanguageContext";
+import SocialLogin from "./SocialLogin";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 
@@ -22,8 +24,8 @@ export default function Register() {
   };
 
   return (
-    <>
-      <h1>Register for an account</h1>
+    <section className="auth-page">
+      <h1><LocalText>Register for an account</LocalText></h1>
       <form action={onRegister}>
         <label>
           Username
@@ -39,10 +41,11 @@ export default function Register() {
             autoComplete="new-password"
           />
         </label>
-        <button>Register</button>
+        <button><LocalText>Register</LocalText></button>
         {error && <output>{error}</output>}
       </form>
-      <Link to="/login">Already have an account? Log in here.</Link>
-    </>
+      <SocialLogin />
+      <Link to="/login"><LocalText>Already have an account? Log in here.</LocalText></Link>
+    </section>
   );
 }

@@ -1,0 +1,8 @@
+.academy-pulse{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:18px 0;padding:20px;border:1px solid #44616a;border-radius:14px;background:linear-gradient(115deg,#173946,#102833)}
+.academy-pulse>div:first-child{flex:1;min-width:190px}
+.academy-pulse small{color:#9ccdc3;font-weight:700;letter-spacing:.07em}
+.academy-pulse h2{margin:4px 0;color:#f2d397}
+.academy-pulse p{margin:4px 0;color:#c1d6d1}
+.academy-pulse-stats{display:flex;gap:12px}
+.academy-pulse-stats div{display:grid;min-width:66px;padding:8px;text-align:center;background:#0d2531;border-radius:8px}
+.academy-pulse-stats strong{color:#f3d79e;font-size:22px}

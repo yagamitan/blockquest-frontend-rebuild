@@ -1,0 +1,103 @@
+@media (max-width: 760px) {
+  .app-shell:has(.main-column) {
+    display: block;
+    zoom: 1;
+    min-width: 0;
+  }
+  .app-shell:has(.main-column) .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 8px 12px 0;
+    overflow: hidden;
+  }
+  .app-shell:has(.main-column) .sidebar-brand {
+    margin: 0 0 6px;
+    width: fit-content;
+  }
+  .app-shell:has(.main-column) .primary-nav {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 4px;
+    overflow-x: auto;
+    padding: 3px 0 8px;
+    scrollbar-width: thin;
+  }
+  .app-shell:has(.main-column) .nav-link {
+    flex: 0 0 auto;
+    gap: 5px;
+    padding: 8px 10px;
+    white-space: nowrap;
+  }
+  .app-shell:has(.main-column) :is(.nav-divider, .sidebar-landmark, .sidebar-note) {
+    display: none;
+  }
+  .app-shell .main-column, .app-shell .page-content {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .app-shell:has(.main-column) .page-content { padding: 10px; }
+  .app-shell:has(.main-column) #navbar {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+  #navbar nav, #navbar .player-status { flex-wrap: wrap; gap: 7px; }
+  #navbar .player-xp__track { width: 70px; }
+  .lesson-home .home-dashboard,
+  .lesson-home .side-quests__grid,
+  .feature-grid, .title-collection, .market-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lesson-home .welcome-banner { min-height: 0; padding: 16px; }
+  .lesson-home .welcome-banner__copy { max-width: 100%; }
+  .lesson-home .welcome-banner__copy h1 {
+    font-size: clamp(1.65rem, 7vw, 2.5rem);
+    white-space: normal;
+  }
+  .lesson-home .welcome-banner__character { display: none; }
+  .lesson-home .quest-map-panel__header { flex-wrap: wrap; gap: 8px; }
+  .lesson-home .quest-map-panel__landscape {
+    min-height: 0;
+    padding: 12px;
+  }
+  .lesson-home .quest-map-panel__lessons {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+  .lesson-home .map-lesson { min-width: 0; width: auto; }
+  .lesson-home .quest-guide { position: static; }
+  .lesson-home .quest-guide__scene { height: 160px; }
+  .lesson-home .side-quest { min-width: 0; }
+  .lesson-detail-page .lesson-comic-layout,
+  .lesson-detail-page .lesson-comic-layout--ending {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .lesson-detail-page :is(.lesson-content, .lesson-scene-sequence, .lesson-reading-card, .lesson-comic) {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .lesson-detail-page .lesson-content section { padding: 14px; }
+  .lesson-detail-page .lesson-comic img { max-width: 100%; height: auto; }
+  .lesson-detail-page .lesson-navigation,
+  .lesson-detail-page .exam-launch,
+  .lesson-detail-page .exam-launch__action {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .lesson-detail-page .lesson-navigation-hint { display: none; }
+  .feature-page, .auth-page, .player-page { padding: 12px; }
+  .feature-card, .feature-balance, .auth-page form { padding: 14px; }
+  .market-scenarios button, .market-actions button { flex: 1 1 auto; }
+  .chain-diagram__stages { flex-wrap: wrap; }
+}

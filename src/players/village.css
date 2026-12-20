@@ -1,0 +1,19 @@
+.village-shell { position:relative; border:1px solid #69877d; border-radius:18px; overflow:hidden; background:#102a35; color:#e5eee6; }
+.village-hud,.village-bottom,.village-destinations,.village-controls { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.village-hud,.village-bottom,.village-destinations { padding:12px 16px; }
+.village-hud small,.village-dialog small,.duel-card small { color:#8de2cb; letter-spacing:.12em; font-weight:700; }
+.village-hud h2 { margin:3px 0; }
+.village-screen { position:relative; overflow:hidden; background:#284b48; }
+.village-view { display:block; width:100%; aspect-ratio:16/9; touch-action:none; cursor:crosshair; }
+.village-minimap { position:absolute; right:12px; top:12px; width:19%; max-width:190px; border:2px solid #d1af69;
+  border-radius:8px; box-shadow:0 3px 15px #071724aa; pointer-events:none; }
+.village-bottom p { margin:0; }
+.village-dialog { margin:0 16px 16px; padding:15px; background:#183b46; border:1px solid #ac935b; border-radius:12px; }
+.village-dialog h3 { margin:5px 0; }
+.village-dialog button,.village-destinations button { margin-right:6px; }
+.duel-card,.duel-ranking li { margin:10px 0; padding:12px; border:1px solid #526d6b; border-radius:10px; background:#12303b; }
+.duel-ranking { padding:0; list-style:none; }
+.duel-ranking li { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.duel-ranking li span { flex:1; } .duel-ranking small { display:block; color:#a9cac2; }
+.team-arena canvas { display:block; width:100%; height:auto; border:1px solid #668480; border-radius:12px; touch-action:none; }
+.team-arena select { padding:7px; color:#e8eee5; background:#102b36; border:1px solid #71928a; border-radius:6px; }

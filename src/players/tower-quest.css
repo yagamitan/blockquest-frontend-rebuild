@@ -1,0 +1,51 @@
+.tower-page{color:#f0e7d0;max-width:1400px;margin:auto;padding:22px 26px 48px;background:#0a1923;min-height:75vh}
+.tower-back,.tower-page a{color:#83e4d3;text-decoration:none}
+.tower-hero{min-height:245px;display:flex;align-items:end;padding:28px 34px;margin:15px 0 20px;border:1px solid #8c7546;border-radius:18px;
+ background:linear-gradient(90deg,rgba(5,18,29,.94),rgba(5,18,29,.35) 62%,rgba(5,18,29,.12)),url("/images/tower/tower-world.webp") center 45%/cover}
+.tower-hero h1{font:700 clamp(2rem,4vw,3.8rem) Georgia,serif;margin:5px 0;color:#f8d990;text-shadow:0 2px 8px #06151c}
+.tower-hero small,.tower-panel>small{color:#83e4d3;letter-spacing:.16em;font-weight:700}
+.tower-hero p{max-width:520px;margin:0;color:#e6f2ed;font-size:1.05rem}
+.tower-panel,.tower-hud{background:linear-gradient(145deg,#142e3b,#101f2c);border:1px solid #46606a;border-radius:15px;padding:20px}
+.tower-panel h2,.tower-panel h3{color:#f5d58e;margin:0 0 12px;font-family:Georgia,serif}
+.tower-panel p{color:#c2d5d6}
+.tower-page button{border:1px solid #9b7844;background:linear-gradient(135deg,#28665f,#18444a);color:#fff0cd;border-radius:10px;padding:11px 17px;cursor:pointer;font-weight:650;font-size:.95rem}
+.tower-page button:hover:not(:disabled){border-color:#ffdc91;box-shadow:0 0 0 2px #c9a45e35}
+.tower-page button:disabled{opacity:.42;cursor:not-allowed}
+.tower-page .tower-secondary{background:#152b36;border-color:#47616a;margin-top:14px}
+.tower-hud{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.tower-hud div{display:flex;flex-direction:column;gap:4px}
+.tower-hud small,.tower-fighter small,.tower-actions small,.tower-room small{color:#a9c4c8}
+.tower-hud strong{color:#f8d68c;font-size:1.2rem}
+.tower-page progress{width:100%;height:8px;accent-color:#35c9ae}
+.tower-floor-track{display:flex;gap:5px;margin:16px 0}
+.tower-floor-track span{flex:1;text-align:center;border-radius:6px;background:#1c3440;border:1px solid #38515c;padding:5px 0;font-size:.75rem;color:#a2b9c0}
+.tower-floor-track .current{background:#d1a654;color:#12202a;border-color:#f1d187;font-weight:bold}
+.tower-floor-track .cleared{background:#20665e;color:#c8fff0}
+.tower-choices,.tower-actions,.tower-rewards,.tower-inventory{display:grid;gap:12px}
+.tower-choices{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.tower-page .tower-room{display:flex;gap:14px;align-items:center;text-align:left;background:#183644;padding:17px;border-color:#537480}
+.tower-room-icon{font:700 1.8rem Georgia,serif;color:#f4cc75;min-width:40px;text-align:center}
+.tower-room-art{width:65px;height:65px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 3px 5px #071b25)}
+.tower-room small,.tower-actions small{display:block;font-weight:400;margin-top:4px}
+.tower-battle{display:flex;justify-content:center;align-items:end;gap:clamp(10px,4vw,65px);min-height:250px;
+ background:linear-gradient(0deg,#102431 0%,#10243155 65%),url("/images/tower/tower-world.webp") center 65%/cover;
+ border:1px solid #486473;border-radius:13px;padding:12px 15px 15px;margin-bottom:13px}
+.tower-fighter{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;width:clamp(95px,20vw,220px);color:#ffe6a6}
+.tower-fighter .explorer-figure,.tower-fighter img{width:100%;height:clamp(145px,23vw,260px);object-fit:contain;filter:drop-shadow(0 5px 8px #07141d)}
+.tower-versus{align-self:center;font:italic 800 1.4rem Georgia,serif;color:#f6ce78;text-shadow:0 2px 6px #06131a}
+.tower-intent{border-left:3px solid #e4a659;padding:7px 12px}
+.tower-actions{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+.tower-actions button{text-align:left}
+.tower-rewards{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+.tower-rewards article{background:#102632;border:1px solid #506570;border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:start}
+.tower-rewards article button{margin-top:auto}
+.tower-item-art{width:85px;height:85px;object-fit:contain;align-self:center}
+.tower-event-art{float:right;width:100px;height:100px;object-fit:contain}
+.tower-intro-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.tower-intro-guide div{display:flex;align-items:center;gap:10px;padding:10px;background:#102632;border:1px solid #405965;border-radius:12px;color:#efd69c}
+.tower-intro-guide img{width:68px;height:68px;object-fit:contain;filter:drop-shadow(0 3px 5px #081923)}
+@media(max-width:600px){.tower-intro-guide div{flex-direction:column;text-align:center}.tower-intro-guide img{width:45px;height:45px}}
+.tower-inventory{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:15px 0}
+.tower-inventory .tower-panel{padding:14px}
+.tower-inventory p{margin:5px 0;font-size:.9rem}
+@media(max-width:600px){.tower-page{padding:12px}.tower-hero{padding:18px;min-height:175px}.tower-hud{grid-template-columns:repeat(3,1fr)}.tower-panel{padding:13px}.tower-floor-track{gap:2px}.tower-floor-track span{font-size:.62rem}}

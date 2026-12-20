@@ -1,3 +1,14 @@
+import { useTranslatedLesson, useLanguage } from "../language/LanguageContext";
+import FounderCameo from "../players/FounderCameo";
+import StoryComic from "./StoryComic";
+import MainStoryComic, { SceneLoading } from "./MainStoryComic";
+import ConceptLab from "./ConceptLab";
+import QuestDiagram from "./QuestDiagram";
+import "./quest-diagram.css";
+import { branchScenes } from "./branchScenes";
+import BlockchainDiagram from "./BlockchainDiagram";
+import { tokenomicsScenes, walletScenes } from "./walletScenes";
+import { blockchainScenes } from "./blockchainScenes";
 import { Fragment, useEffect, useState } from "react";
 import { useAuth } from "../auth/AuthContext";
 import { Link, useParams, useSearchParams } from "react-router";
@@ -99,6 +110,27 @@ const loadingGifs = {
 };
 
 const keyTermsByLesson = {
+  4: [
+    [{ term: "Tokenomics", meaning: "The study of token supply, distribution and incentives." }],
+    [{ term: "Market cap", meaning: "Price multiplied by circulating supply." }],
+    [{ term: "Total supply", meaning: "Existing units after permanent burns." }, { term: "Maximum supply", meaning: "A protocol-defined upper limit, when one exists." }],
+    [{ term: "FDV", meaning: "A valuation estimate using a broader supply figure." }],
+    [{ term: "Unlock", meaning: "The release of previously restricted tokens." }],
+    [{ term: "Liquidity", meaning: "How easily an asset can trade without a large price change." }],
+    [{ term: "Emissions", meaning: "New tokens released under a network's rules." }],
+    [{ term: "Slippage", meaning: "The difference between expected and actual execution price." }],
+  ],
+  3: [
+    [{ term: "Wallet", meaning: "Software or hardware that helps manage keys and authorize transactions." }],
+    [{ term: "Private key", meaning: "A secret used to sign transactions." }, { term: "Address", meaning: "A destination used to receive assets on a supported network." }],
+    [{ term: "Recovery phrase", meaning: "A backup that may restore wallet keys. Keep it secret and offline." }],
+    [{ term: "Cold storage", meaning: "Keeping signing keys offline." }],
+    [{ term: "Custody", meaning: "Who controls the keys needed to authorize transactions." }],
+    [{ term: "Gas", meaning: "A measure of computational work on Ethereum." }],
+    [{ term: "Token approval", meaning: "Permission for a contract to spend tokens under specified limits." }],
+    [{ term: "Network", meaning: "The blockchain where a transaction is submitted and recorded." }],
+  ],
+
   1: [
     [
       { term: "Digital payment", meaning: "A payment sent electronically. A bank may still control and record it." },
@@ -133,16 +165,14 @@ const keyTermsByLesson = {
     ],
   ],
   2: [
-    [
-      { term: "Private key", meaning: "Secret information used to authorize transactions. Never share it." },
-      { term: "Node", meaning: "A computer that checks transactions using the network's rules." },
-      { term: "Transaction pool", meaning: "A waiting area for transactions before they enter a block." },
-    ],
-    [
-      { term: "Block producer", meaning: "A participant selected by network rules to propose a block." },
-      { term: "Proof of Work", meaning: "Bitcoin's method of choosing block producers through computational work." },
-      { term: "Proof of Stake", meaning: "A method that uses staked assets and validators to help check blocks." },
-    ],
+    [{ term: "Transaction", meaning: "A request to change network state, authorized under the network's rules." }, { term: "Pending", meaning: "Submitted but not yet included in an accepted block." }],
+    [{ term: "Block", meaning: "A group of transactions and related data." }, { term: "Validator", meaning: "A participant that helps check or propose blocks under a proof-of-stake protocol." }],
+    [{ term: "Hash", meaning: "A fingerprint calculated from data." }, { term: "Previous block hash", meaning: "A reference linking a block to its predecessor." }],
+    [{ term: "Confirmation", meaning: "Evidence of inclusion under a network's rules." }, { term: "Finality", meaning: "A network-defined state in which reversal is difficult or requires exceptional conditions." }],
+    [{ term: "Consensus", meaning: "Rules for agreeing on an accepted history." }, { term: "Proof of stake", meaning: "A consensus approach involving committed assets and validators." }],
+    [{ term: "Gas", meaning: "A measure of computational work on Ethereum." }, { term: "Fee", meaning: "The cost of processing a transaction." }],
+    [{ term: "Block explorer", meaning: "A tool for viewing public network data." }, { term: "Transaction hash", meaning: "An identifier used to look up a transaction." }],
+    [{ term: "Transaction status", meaning: "The network's reported stage or result for a transaction." }],
   ],
 };
 
@@ -189,9 +219,11 @@ function renderLessonContent(content) {
 export default function LessonDetail() {
   const { id } = useParams();
   const [searchParams] = useSearchParams();
-  const [lesson, setLesson] = useState(null);
+  const [rawLesson, setLesson] = useState(null);
+  const lesson = useTranslatedLesson(rawLesson);
+  const { t } = useLanguage();
   const [error, setError] = useState("");
-  const { token, logout } = useAuth();
+  const { token, logout, isAdmin } = useAuth();
   const [sectionIndex, setSectionIndex] = useState(0);
   const [accessChecked, setAccessChecked] = useState(false);
   const [lockedBy, setLockedBy] = useState(null);
@@ -210,7 +242,10 @@ export default function LessonDetail() {
     async function loadLesson() {
       try {
         const [response, courseResponse, progressResponse] = await Promise.all([
-          fetch(`${API}/lessons/${id}`, { signal: controller.signal }),
+          fetch(`${API}/lessons/${id}`, {
+            signal: controller.signal,
+            headers: token ? { Authorization: `Bearer ${token}` } : {},
+          }),
           fetch(`${API}/lessons`, { signal: controller.signal }),
           token
             ? fetch(`${API}/lessons/progress`, {
@@ -239,15 +274,16 @@ export default function LessonDetail() {
           courseResponse.json(),
           progressResponse ? progressResponse.json() : Promise.resolve([]),
         ]);
-        const courseIndex = course.findIndex((item) => item.id === data.id);
+        const pathCourse = course.filter((item) => (item.path_key || "main") === (data.path_key || "main"));
+        const courseIndex = pathCourse.findIndex((item) => item.id === data.id);
         const completedIds = new Set(
           progress.filter((item) => item.completed).map((item) => item.lesson_id),
         );
-        const firstIncompleteLesson = course
+        const firstIncompleteLesson = pathCourse
           .slice(0, courseIndex)
           .find((item) => !completedIds.has(item.id));
 
-        setLockedBy(firstIncompleteLesson || null);
+        setLockedBy(isAdmin ? null : firstIncompleteLesson || null);
         setLesson(data);
         setSectionIndex(0);
       } catch (error) {
@@ -259,7 +295,7 @@ export default function LessonDetail() {
 
     loadLesson();
     return () => controller.abort();
-  }, [id, token, logout]);
+  }, [id, token, logout, isAdmin]);
 
   if (error) {
     return <p role="alert">{error}</p>;
@@ -294,16 +330,27 @@ export default function LessonDetail() {
     .filter((section) => section.trim());
   const isLastSection = sectionIndex === lessonSections.length - 1;
   const comicScenes =
-    lesson.id === 1
+    lesson.lesson_order === 1
       ? isLastSection
         ? lessonComics[7]
         : lessonComics[sectionIndex]
-      : null;
-  const showComic = Boolean(comicScenes);
+      : lesson.lesson_order === 2
+        ? blockchainScenes[sectionIndex]
+        : lesson.lesson_order === 3
+          ? walletScenes[sectionIndex]
+          : lesson.lesson_order === 4
+            ? tokenomicsScenes[sectionIndex]
+            : branchScenes[lesson.lesson_order] && sectionIndex === 0
+              ? branchScenes[lesson.lesson_order]
+              : null;
+  const showComic = Boolean(comicScenes) && lesson.lesson_order === 1;
+  const showMainStory = [2, 15, 16, 17, 18, 19].includes(lesson.lesson_order);
+  const hasStoryComic = lesson.path_key !== "main";
   const endingScene = isLastSection && lesson.id === 1 ? lessonComics[7][2] : null;
   const comicScenesToShow = endingScene
     ? comicScenes.slice(0, -1)
     : comicScenes;
+  const translateLabel = t;
   const pageKeyTerms = keyTermsByLesson[lesson.lesson_order]?.[sectionIndex] ?? [];
 
   return (
@@ -335,21 +382,25 @@ export default function LessonDetail() {
       />
       <div
         className={
-          showComic
+          (showComic || hasStoryComic || showMainStory)
             ? `lesson-comic-layout${endingScene ? " lesson-comic-layout--ending" : ""}`
             : undefined
         }
       >
         <div className="lesson-content">
           {renderLessonContent(lessonSections[sectionIndex])}
+          {lesson.lesson_order !== 1 && <ConceptLab key={lesson.id + "-" + sectionIndex} path={lesson.path_key} order={lesson.lesson_order} section={sectionIndex} />}
+          {lesson.lesson_order === 2 && <BlockchainDiagram section={sectionIndex} />}
+          {lesson.path_key !== "main" && <QuestDiagram path={lesson.path_key} lessonOrder={lesson.lesson_order} section={sectionIndex} />}
+          {sectionIndex === 0 && lesson.lesson_order === 1 && <FounderCameo path={lesson.path_key} />}
           {pageKeyTerms.length > 0 && (
             <aside className="lesson-key-terms" aria-label="Key terms for this page">
-              <p className="lesson-key-terms__title">KEY TERMS</p>
+              <p className="lesson-key-terms__title">{translateLabel("KEY TERMS")}</p>
               <dl>
                 {pageKeyTerms.map(({ term, meaning }) => (
                   <div className="lesson-key-terms__item" key={term}>
-                    <dt>{term}</dt>
-                    <dd>{meaning}</dd>
+                    <dt>{translateLabel(term)}</dt>
+                    <dd>{translateLabel(meaning)}</dd>
                   </div>
                 ))}
               </dl>
@@ -377,6 +428,9 @@ export default function LessonDetail() {
           </div>
         </div>
         <div className="lesson-scene-sequence">
+          {hasStoryComic && !showMainStory && <StoryComic path={lesson.path_key} lessonOrder={lesson.lesson_order} section={sectionIndex} />}
+          {showMainStory && <MainStoryComic order={lesson.lesson_order} section={sectionIndex} />}
+          {(hasStoryComic || showMainStory) && !isLastSection && <SceneLoading />}
           {showComic && (
             <aside className="lesson-comic" aria-label="Connected comic scenes">
               {comicScenesToShow.map((scene, index) => (

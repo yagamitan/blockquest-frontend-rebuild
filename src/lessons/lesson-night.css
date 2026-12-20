@@ -1,0 +1,105 @@
+.app-shell:has(.lesson-detail-page) {
+  background: radial-gradient(ellipse at 80% 0%, #143e49, transparent 38%), #071820;
+  color: #e8e4d8;
+}
+.app-shell:has(.lesson-detail-page) .sidebar,
+.app-shell:has(.lesson-detail-page) #navbar {
+  background: #0a222b;
+  color: #f2e3c0;
+  border-color: #75633d;
+}
+.app-shell:has(.lesson-detail-page) .nav-link { color: #e0d6bd; }
+.app-shell:has(.lesson-detail-page) .nav-link.selected { background: #11545a; color: #b8fff0; }
+.app-shell:has(.lesson-detail-page) #navbar .player-rank,
+.app-shell:has(.lesson-detail-page) #navbar .player-xp strong { color: #eed8a5; }
+.lesson-detail-page { color: #e5e6df; }
+.lesson-detail-page .lesson-intro,
+.lesson-detail-page .quick-check {
+  background: linear-gradient(135deg, #12323e, #0b222b);
+  border: 1px solid #6e6040;
+  border-radius: 16px;
+}
+.lesson-detail-page .lesson-intro h1,
+.lesson-detail-page .quiz-heading h1 { color: #f6e6c3; font-family: Georgia, serif; }
+.lesson-detail-page .lesson-summary,
+.lesson-detail-page .quiz-heading > p:not(.quiz-kicker),
+.lesson-detail-page .quiz-progress-row,
+.lesson-detail-page .lesson-step-count,
+.lesson-detail-page .lesson-navigation-hint { color: #bacfce; }
+.lesson-detail-page .lesson-category,
+.lesson-detail-page .quiz-question-number {
+  background: #17464b;
+  color: #9de9d9;
+}
+.lesson-detail-page .lesson-content section,
+.lesson-detail-page .lesson-key-terms,
+.lesson-detail-page .quick-check fieldset,
+.lesson-detail-page .quiz-answer-review__item,
+.lesson-detail-page .exam-launch,
+.lesson-detail-page .exam-notice,
+.lesson-detail-page .exam-load-error,
+.lesson-detail-page .lesson-ending-card {
+  background: #102b35;
+  border-color: #536b68;
+  box-shadow: 0 6px 18px #0003;
+}
+.lesson-detail-page .lesson-content section { border-left: 4px solid #31b8aa; }
+.lesson-detail-page .lesson-content section h2,
+.lesson-detail-page .lesson-content strong,
+.lesson-detail-page .lesson-key-terms__title,
+.lesson-detail-page .quiz-kicker { color: #72d8c7; }
+.lesson-detail-page .lesson-content p,
+.lesson-detail-page .lesson-key-terms__item dd,
+.lesson-detail-page .quiz-answer-review__item p { color: #e1e7e2; }
+.lesson-detail-page .lesson-content a,
+.lesson-detail-page .lesson-key-terms__item dt { color: #9be6da; }
+.lesson-detail-page .lesson-key-terms { border-left: 4px solid #cfab63; }
+.lesson-detail-page .back-to-lessons,
+.lesson-detail-page .lesson-nav-button--back,
+.lesson-detail-page .exam-launch__action,
+.lesson-detail-page .exam-launch__pass-mark {
+  background: #15343c;
+  color: #e8ddc5;
+  border-color: #786d4b;
+}
+.lesson-detail-page .lesson-nav-button--next,
+.lesson-detail-page .exam-launch__button,
+.lesson-detail-page .quiz-submit { background: linear-gradient(#13877c, #09645f); color: #fff; }
+.lesson-detail-page .exam-launch h2,
+.lesson-detail-page .exam-launch__copy h2,
+.lesson-detail-page .exam-launch__pass-mark strong,
+.lesson-detail-page .quick-check h2,
+.lesson-detail-page .quiz-answer-review__item h2 { color: #f2dfb2; }
+.lesson-detail-page .exam-launch p,
+.lesson-detail-page .exam-launch__copy > p:last-child,
+.lesson-detail-page .exam-launch__pass-mark,
+.lesson-detail-page .exam-notice p { color: #c7d7d4; }
+.lesson-detail-page .quick-check legend,
+.lesson-detail-page .quick-check label,
+.lesson-detail-page .quiz-results__dialogue {
+  background: #15343e;
+  color: #e6e9e1;
+  border-color: #496364;
+}
+.lesson-detail-page .quick-check label:hover,
+.lesson-detail-page .quick-check label:has(input:checked) {
+  background: #174b4b;
+  border-color: #43bdad;
+}
+.lesson-detail-page .quiz-results,
+.lesson-detail-page .review-banner,
+.lesson-detail-page .quiz-win,
+.lesson-detail-page .quiz-retry {
+  background: #153b3c;
+  color: #d9eadc;
+  border-color: #60b49e;
+}
+.lesson-detail-page .quiz-results--retry,
+.lesson-detail-page .quiz-retry,
+.lesson-detail-page .review-banner { background: #362e21; color: #f2d59a; border-color: #bc9650; }
+.lesson-detail-page .quiz-results-score,
+.lesson-detail-page .quiz-results__dialogue strong,
+.lesson-detail-page .quiz-answer-review__item--incorrect h2 { color: #f0d398; }
+.lesson-detail-page .lesson-comic,
+.lesson-detail-page .lesson-comic-layout--ending .lesson-scene-sequence { background: #0b232c; border-color: #8d794f; }
+.lesson-detail-page :focus-visible { outline-color: #f3cd77; }

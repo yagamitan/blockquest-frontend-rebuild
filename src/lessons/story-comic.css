@@ -1,0 +1,8 @@
+.story-comic{border:1px solid #927b50;border-radius:15px;overflow:hidden;background:#122b35;box-shadow:0 12px 28px #07171d55;margin:0 0 16px}
+.story-comic__label{margin:0;padding:9px 13px;color:#efd090;font-size:.72rem;font-weight:700;letter-spacing:.12em}
+.story-comic img{display:block;width:100%;height:auto;aspect-ratio:508/252;object-fit:cover}
+.story-comic__speech{display:grid;gap:9px;padding:12px}
+.story-comic__speech p{position:relative;margin:0;padding:10px 13px;border:1px solid #8d774e;border-radius:12px;background:#f5e8cc;color:#172b34;line-height:1.38}
+.story-comic__speech p:nth-child(2){background:#dceee6;border-color:#6f9b89}
+.story-comic__speech strong{display:block;font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:#435c54}
+.story-comic__speech span{font-weight:600}

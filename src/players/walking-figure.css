@@ -1,0 +1,11 @@
+.walking-figure{width:100%;height:100%;overflow:visible}
+.walk-part{transform-box:view-box}
+.walk-leftLeg{transform-origin:145px 275px;animation:walk-stride .62s ease-in-out infinite alternate}
+.walk-rightLeg{transform-origin:175px 275px;animation:walk-stride .62s ease-in-out infinite alternate-reverse}
+.walk-leftArm{transform-origin:115px 178px;animation:walk-arm .62s ease-in-out infinite alternate-reverse}
+.walk-rightArm{transform-origin:205px 178px;animation:walk-arm .62s ease-in-out infinite alternate}
+.walk-core{animation:walk-core .62s ease-in-out infinite alternate}
+@keyframes walk-stride{from{transform:rotate(-9deg) translateY(-2px)}to{transform:rotate(9deg) translateY(-2px)}}
+@keyframes walk-arm{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@keyframes walk-core{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.walk-part{animation:none!important}}

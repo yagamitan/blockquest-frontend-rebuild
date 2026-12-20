@@ -2113,3 +2113,5 @@ body {
 .home-guide__scene .home-guide__mascot {
   filter: drop-shadow(0 8px 10px rgb(5 13 28 / 38%));
 }
+
+.language-picker{position:relative;display:flex;align-items:center;gap:6px;color:#d9e9eb}.language-picker select,.language-picker button{color:#e8f6f3;background:#12313b;border:1px solid #54717a;border-radius:8px;padding:7px;font:inherit}.language-picker span{position:absolute;top:100%;right:0;z-index:30;width:230px;background:#102a35;color:#e7d4a5;padding:8px;border-radius:8px;font-size:12px}.language-picker button{cursor:pointer;font-size:12px}

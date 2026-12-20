@@ -1,70 +1,75 @@
-import { NavLink } from "react-router";
+import { LanguagePicker, useLanguage } from "../language/LanguageContext";
+import { Avatar } from "../players/Avatar";
+import { getTitle } from "../players/titles";
+import { useEffect, useState } from "react";
+import { NavLink, useLocation } from "react-router";
 import { useAuth } from "../auth/AuthContext";
 
+const API = import.meta.env.VITE_API;
+const XP_PER_LESSON = 100;
+const XP_PER_LEVEL = 250;
+
 export default function Navbar() {
-  const { token, logout } = useAuth();
-  const xp = 50;
-  const nextLevelXp = 250;
-  const xpPercent = (xp / nextLevelXp) * 100;
+  const { t } = useLanguage();
+  const { token, logout, isAdmin } = useAuth();
+  const { pathname } = useLocation();
+  const [completed, setCompleted] = useState(0);
+  const [player, setPlayer] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    if (!token) {
+      setCompleted(0);
+      return;
+    }
+    async function loadProgress() {
+      try {
+        const response = await fetch(API + "/users/me", {
+          headers: { Authorization: "Bearer " + token },
+        });
+        if (!response.ok) return;
+        const data = await response.json();
+        if (active) { setCompleted(data.completed); setPlayer(data); }
+      } catch {
+        if (active) setCompleted(0);
+      }
+    }
+    loadProgress();
+    window.addEventListener("blockquest-player-updated", loadProgress);
+    return () => { active = false; window.removeEventListener("blockquest-player-updated", loadProgress); };
+  }, [token, pathname]);
+
+  const totalXp = completed * XP_PER_LESSON;
+  const level = Math.floor(totalXp / XP_PER_LEVEL) + 1;
+  const levelXp = totalXp % XP_PER_LEVEL;
+  const rank = getTitle(totalXp);
 
   return (
     <header id="navbar">
-      {token ? (
-        <div className="player-status">
-          <span className="player-level">Lv. 1</span>
-          <span className="player-rank">Explorer</span>
-          <div className="player-xp">
-            <div className="player-xp__labels">
-              <span>Quest XP</span>
-              <strong>{xp} / {nextLevelXp} XP</strong>
-            </div>
-            <div
-              className="player-xp__track"
-              role="progressbar"
-              aria-label="Experience points toward the next level"
-              aria-valuenow={xp}
-              aria-valuemin={0}
-              aria-valuemax={nextLevelXp}
-            >
-              <span style={{ width: `${xpPercent}%` }} />
-            </div>
+      <div className="player-status">
+        <span className="player-level">Lv. {level}</span>
+        <span className="player-rank">{rank}</span>
+        <div className="player-xp">
+          <div className="player-xp__track" role="progressbar"
+            aria-label="Experience toward the next level"
+            aria-valuenow={levelXp} aria-valuemin={0} aria-valuemax={XP_PER_LEVEL}>
+            <span style={{ width: `${(levelXp / XP_PER_LEVEL) * 100}%` }} />
           </div>
+          <strong>{levelXp} / {XP_PER_LEVEL} XP</strong>
         </div>
-      ) : (
-        <NavLink className="navbar-brand" to="/">BlockQuest</NavLink>
-      )}
-      <nav>
+      </div>
+      <LanguagePicker />
+      <nav aria-label="Account">
         {token ? (
           <>
-            <div className="player-tools">
-              <span className="player-profile" title="Profile coming soon">
-                <span className="player-profile__avatar" aria-hidden="true">
-                  👤
-                </span>
-                Explorer
-                <span aria-hidden="true">⌄</span>
-              </span>
-              <span
-                className="player-tool"
-                role="img"
-                aria-label="Notifications coming soon"
-              >
-                🔔
-              </span>
-              <span
-                className="player-tool"
-                role="img"
-                aria-label="Settings coming soon"
-              >
-                ⚙
-              </span>
-            </div>
-            <button onClick={logout}>Log out</button>
+            <span className={"player-profile " + (player?.equipped?.map((item) => item.item_key).join(" ") || "")}><Avatar player={player} /> {player?.username || rank}</span>
+            {isAdmin && <NavLink to="/admin">Admin Desk</NavLink>}
+            <button onClick={logout}>{t("Log out")}</button>
           </>
         ) : (
           <>
-            <NavLink to="/login">Log in</NavLink>
-            <NavLink to="/register">Register</NavLink>
+            <NavLink to="/login">{t("Log in")}</NavLink>
+            <NavLink to="/register">{t("Register")}</NavLink>
           </>
         )}
       </nav>

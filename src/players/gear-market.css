@@ -1,0 +1,14 @@
+.gear-market{margin:30px 0;padding:24px;background:#0b202d;color:#e9f1f2;border:1px solid #78663f;border-radius:18px}
+.gear-market h2,.gear-market h3{color:#f1ce87}
+.gear-stage{display:flex;align-items:center;gap:24px;background:radial-gradient(ellipse at 25% 50%,#205c65,#122b3c 55%,#101e30);border:1px solid #53646a;border-radius:14px;padding:16px}
+.gear-stage .explorer-figure{width:190px;max-height:300px}
+.gear-filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.gear-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px}
+.gear-card{background:linear-gradient(145deg,#183647,#102331);border:1px solid #47616c;border-radius:13px;padding:14px;min-width:0}
+.gear-art{display:block;width:100%;height:125px;background:radial-gradient(ellipse,#244953,transparent 70%)}
+.gear-card small,.gear-set{color:#80ddce}
+.gear-market button{background:#173b47;color:#e9f1f2;border:1px solid #527580;border-radius:8px;padding:7px 10px;margin:3px;cursor:pointer}
+.gear-market button[aria-pressed=true]{border-color:#67e6cd;color:#67e6cd}
+.gear-market button:disabled{opacity:.55;cursor:default}
+
+.gear-illustration{display:block;width:100%;height:150px;object-fit:contain;background:radial-gradient(ellipse,#28505d,transparent 70%)}

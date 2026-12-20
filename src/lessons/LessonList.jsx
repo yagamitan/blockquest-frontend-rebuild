@@ -1,3 +1,5 @@
+import { LocalText, useLanguage } from "../language/LanguageContext";
+import WorldEntrance from "../players/WorldEntrance";
 import { Link } from "react-router";
 import { useEffect, useState } from "react";
 import { useAuth } from "../auth/AuthContext";
@@ -18,10 +20,10 @@ const electiveRoutes = [
       "Learn how Ethereum works and how smart contracts power tokens and apps.",
   },
   {
-    scene: "wallets",
-    title: "Wallets & Safety",
+    scene: "defi",
+    title: "DeFi & Decentralized Exchanges",
     description:
-      "Understand public and private keys, hot and cold wallets, and common crypto scams.",
+      "Explore liquidity pools, swaps, lending and the risks behind DeFi protocols.",
   },
   {
     scene: "tokenomics",
@@ -44,9 +46,11 @@ const electiveRoutes = [
 ];
 
 export default function LessonList() {
-  const { token, logout } = useAuth();
+  const { t } = useLanguage();
+  const { token, logout, isAdmin } = useAuth();
   const [progress, setProgress] = useState([]);
   const [lessons, setLessons] = useState([]);
+  const [catalog, setCatalog] = useState([]);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -59,7 +63,8 @@ export default function LessonList() {
         }
 
         const data = await response.json();
-        setLessons(data);
+        setCatalog(data);
+        setLessons(data.filter((lesson) => (lesson.path_key || "main") === "main"));
       } catch (error) {
         setError(error.message);
       }
@@ -97,6 +102,13 @@ export default function LessonList() {
     loadProgress();
   }, [token, logout]);
 
+  const previewLessons = [
+    { title: "What Is Cryptocurrency?", summary: "The basics of digital assets and why they matter." },
+    { title: "How Does a Blockchain Work?", summary: "Understand how transactions are recorded and secured." },
+  ];
+  const showingPreview = Boolean(error && lessons.length === 0);
+  const visibleLessons = showingPreview ? previewLessons : lessons;
+
   const progressByLessonId = new Map(
     progress.map((item) => [item.lesson_id, item.completed]),
   );
@@ -109,7 +121,7 @@ export default function LessonList() {
     : 0;
 
   function isLessonUnlocked(index) {
-    return index === 0 || lessons
+    return isAdmin || index === 0 || lessons
       .slice(0, index)
       .every((lesson) => progressByLessonId.get(lesson.id));
   }
@@ -123,129 +135,80 @@ export default function LessonList() {
   return (
     <section className="lesson-page lesson-home">
       <div className="welcome-banner">
-        <div>
-          <p className="welcome-banner__eyebrow">YOUR FIRST CRYPTO QUEST</p>
-          <h1 className="page-title">Welcome to BlockQuest!</h1>
-          <p className="page-subtitle">
-            A crypto learning RPG for beginners.
-          </p>
-          <p className="welcome-banner__dialogue">
-            <strong>Mr. B:</strong> I&apos;m your blockchain guide. I&apos;ll explain the
-            blocks; you keep your private keys away from strangers. Deal?
-          </p>
+        <div className="welcome-banner__copy">
+          <h1><LocalText>Welcome to BlockQuest!</LocalText></h1>
+          <p className="welcome-banner__subtitle"><LocalText>A Crypto Education RPG</LocalText></p>
+          <p><LocalText>Learn blockchain step by step, build real skills, and grow your crypto knowledge with fun quests.</LocalText></p>
         </div>
-        <img
-          className="welcome-banner__mr-b"
-          src="/images/mr-b.png"
-          alt="Mr. B, your blockchain guide"
-        />
+        <div className="welcome-banner__character">
+          <p className="welcome-banner__dialogue">
+            <strong><LocalText>Hi, Explorer! I’m Mr. B!</LocalText></strong>
+            I’ll be your blockchain guide. Let’s build your crypto knowledge step by step!
+          </p>
+
+        </div>
       </div>
+
+      <WorldEntrance />
+      {error && <p className="home-error" role="status">{showingPreview ? "Learning server is unavailable. Showing a lesson preview." : error}</p>}
 
       <div className="home-dashboard">
         <div className="home-dashboard__main">
-          {error && <p role="alert">{error}</p>}
-
-          <section className="course-section course-section--main">
-            <div className="main-quest-map">
-              <div className="course-section__intro">
-              <h2>Main Quest</h2>
-              <p>Build your blockchain foundations one lesson at a time.</p>
-              <div className="main-quest-progress">
-                <span>Quest progress</span>
-                <strong>{progressPercent}%</strong>
-                <div className="main-quest-progress__track">
-                  <span style={{ width: `${progressPercent}%` }} />
-                </div>
+          <section className="quest-map-panel" aria-labelledby="main-quest-title">
+            <div className="quest-map-panel__header">
+              <h2 id="main-quest-title"><span aria-hidden="true">⚑</span> {t("Main Quest")}</h2>
+              <p><LocalText>Build your blockchain foundations one lesson at a time.</LocalText></p>
+              <div className="quest-map-panel__progress">
+                <strong>Progress: {progressPercent}%</strong>
+                <span className="quest-map-panel__track"><span style={{ width: `${progressPercent}%` }} /></span>
               </div>
             </div>
-              <ul className="lesson-list">
-                {lessons.map((lesson, index) => (
-                  <li
-                    className={`lesson-card${
-                      isLessonUnlocked(index) ? "" : " lesson-card--locked"
-                    }${
-                      progressByLessonId.get(lesson.id)
-                        ? " lesson-card--completed"
-                        : ""
-                    }${
-                      isLessonUnlocked(index) &&
-                      !progressByLessonId.has(lesson.id)
-                        ? " lesson-card--ready"
-                        : ""
-                    }`}
-                    key={lesson.id}
-                  >
-                    <p className="lesson-step">Lesson {index + 1}</p>
-                    <h2>
-                      {isLessonUnlocked(index) ? (
-                        <Link to={`/lessons/${lesson.id}`}>
-                          {lesson.title}
-                        </Link>
-                      ) : (
-                        <span>{lesson.title}</span>
-                      )}
-                    </h2>
-                    <p className="lesson-category">{lesson.category}</p>
-                    <p className="lesson-summary">{lesson.summary}</p>
-                    {progressByLessonId.get(lesson.id) && (
-                      <p className="lesson-status lesson-status--completed">
-                        ✅️ Completed
-                      </p>
-                    )}
-                    {progressByLessonId.has(lesson.id) &&
-                      !progressByLessonId.get(lesson.id) && (
-                        <p className="lesson-status lesson-status--in-progress">
-                          🟡 In progress
-                        </p>
-                      )}
-                    {isLessonUnlocked(index) &&
-                      !progressByLessonId.has(lesson.id) && (
-                        <p className="lesson-status lesson-status--ready">
-                          ✨ Ready to start
-                        </p>
-                      )}
-                    {isLessonUnlocked(index) ? (
-                      <Link
-                        className={`lesson-card__action${
-                          progressByLessonId.get(lesson.id)
-                            ? " lesson-card__action--review"
-                            : ""
-                        }`}
-                        to={`/lessons/${lesson.id}`}
-                      >
-                        {progressByLessonId.get(lesson.id)
-                          ? "Review lesson"
-                          : "Start lesson"} {" "}
-                        <span aria-hidden="true">→</span>
-                      </Link>
-                    ) : (
-                      <p className="lesson-status lesson-status--locked">
-                        🔒 Pass the previous lesson exam to unlock this chapter.
-                      </p>
-                    )}
-                  </li>
-                ))}
+            <div className="quest-map-panel__landscape">
+              <ul className="quest-map-panel__lessons">
+                {visibleLessons.map((lesson, index) => {
+                  const unlocked = !showingPreview && isLessonUnlocked(index);
+                  const completed = progressByLessonId.get(lesson.id);
+                  return (
+                    <li className={`map-lesson ${unlocked ? "map-lesson--open" : "map-lesson--locked"} ${showingPreview && index === 0 ? "map-lesson--preview" : ""}`} key={lesson.id ?? lesson.title}>
+                      <span className="map-lesson__icon" aria-hidden="true">{completed ? "✓" : unlocked ? "▤" : "🔒"}</span>
+                      <div className="map-lesson__copy">
+                        <span className="map-lesson__number">Lesson {index + 1}</span>
+                        <h3><LocalText>{lesson.title}</LocalText></h3>
+                        <p><LocalText>{lesson.summary}</LocalText></p>
+                        {unlocked ? (
+                          <Link className="map-lesson__action" to={`/lessons/${lesson.id}`}>
+                            {t(completed ? "Review Lesson" : "Open Lesson")} <span aria-hidden="true">→</span>
+                          </Link>
+                        ) : (
+                          <span className="map-lesson__locked">🔒 {showingPreview ? "Preview" : "Pass the previous exam"}</span>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
+              <span className="quest-map-panel__stamp" aria-hidden="true"><LocalText>MAIN QUEST</LocalText></span>
             </div>
           </section>
 
-          <section className="course-section">
-            <div className="course-section__intro">
-              <h2>Side Quests</h2>
-              <p>Explore more crypto topics and discover new learning paths.</p>
+          <section className="side-quests" aria-labelledby="side-quests-title">
+            <div className="side-quests__heading">
+              <h2 id="side-quests-title"><span aria-hidden="true">✥</span> {t("Side Quests")}</h2>
+              <p><LocalText>Explore specialized crypto topics and plan your next learning route.</LocalText></p>
+              <span className="side-quests__stamp" aria-hidden="true"><LocalText>CHAPTER ROUTES</LocalText></span>
             </div>
-
-            <div className="route-grid">
+            <div className="side-quests__grid">
               {electiveRoutes.map((route) => (
-                <article className="route-card" key={route.title}>
-                  <span
-                    className={`route-card__art-wrap route-card__scene route-card__scene--${route.scene}`}
-                    aria-hidden="true"
-                  />
-                  <div className="route-card__content">
-                    <h3>{route.title}</h3>
-                    <p>{route.description}</p>
-                    <p className="route-card__hint">🔒 Coming soon</p>
+                <article className="side-quest" key={route.scene}>
+                  <div className={`side-quest__art side-quest__art--${route.scene}`} aria-hidden="true" />
+                  <div className="side-quest__copy">
+                    <h3><LocalText>{route.title}</LocalText></h3>
+                    <p><LocalText>{route.description}</LocalText></p>
+                    {(() => {
+                      const target = catalog.find((item) => item.path_key === route.scene);
+                      return target && token ? <Link to={`/lessons/${target.id}`}><LocalText>Open path →</LocalText></Link>
+                        : <span>{target ? t("Log in to explore") : "🔒 " + t("Coming soon")}</span>;
+                    })()}
                   </div>
                 </article>
               ))}
@@ -253,69 +216,26 @@ export default function LessonList() {
           </section>
         </div>
 
-        <aside className="home-guide" aria-labelledby="home-guide-title">
-          <div className="home-guide__heading">
-            <span aria-hidden="true">✦</span>
-            <h2 id="home-guide-title">B&apos;s Guide</h2>
+        <aside className="quest-guide" aria-labelledby="home-guide-title">
+          <h2 id="home-guide-title">✦ {t("B’s Guide")}</h2>
+          <div className="quest-guide__scene">
+            <img src="/images/night-guide.png" alt="Mr. B sitting with his lantern" />
           </div>
-          <div className="home-guide__scene">
-            <img
-              className="home-guide__mascot"
-              src="/images/mr-b-boss-win.png"
-              alt="Mr. B celebrates your progress"
-            />
+          <div className="quest-guide__message">
+            <strong>{nextLesson ? "You’re doing great!" : lessons.length ? "Quest complete!" : "Welcome, Explorer!"}</strong>
+            <p>{nextLesson
+              ? "Keep going! Every lesson brings you closer to mastering the blockchain basics."
+              : lessons.length ? "Main Quest cleared. I expected nothing less. Mostly." : "Your learning adventure starts with the first lesson."}</p>
           </div>
-          <p className="home-guide__quote">
-            <strong>Mr. B:</strong> {nextLesson
-              ? "Your next checkpoint is ready. Try not to look too impressed."
-              : "Main Quest cleared. I expected nothing less. Mostly."}
-          </p>
-
-          {nextLesson ? (
-            <Link
-              className="home-guide__next"
-              to={`/lessons/${nextLesson.id}`}
-            >
-              <span>Next checkpoint</span>
-              <strong>{nextLesson.title}</strong>
-              <span className="home-guide__next-action">
-                Continue quest <span aria-hidden="true">→</span>
-              </span>
-            </Link>
-          ) : (
-            <p className="home-guide__complete">All main lessons cleared!</p>
-          )}
-
-          <section className="course-progress home-guide__progress">
-            <div className="course-progress__summary">
-              <h2>Course progress</h2>
-              <p>{completedCount} of {lessons.length} lessons completed</p>
-            </div>
-            <div
-              className="course-progress__track"
-              role="progressbar"
-              aria-label="Course progress"
-              aria-valuenow={progressPercent}
-              aria-valuemin={0}
-              aria-valuemax={100}
-            >
-              <div
-                className="course-progress__fill"
-                style={{ width: `${progressPercent}%` }}
-              />
-            </div>
-            <p className="course-progress__percent">
-              {progressPercent}% complete
-            </p>
-          </section>
+          <div className="quest-guide__progress">
+            <strong>▥ {t("Course progress")}</strong>
+            <span className="quest-map-panel__track"><span style={{ width: `${progressPercent}%` }} /></span>
+            <p>{completedCount} of {lessons.length} lessons completed</p>
+          </div>
+          {nextLesson && <Link className="quest-guide__next" to={`/lessons/${nextLesson.id}`}><LocalText>Continue quest →</LocalText></Link>}
         </aside>
-
-        <img
-          className="home-dashboard__compass"
-          src="/images/quest-compass.svg"
-          alt=""
-        />
       </div>
+      <div className="quest-world-footer" aria-hidden="true" />
     </section>
   );
 }

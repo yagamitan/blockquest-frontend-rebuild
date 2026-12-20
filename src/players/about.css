@@ -1,0 +1,76 @@
+.about-page { max-width: 1200px; margin: 0 auto; }
+.about-heading { padding: 12px 0; }
+.about-heading h1, .team-department h2, .about-founder h2 {
+  font-family: Georgia, serif;
+  color: #f2d494;
+}
+.about-heading h1 { margin: 6px 0; }
+.about-heading > p:last-child, .team-department header p { color: #bfd2cc; }
+.about-founder {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px;
+  margin: 18px 0 32px;
+  border: 1px solid #8e7549;
+  border-left: 4px solid #d5ac60;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #1c4046, #10252f);
+}
+.founder-portrait {
+  width: clamp(110px, 18vw, 210px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #b99a58;
+  flex-shrink: 0;
+}
+.founder-bio h2 { margin: 6px 0; }
+.team-department { margin: 28px 0; }
+.team-department header { border-bottom: 1px solid #536b68; padding-bottom: 10px; }
+.team-department h2, .team-department header p { margin: 4px 0; }
+.about-cast {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.team-card {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px;
+  border: 1px solid #486569;
+  border-radius: 14px;
+  background: linear-gradient(140deg, #193a40, #10252f);
+}
+.team-art {
+  width: 96px;
+  height: 96px;
+  flex: 0 0 96px;
+  border: 1px solid #a98c54;
+  border-radius: 12px;
+  overflow: hidden;
+  background-repeat: no-repeat;
+  background-color: #10252f;
+}
+.team-art--paired { background-size: 200% auto; }
+.team-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.team-card-copy { min-width: 0; }
+.team-card small { color: #8fdac9; font-size: .75rem; }
+.team-card h3 { margin: 4px 0; color: #f3d393; font-family: Georgia, serif; }
+.team-card p { margin: 0; color: #d0ded8; font-size: .9rem; line-height: 1.5; }
+.team-disclaimer { color: #a9c0ba; font-size: .85rem; }
+.site-footer { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 18px 24px; color: #a9c0ba; font-size: .85rem; border-top: 1px solid #38545b; }
+.site-footer a { color: #a2dfcf; }
+@media (max-width: 560px) {
+  .about-founder { align-items: flex-start; gap: 12px; padding: 12px; }
+  .founder-portrait { width: 90px; }
+}.team-art { background-color: transparent; }
+.team-art img { object-fit: contain; }
+.team-art--paired { background-size: 200% 100% !important; }
+.founder-portrait { object-fit: contain; background: transparent; border: 0; }
+.team-art, .founder-portrait { background-color: transparent; background-repeat: no-repeat; }
+.team-art { border: 0; }
+.founder-portrait { border: 0; }
+.studio-portrait--founder.founder-portrait { background-image: url(/images/crew/unified-core.png); background-size: 300% 200%; background-position: 100% 100%; background-repeat: no-repeat; }

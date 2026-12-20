@@ -1,0 +1,11 @@
+.membership-page { color: #d5e1db; }
+.membership-hero, .membership-perk, .membership-notice { border: 1px solid #57746e; border-radius: 16px; background: linear-gradient(135deg, #163b42, #0b202b); padding: 22px; }
+.membership-hero { border-color: #9a814b; background: radial-gradient(ellipse at top right, #31595a, transparent 60%), linear-gradient(130deg, #17363e, #0c1e2b); }
+.membership-status, .membership-lock { display: inline-block; border: 1px solid #8e774b; color: #f3d494; border-radius: 20px; padding: 5px 11px; font: 700 .75rem system-ui, sans-serif; }
+.membership-page h2, .membership-page h3 { color: #f1d79e; font-family: Georgia, serif; }
+.membership-page > h2 { margin-top: 28px; }
+.membership-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 14px; }
+.membership-perk h3 { margin: 14px 0 6px; }
+.membership-page p { line-height: 1.6; }
+.membership-notice { margin-top: 20px; }
+.membership-notice a { color: #8ce5d1; }

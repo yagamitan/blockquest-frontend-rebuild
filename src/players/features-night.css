@@ -1,0 +1,74 @@
+.feature-page, .auth-page {
+  color: #e7e8de;
+  padding: clamp(18px, 3vw, 42px);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.feature-page h1, .auth-page h1, .feature-card h2 {
+  color: #f4dfac;
+  font-family: Georgia, serif;
+}
+.feature-page h1, .auth-page h1 { font-size: clamp(2rem, 3vw, 3rem); margin: 8px 0 12px; }
+.feature-kicker {
+  color: #76dbcd;
+  font-size: .76rem;
+  letter-spacing: .15em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 20px 0; }
+.feature-card, .feature-balance, .auth-page form, .social-login {
+  background: linear-gradient(135deg, #12323b, #0a222c);
+  border: 1px solid #596b60;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 5px 16px #0003;
+}
+.feature-card p { color: #ccdad5; }
+.feature-card .feature-kicker { color: #76dbcd; }
+.feature-card button, .auth-page button {
+  background: #11665f;
+  color: #f1f7ef;
+  border: 1px solid #48af9e;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+.feature-card button:disabled, .auth-page button:disabled { opacity: .55; cursor: not-allowed; }
+.feature-page a, .auth-page a, .player-page a { color: #83e4d1; }
+.feature-balance { margin-top: 18px; color: #8ef1de; }
+.shop-symbol { font-size: 2.4rem; color: #e8c477; }
+.practice-options, .social-login { display: grid; gap: 8px; }
+.practice-options button { text-align: left; }
+.title-collection { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.title-collection > div { padding: 10px; border: 1px solid #647d70; border-radius: 8px; }
+.title-collection small { display: block; color: #9accc2; }
+.title-collection .title-locked { opacity: .55; }
+.auth-page { max-width: 540px; }
+.auth-page form { display: grid; gap: 14px; margin: 18px 0; }
+.auth-page label { display: grid; gap: 5px; }
+.auth-page input { background: #071b24; color: #e9eee7; border: 1px solid #59736e; border-radius: 6px; padding: 9px; }
+.social-login { margin-bottom: 15px; }
+.social-login button { display: flex; justify-content: space-between; }
+.social-login small { font-size: .75rem; }
+@media (max-width: 1100px) {
+  .feature-grid, .title-collection { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.player-profile.bronze-frame, .player-stats.bronze-frame { border: 2px solid #bd8657 !important; }
+.player-profile.teal-frame, .player-stats.teal-frame { border: 2px solid #55d9cc !important; box-shadow: 0 0 12px #37b8a966; }
+.player-profile.gold-badge, .player-stats.gold-badge h2 { color: #f6ce70 !important; }
+.player-profile.star-badge, .player-stats.star-badge h2 { color: #a8d7ff !important; }
+
+.username-form { display: flex; align-items: end; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+.username-form label { display: grid; gap: 5px; color: #c9dcd7; }
+.username-form input { background: #09222c; color: #f0ead8; border: 1px solid #67817c; padding: 9px; border-radius: 7px; }
+.username-form button { background: #11665f; color: #fff; border: 1px solid #48af9e; border-radius: 8px; padding: 10px 15px; cursor: pointer; }
+.username-form button:disabled { opacity: .55; cursor: not-allowed; }
+
+.social-login__heading { margin: 0 0 5px; color: #d6c596; font-family: Georgia, serif; }
+.social-login .social-login__button { display: flex; align-items: center; justify-content: flex-start; gap: 10px; background: #123640; border-color: #486866; }
+.social-login__button small { margin-left: auto; color: #d4dfd9; }
+.social-mark { display: inline-grid; place-items: center; min-width: 27px; height: 27px; border-radius: 7px; background: #e1e9df; color: #15343c; font-weight: 800; }
+.social-mark--facebook { background: #78a8ff; }
+.social-mark--discord { background: #a5a3ff; }

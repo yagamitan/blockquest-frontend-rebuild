@@ -1,0 +1,31 @@
+.app-shell:has(.academy-hall){
+  background:#091b28;color:#e8f1ed;min-height:100vh;
+  --academy-gold:#f2d397;
+}
+.app-shell:has(.academy-hall) .main-column,
+.app-shell:has(.academy-hall) .page-content{
+  background:radial-gradient(ellipse at 90% 0%,#163c47 0%,#0b2330 36%,#091b28 75%);
+  color:#e8f1ed;
+}
+.app-shell:has(.academy-hall) .sidebar,
+.app-shell:has(.academy-hall) #navbar{
+  background:#0c2431;color:#e6f1ed;border-color:#36515a;
+}
+.app-shell:has(.academy-hall) .nav-link{color:#d9e5e0}
+.app-shell:has(.academy-hall) .nav-link.selected{background:#174b49;color:#a2f4dc}
+.app-shell:has(.academy-hall) .sidebar-brand{background:#e8f1e7;border-radius:10px;padding:4px}
+.app-shell:has(.academy-hall) #navbar :is(.player-rank,.player-xp strong){color:#e1eee8}
+.app-shell:has(.academy-hall) .site-footer{background:#0b202b;color:#b8ccc9}
+.academy-hall{max-width:1450px;background:transparent;padding:0;border-radius:0}
+.academy-hero{min-height:215px;background:linear-gradient(90deg,#071d29f5 5%,#0b293bd9 46%,#14364b45),url('/images/b-guide-observatory.png') center 42%/cover}
+.academy-crest{display:none}
+.academy-welcome{margin-top:18px;padding:24px;border:1px solid #395764;border-radius:16px;background:linear-gradient(135deg,#123541,#0c2330)}
+.academy-welcome h2{margin-bottom:8px}
+.academy-welcome p{color:#b9cecc;margin:0 0 14px}
+.academy-welcome .academy-login{display:inline-block;background:#176458;color:#ecfff6;border:1px solid #67c3ad;padding:9px 18px;border-radius:9px;text-decoration:none;font-weight:700}
+.academy-preview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:18px}
+.academy-preview-card{border:1px solid #3c5962;background:#102d39;border-radius:13px;padding:16px}
+.academy-preview-card span{color:#e6c680;font-size:24px}
+.academy-preview-card h3{color:#f2d397;font:700 20px Georgia,serif;margin:8px 0 4px}
+.academy-preview-card p{margin:0;font-size:.9rem}
+.academy-hall a:focus-visible,.academy-hall button:focus-visible{outline:2px solid #86e3ce;outline-offset:3px}

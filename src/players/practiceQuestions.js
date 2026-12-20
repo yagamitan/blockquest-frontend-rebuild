@@ -1,0 +1,10 @@
+export const practiceQuestions = [
+  { question: "A wallet asks for your seed phrase to fix a transaction. What should you do?", options: ["Share it privately", "Never share it", "Post it in the support chat"], answer: 1, explanation: "A seed phrase controls your funds. Legitimate support never needs it." },
+  { question: "A token costs $2 and has 10 million circulating tokens. What is its market cap?", options: ["$20 million", "$5 million", "$10 million"], answer: 0, explanation: "Market cap is price multiplied by circulating supply." },
+  { question: "What usually pays for executing a transaction on Ethereum?", options: ["A password", "Gas fees", "A mining subscription"], answer: 1, explanation: "Gas measures computational work; transaction fees are paid in ETH." },
+  { question: "Which supply excludes tokens that are not yet circulating?", options: ["Total supply", "Maximum supply", "Circulating supply"], answer: 2, explanation: "Circulating supply estimates tokens available in the market." },
+  { question: "A stranger promises guaranteed returns from a token. What is the safest response?", options: ["Send a small test payment", "Verify independently and avoid sending funds", "Share your private key"], answer: 1, explanation: "Guaranteed returns are a common scam warning sign." },
+  { question: "What does proof of stake use to help secure a network?", options: ["Staked assets", "A public password", "A central bank"], answer: 0, explanation: "Validators commit assets under the network's consensus rules." },
+  { question: "Which is safe to share as a receiving destination?", options: ["Private key", "Seed phrase", "Public wallet address"], answer: 2, explanation: "A public address can receive funds; keep private keys secret." },
+  { question: "If circulating supply grows while demand stays constant, what may happen?", options: ["Price may face downward pressure", "Price must double", "Supply cannot affect price"], answer: 0, explanation: "More available supply can pressure price, although markets have many other drivers." },
+];

@@ -1,0 +1,14 @@
+.chain-diagram {
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid #3c6d72;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #102f3c, #0a202a);
+  color: #dcece8;
+}
+.chain-diagram figcaption { color: #edce89; font-weight: 700; margin-bottom: 12px; }
+.chain-diagram__stages, .chain-diagram__step { display: flex; align-items: center; gap: 8px; }
+.chain-diagram__stages { flex-wrap: wrap; }
+.chain-diagram__node { padding: 8px 12px; border: 1px solid #438d88; border-radius: 8px; background: #14474b; color: #dcfff4; }
+.chain-diagram__arrow { color: #dfb86c; }
+.chain-diagram p { color: #bdd0cb; font-size: .9rem; margin: 10px 0 0; }

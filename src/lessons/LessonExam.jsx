@@ -1,3 +1,4 @@
+import { useTranslatedLesson, useLanguage } from "../language/LanguageContext";
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import { useAuth } from "../auth/AuthContext";
@@ -7,7 +8,9 @@ const API = import.meta.env.VITE_API;
 export default function LessonExam() {
   const { id } = useParams();
   const { token, logout } = useAuth();
-  const [lesson, setLesson] = useState(null);
+  const [rawLesson, setLesson] = useState(null);
+  const lesson = useTranslatedLesson(rawLesson);
+  const { t } = useLanguage();
   const [nextLessonId, setNextLessonId] = useState(null);
   const [selectedOptions, setSelectedOptions] = useState({});
   const [result, setResult] = useState(null);
@@ -29,7 +32,10 @@ export default function LessonExam() {
     async function loadExam() {
       try {
         const [lessonResponse, lessonsResponse] = await Promise.all([
-          fetch(`${API}/lessons/${id}`, { signal: controller.signal }),
+          fetch(`${API}/lessons/${id}`, {
+            signal: controller.signal,
+            headers: token ? { Authorization: `Bearer ${token}` } : {},
+          }),
           fetch(`${API}/lessons`, { signal: controller.signal }),
         ]);
 
@@ -46,9 +52,10 @@ export default function LessonExam() {
             `This chapter needs 10 exam questions, but the backend returned ${lessonData.questions?.length ?? 0}. Start blockquest-backend-rebuild-local and run npm run db:seed.`,
           );
         }
-        const currentIndex = lessons.findIndex((item) => item.id === lessonData.id);
+        const pathLessons = lessons.filter((item) => (item.path_key || "main") === (lessonData.path_key || "main"));
+        const currentIndex = pathLessons.findIndex((item) => item.id === lessonData.id);
         setLesson(lessonData);
-        setNextLessonId(lessons[currentIndex + 1]?.id ?? null);
+        setNextLessonId(pathLessons[currentIndex + 1]?.id ?? null);
       } catch (loadError) {
         if (loadError.name !== "AbortError") setLoadingError(loadError.message);
       }
@@ -56,7 +63,7 @@ export default function LessonExam() {
 
     loadExam();
     return () => controller.abort();
-  }, [id]);
+  }, [id, token]);
 
   const questions = lesson?.questions ?? [];
 
@@ -141,7 +148,7 @@ export default function LessonExam() {
       <section className="quick-check">
         <div className="quiz-heading">
           <p className="quiz-kicker">BOSS BATTLE</p>
-          <h1>{lesson.title}: Final Challenge</h1>
+          <h1>{lesson.title}: {t("Final Challenge")}</h1>
           <p>
             10 questions. Get at least {passingScore} right to clear the boss and unlock the next chapter.
           </p>

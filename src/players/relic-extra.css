@@ -1,0 +1,9 @@
+.relic-art.relic-art--mark{display:grid;place-items:center;aspect-ratio:2.25;background:radial-gradient(ellipse at 50% 65%,#216052,#0c2530 70%);overflow:hidden}
+.relic-art--mark svg{width:42%;height:auto;filter:drop-shadow(0 0 12px #66cbbb55)}
+.relic-preview{display:flex;gap:9px;align-items:center;padding:9px;color:#e7d4a5;font-size:.8rem}
+.explorer-avatar__badge svg{width:100%;height:100%}
+.explorer-avatar__badge{background:#102b35;border:0;overflow:hidden}
+.relic-art--mark img{width:100%;height:100%;object-fit:contain;filter:none}
+.explorer-avatar__badge img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.explorer-avatar__frame{position:absolute;inset:-12%;border-radius:50%;pointer-events:none;background-size:cover;
+ mask-image:radial-gradient(circle,transparent 48%,#000 50%,#000 68%,transparent 70%);}

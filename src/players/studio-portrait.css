@@ -1,0 +1,16 @@
+.studio-portrait {
+  display: block;
+  aspect-ratio: 1;
+  background-repeat: no-repeat;
+}
+.studio-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.studio-portrait--founder {
+  background-image: url(/images/crew/unified-core.png);
+  background-size: 300% 200%;
+  background-position: 100% 100%;
+}

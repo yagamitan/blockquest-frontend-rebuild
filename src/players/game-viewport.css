@@ -1,0 +1,47 @@
+.bq-game-viewport {
+  position: fixed; inset: 0; z-index: 10000; overflow: auto;
+  background: radial-gradient(ellipse at 20% 0%, #193f48 0%, #0b1829 52%, #070d19 100%);
+  color: #e4eee9; color-scheme: dark; padding: clamp(12px, 2vw, 28px);
+  box-sizing: border-box;
+}
+.bq-game-viewport * { box-sizing: border-box; }
+.bq-game-viewport .void-page { max-width: 1180px; background: transparent; border: 0; }
+.bq-game-viewport a { color: #83e5ce; }
+.bq-game-viewport button { cursor: pointer; }
+.bq-game-viewport button:disabled { cursor: default; }
+.bq-game { max-width: 1160px; margin: 0 auto; color: #e5eee9; }
+.bq-game h1 { font: 700 clamp(2rem, 4vw, 3.6rem)/1.05 Georgia, serif; color: #f8d991; margin: 8px 0; }
+.bq-game p { line-height: 1.55; color: #bdd0cc; }
+.bq-game-kicker { font: 700 .72rem system-ui,sans-serif; letter-spacing: .19em; color: #72d9c0; }
+.bq-game-machine { border: 1px solid #736848; border-radius: 18px; padding: clamp(8px, 1.5vw, 18px);
+  background: linear-gradient(145deg,#193842,#0b1928); box-shadow: 0 16px 55px #0007; }
+.bq-game-hud,.bq-game-controls { display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:10px 3px; }
+.bq-game-hud { justify-content:space-between; color:#96b8b0; font:700 .75rem system-ui,sans-serif; letter-spacing:.1em; }
+.bq-game-hud b { color:#ffe1a0; font-size:1rem; letter-spacing:0; margin-left:5px; }
+.bq-game-screen { position:relative; overflow:hidden; border:1px solid #568985; border-radius:12px; background:#081526; }
+.bq-game-screen canvas { display:block; width:100%; height:auto; outline:none; touch-action:none; }
+.bq-game-overlay { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:10px; padding:12px; text-align:center; background:linear-gradient(120deg,#081724e8,#142a3a9c); }
+.bq-game-overlay strong { font:700 clamp(1.4rem,4vw,3rem) Georgia,serif; color:#ffe3a0; }
+.bq-game-overlay span { color:#c7dfda; }
+.bq-game button { color:#f9e7bd; background:#183e46; border:1px solid #63988d; border-radius:9px;
+  padding:10px 16px; font:700 .9rem system-ui,sans-serif; }
+.bq-game button:hover:not(:disabled) { background:#216257; }
+.bq-game button:focus-visible { outline:2px solid #ffe39b; outline-offset:2px; }
+.bq-game button:disabled { opacity:.5; }
+.bq-game-guide { margin-top:16px; padding:16px 20px; background:#112935; border:1px solid #365a5d; border-radius:14px; }
+.bq-game-guide h2 { color:#f0d397; font:700 1.3rem Georgia,serif; }
+.bq-game-touch { display:flex; gap:8px; flex-wrap:wrap; }
+.bq-game-touch button { touch-action:none; user-select:none; }
+.bq-game-touch button:active { background:#337c69; }
+.vault-screen .vault-map { position:absolute; top:10px; right:10px; width:136px; height:120px;
+  border:1px solid #c3a366; border-radius:6px; background:#0b1829dd; pointer-events:none; }
+.vault-screen .bq-game-overlay { z-index:2; }
+.vault-reticle { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:#8affdf;
+  text-shadow:0 0 5px #09212c,0 0 9px #32f5d1; font:700 23px system-ui; pointer-events:none; }
+.vault-reticle--fire { color:#fff3ad; text-shadow:0 0 14px #ffdc76; transform:translate(-50%,-50%) scale(1.5); }
+@media (max-width:600px) {
+  .bq-game-overlay { gap:5px; }
+  .bq-game-overlay span { font-size:.75rem; }
+  .bq-game-overlay button { padding:6px 10px; }
+}

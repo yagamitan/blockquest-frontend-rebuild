@@ -1,0 +1,63 @@
+.relic-shop .relic-wallet {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 20px 0;
+  padding: 14px 18px;
+  border: 1px solid #947440;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #25382f, #112a34);
+}
+.relic-coin {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 3px double #ffe4a2;
+  border-radius: 50%;
+  background: #b77621;
+  color: #fff0b9;
+  font-size: 24px;
+}
+.relic-wallet small, .relic-wallet strong { display: block; }
+.relic-wallet small { color: #c6c5ab; }
+.relic-wallet strong { color: #f4d28b; font-size: 1.25rem; }
+.relic-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+.relic-filters button, .relic-card button {
+  padding: 10px 14px;
+  border: 1px solid #507b78;
+  border-radius: 9px;
+  background: #12343c;
+  color: #e9eddd;
+  cursor: pointer;
+}
+.relic-filters button[aria-pressed="true"], .relic-card button:not(:disabled) {
+  border-color: #4bc6af;
+  background: #12665e;
+}
+.relic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+.relic-card {
+  overflow: hidden;
+  border: 1px solid #526a65;
+  border-radius: 15px;
+  background: #102b35;
+}
+.relic-card--epic { border-color: #9b79cb; }
+.relic-card--rare { border-color: #499e9c; }
+.relic-art {
+  width: 100%;
+  aspect-ratio: 1;
+  background: #08252b url("/images/relic-atlas.png") 0 0 / 300% 300% no-repeat;
+}
+.relic-card__body { padding: 15px; }
+.relic-card__body h2 { margin: 6px 0; color: #f4dfac; font: 700 1.35rem Georgia, serif; }
+.relic-card__body p { color: #c8d8d4; }
+.relic-card button:disabled { opacity: .6; cursor: not-allowed; }
+@media (max-width: 1000px) {
+  .relic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .relic-grid { grid-template-columns: minmax(0, 1fr); }
+  .relic-card button { width: 100%; }
+  .relic-filters button { flex: 1 1 auto; }
+}

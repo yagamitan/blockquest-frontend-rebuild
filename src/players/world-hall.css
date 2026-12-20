@@ -1,0 +1,73 @@
+.world-banner,.world-stage,.figure-stage,.world-panel,.world-location,.world-heading,.world-notice {
+  border:1px solid #617c78; border-radius:16px; color:#e4eee7;
+  background:linear-gradient(135deg,#143b45,#0b1d2a);
+}
+.world-banner,.world-stage {
+  position:relative; overflow:hidden; display:flex; align-items:center; justify-content:space-between;
+  background:linear-gradient(90deg,#0b2530f5 8%,#102b35cb 50%,#0b273568),url("/images/arena-world.png") center 43%/cover;
+}
+.world-banner { margin:16px 0; padding:14px 24px; min-height:150px; }
+.world-banner h2,.world-stage h2,.world-page h2,.world-page h3 {
+  color:#f4d89a; font-family:Georgia,serif; margin:6px 0;
+}
+.world-banner p,.world-stage p,.world-page p { line-height:1.55; }
+.world-banner p { margin:5px 0; }
+.world-banner .explorer-figure { height:150px; width:auto; flex-shrink:0; }
+.world-link,.world-page button {
+  display:inline-block; border:1px solid #70aa99; background:#18584f; color:#edffef;
+  border-radius:9px; padding:8px 14px; font:700 .9rem system-ui,sans-serif; cursor:pointer; text-decoration:none;
+}
+.world-link:hover,.world-page button:hover:not(:disabled) { background:#237568; }
+.world-page button:disabled { opacity:.48; cursor:not-allowed; }
+.world-heading { padding:18px 22px; }
+.world-heading h1 { margin:4px 0; }
+.world-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0; }
+.world-tabs button[aria-pressed="true"] { color:#ffe2a4; border-color:#deb669; background:#34473d; }
+.world-stage { min-height:260px; padding:20px 28px; }
+.world-stage > div { max-width:540px; }
+.world-stage .explorer-figure { height:255px; width:auto; }
+.world-locations { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr)); gap:12px; margin:16px 0; }
+.world-location,.world-panel,.figure-stage,.world-notice { padding:17px; }
+.world-location { display:flex; flex-direction:column; align-items:flex-start; gap:5px; }
+.world-location p { flex:1; margin:4px 0; }
+.world-location small,.world-stats { color:#8bdbca; }
+.forge-layout { display:grid; grid-template-columns:minmax(200px, .8fr) minmax(260px,1.2fr); gap:16px; }
+.figure-stage { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:340px;
+  background:radial-gradient(ellipse at 50% 80%,#257e7b66,transparent 65%),linear-gradient(160deg,#173e4a,#0b1828); }
+.figure-stage .explorer-figure { max-width:100%; height:360px; }
+.world-panel label { display:grid; gap:5px; margin:10px 0; text-transform:capitalize; }
+.world-panel select { padding:8px; background:#0a202b; color:#edf1df; border:1px solid #68877f; border-radius:7px; }
+.world-swatches { border:0; padding:0; margin:12px 0; }
+.world-swatches legend { text-transform:capitalize; }
+.world-swatches button { width:28px; height:28px; padding:0; border:2px solid #89978d; border-radius:50%; margin:4px; }
+.world-swatches button[aria-pressed="true"] { outline:2px solid #ffe1a1; outline-offset:2px; }
+.gear-mark { display:grid; place-items:center; width:100%; height:74px; border-radius:9px; font-size:2.4rem;
+  color:#f8d493; background:radial-gradient(ellipse,#347b80,#14303c 70%); text-shadow:0 0 15px #6defd3; }
+.gear-mark--head { color:#c8a1ff; } .gear-mark--body { color:#76e3c6; }
+.gear-mark--legs { color:#87bfff; } .gear-mark--feet { color:#ffcb87; }
+.gear-mark svg { width:46px; height:46px; filter:drop-shadow(0 0 7px #6defd377); }
+.battle-panel { background:linear-gradient(90deg,#102936f5,#142b36dc),url("/images/arena-world.png") center/cover; }
+.battle-status { display:flex; flex-wrap:wrap; gap:12px; color:#f3d79d; }
+.battle-log { border-left:2px solid #60ae9d; padding-left:12px; margin:12px 0; color:#bcd2ce; }
+.battle-log p { margin:3px 0; }
+.guardian-scene { min-height:180px; display:flex; align-items:center; justify-content:space-around;
+  border:1px solid #627d7b; border-radius:12px; overflow:hidden;
+  background:linear-gradient(90deg,#102736b0,#19204090),url("/images/arena-world.png") center/cover; }
+.guardian-hero,.guardian-health { display:grid; gap:4px; text-align:center; color:#f7dda5; font-weight:700; }
+.guardian-hero .explorer-figure { height:170px; width:auto; }
+.guardian-symbol { width:clamp(70px,15vw,150px); filter:drop-shadow(0 0 15px #a772f3); }
+.guardian-scene progress { width:90px; height:8px; accent-color:#62d4b1; }
+.guardian-health progress { accent-color:#c48afa; }
+.world-notice { margin:12px 0; }
+.figure-mini { width:42px; height:58px; flex-shrink:0; }
+.profile-figure { width:150px; height:210px; }
+@media(max-width:800px) {
+  .forge-layout { grid-template-columns:1fr; }
+  .world-stage .explorer-figure { height:150px; }
+  .world-banner .explorer-figure { height:100px; }
+}
+
+.world-realm-art { width:100%; height:88px; border-radius:9px; background-size:cover; background-position:center; border:1px solid #547571; }
+.world-realm-art--0 { background-image:url("/images/ledger-world.png"); }
+.world-realm-art--1 { background-image:url("/images/night-networks.png"); }
+.world-realm-art--2 { background-image:url("/images/arena-world.png"); }

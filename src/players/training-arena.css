@@ -1,0 +1,8 @@
+.training-arena{padding:22px;margin:20px 0;border:1px solid #887544;border-radius:16px;background:linear-gradient(135deg,#102e38,#15232e);color:#e3ece5}
+.training-arena h2{color:#f4d38d;font-family:Georgia,serif}
+.training-arena fieldset{border:1px solid #42636a;border-radius:12px;margin:14px 0;padding:14px}
+.training-arena legend{padding:0 6px;font-weight:700;color:#f2dfad}
+.training-arena label{display:block;padding:8px;cursor:pointer}
+.training-arena button{padding:10px 16px;border:1px solid #53b9a9;border-radius:9px;background:#135d54;color:white;cursor:pointer}
+.training-arena button:disabled{opacity:.5;cursor:not-allowed}
+.training-status{color:#a8d6c9}.training-results{border-left:3px solid #d1aa5c;padding:10px 15px;background:#20363c}

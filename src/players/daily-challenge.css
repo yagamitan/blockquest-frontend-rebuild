@@ -1,0 +1,41 @@
+.daily-challenge {
+  margin: 20px 0;
+  padding: clamp(14px, 2.5vw, 26px);
+  border: 1px solid #8c7443;
+  border-radius: 16px;
+  background: linear-gradient(130deg, #19353c, #0a222c);
+  color: #d4e2db;
+}
+.daily-challenge h2 { color: #f2d38e; font-family: Georgia, serif; }
+.daily-challenge fieldset {
+  min-width: 0;
+  margin: 18px 0;
+  padding: 12px;
+  border: 1px solid #496761;
+  border-radius: 10px;
+}
+.daily-challenge legend { color: #f1e4c6; font-weight: 700; }
+.daily-challenge label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px;
+  cursor: pointer;
+}
+.daily-challenge input { accent-color: #43cbb4; }
+.daily-challenge button {
+  margin: 4px;
+  padding: 10px 15px;
+  border: 1px solid #45a996;
+  border-radius: 8px;
+  background: #11665f;
+  color: #f1f7ef;
+  cursor: pointer;
+}
+.daily-challenge button:disabled { opacity: .55; cursor: not-allowed; }
+.daily-challenge .daily-refresh { background: #17353c; }
+.daily-cleared { color: #80e5c8; }
+@media (max-width: 600px) {
+  .daily-challenge fieldset { padding: 8px; }
+  .daily-challenge button { width: 100%; margin: 4px 0; }
+}
