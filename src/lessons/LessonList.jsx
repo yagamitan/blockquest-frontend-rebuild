@@ -122,7 +122,7 @@ export default function LessonList() {
     : 0;
 
   function isLessonUnlocked(index) {
-    return isAdmin || index === 0 || lessons
+    return !token || isAdmin || index === 0 || lessons
       .slice(0, index)
       .every((lesson) => progressByLessonId.get(lesson.id));
   }
@@ -207,7 +207,7 @@ export default function LessonList() {
                     <p><LocalText>{route.description}</LocalText></p>
                     {(() => {
                       const target = catalog.find((item) => item.path_key === route.scene);
-                      return target && token ? <Link to={`/lessons/${target.id}`}><LocalText>Open path →</LocalText></Link>
+                      return target ? <Link to={`/lessons/${target.id}`}><LocalText>Open path →</LocalText></Link>
                         : <span>{target ? t("Log in to explore") : "🔒 " + t("Coming soon")}</span>;
                     })()}
                   </div>

@@ -1,3 +1,4 @@
+import { accountStorage } from "./accountStorage";
 import {useEffect,useState} from "react";
 import {Link} from "react-router";
 import {useLanguage} from "../language/LanguageContext";
@@ -22,7 +23,7 @@ const zh={
  "Sean promised to deliver a parcel. Naturally, he forgot the parcel at the harbor.":"Sean答应送快递。当然，他把快递忘在港口了。"
 };
 function load(){
- try {const s=JSON.parse(localStorage.getItem(saveKey));return s && Array.isArray(s.deck) && typeof s.chapter==="number"?s:fresh();}
+ try {const s=JSON.parse(accountStorage.getItem(saveKey));return s && Array.isArray(s.deck) && typeof s.chapter==="number"?s:fresh();}
  catch{return fresh();}
 }
 export default function ChronicleGame({profile}){
@@ -30,7 +31,7 @@ export default function ChronicleGame({profile}){
  const tr=s=>language.startsWith("zh")?(zh[s]||t(s)):t(s);
  const [state,setState]=useState(load), [rewards,setRewards]=useState([]);
  const b=state.battle, mission=b?(b.type==="main"?chapters:sides)[b.index]:null;
- useEffect(()=>{localStorage.setItem(saveKey,JSON.stringify(state));},[state]);
+ useEffect(()=>{accountStorage.setItem(saveKey,JSON.stringify(state));},[state]);
  function reward(){
    const pool=shuffle(Object.keys(cards)).slice(0,3);setRewards(pool);
  }

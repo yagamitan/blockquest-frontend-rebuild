@@ -7,6 +7,17 @@ export const languages = [
   ["es", "Español"], ["ja", "日本語"], ["ko", "한국어"], ["de", "Deutsch"], ["fr", "Français"],
 ];
 const words = {
+  Menu: ["菜单","選單","Menú","メニュー","메뉴","Menü","Menu"],
+  "Guest mode": ["访客模式","訪客模式","Modo invitado","ゲストモード","게스트 모드","Gastmodus","Mode invité"],
+  "Explore lessons and try quizzes as a guest. Your progress, scores and rewards will not be saved. Create an account to keep your records and unlock account features.": [
+    "访客可以学习课程并体验测验。学习进度、分数和奖励不会保存。注册账号即可保存记录并使用账号功能。",
+    "訪客可以學習課程並體驗測驗。學習進度、分數和獎勵不會儲存。註冊帳號即可儲存記錄並使用帳號功能。",
+    "Como invitado puedes explorar lecciones y probar cuestionarios. El progreso, las puntuaciones y las recompensas no se guardarán. Crea una cuenta para guardar tus registros.",
+    "ゲストはレッスンやクイズを試せます。進捗、スコア、報酬は保存されません。記録を残すにはアカウントを作成してください。",
+    "게스트는 강의와 퀴즈를 이용할 수 있습니다. 진행 상황, 점수, 보상은 저장되지 않습니다. 기록을 저장하려면 계정을 만드세요.",
+    "Als Gast kannst du Lektionen und Quiz ausprobieren. Fortschritt, Punkte und Belohnungen werden nicht gespeichert. Erstelle ein Konto, um deine Daten zu speichern.",
+    "En tant qu’invité, vous pouvez consulter les leçons et essayer les quiz. La progression, les scores et les récompenses ne sont pas enregistrés. Créez un compte pour conserver vos résultats."
+  ],
   Learn: ["学习","學習","Aprender","学習","학습","Lernen","Apprendre"],
   Quests: ["任务","任務","Misiones","クエスト","퀘스트","Aufgaben","Quêtes"],
   Challenges: ["挑战","挑戰","Desafíos","チャレンジ","도전","Herausforderungen","Défis"],

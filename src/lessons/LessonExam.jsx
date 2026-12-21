@@ -78,11 +78,6 @@ export default function LessonExam() {
     setError("");
     setResult(null);
 
-    if (!token) {
-      setError("Log in to take the exam and save your progress.");
-      return;
-    }
-
     if (questions.some((question) => !selectedOptions[question.id])) {
       setError("Answer every question before submitting.");
       return;
@@ -93,7 +88,7 @@ export default function LessonExam() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify({
           answers: questions.map((question) => ({
@@ -196,10 +191,10 @@ export default function LessonExam() {
 
         {!token && (
           <p className="quiz-login-note">
-            <Link to="/login">Log in</Link> to submit the challenge and save your progress.
+            Guest results are temporary. <Link to="/login">Log in</Link> to save progress.
           </p>
         )}
-        <button className="quiz-submit" type="button" onClick={handleSubmit} disabled={!token || Boolean(result)}>
+        <button className="quiz-submit" type="button" onClick={handleSubmit} disabled={Boolean(result)}>
           Lock in my answers
         </button>
         {error && <p className="quiz-error" role="alert">{error}</p>}
@@ -228,7 +223,7 @@ export default function LessonExam() {
                     : "That score is now permanently on the record. Good thing your dignity is still off-chain. Review the clues and rematch; my legend depends on you."}
                 </p>
                 {result.completed ? (
-                  <p className="quiz-win">🎉 Chapter cleared! The next lesson is unlocked.</p>
+                  <p className="quiz-win">{token ? "Chapter cleared! The next lesson is unlocked." : "Guest challenge complete. Log in to save future results."}</p>
                 ) : (
                   <>
                     <p className="quiz-retry">

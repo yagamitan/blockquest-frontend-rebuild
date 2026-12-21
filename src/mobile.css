@@ -101,3 +101,75 @@
   .market-scenarios button, .market-actions button { flex: 1 1 auto; }
   .chain-diagram__stages { flex-wrap: wrap; }
 }
+
+.mobile-menu-toggle { display: none; }
+.guest-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid #398d91;
+  border-radius: 12px;
+  background: #10343c;
+  color: #e6f4ed;
+}
+.guest-notice strong { color: #f5ce82; }
+.guest-notice p { margin: 3px 0 0; font-size: .9rem; line-height: 1.5; }
+.guest-notice a {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border: 1px solid #65c9b5;
+  border-radius: 8px;
+  color: #b9f5e4;
+  text-decoration: none;
+  font-weight: 700;
+}
+@media (max-width: 760px) {
+  .app-shell:has(.main-column) .mobile-menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 12px;
+    margin: 4px 0 8px;
+    border: 1px solid #398d91;
+    border-radius: 9px;
+    background: #10343c;
+    color: #f5ce82;
+    font: inherit;
+    font-weight: 700;
+  }
+  .app-shell:has(.main-column) .primary-nav { display: none; overflow: visible; }
+  .app-shell:has(.main-column) .primary-nav--open {
+    display: grid;
+    gap: 10px;
+    padding: 4px 0 12px;
+  }
+  .app-shell:has(.main-column) .nav-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .app-shell:has(.main-column) .nav-group-label {
+    display: block;
+    grid-column: 1 / -1;
+    padding: 4px;
+  }
+  .app-shell:has(.main-column) .nav-link {
+    min-width: 0;
+    padding: 9px 8px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: .88rem;
+  }
+  .app-shell:has(.main-column) .nav-link span { min-width: 0; }
+  .guest-notice { align-items: flex-start; flex-direction: column; padding: 12px; }
+  #navbar { min-width: 0; }
+  #navbar .player-status { min-width: 0; }
+  #navbar .player-xp { flex-wrap: wrap; }
+}

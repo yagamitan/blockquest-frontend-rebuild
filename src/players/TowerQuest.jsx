@@ -1,3 +1,4 @@
+import { accountStorage } from "./accountStorage";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { useLanguage } from "../language/LanguageContext";
@@ -21,7 +22,7 @@ const skillArt={flare:"genesis-crystal",aegis:"oracle-crown",venom:"fork-visor",
 const relicArt={blade:"comet-boots",heart:"genesis-crystal",shield:"harbor-mantle",coin:"oracle-crown",mana:"aurora-focus",flask:"lucky-dog"};
 function load(){
  try{
-  const s=JSON.parse(localStorage.getItem(storageKey));
+  const s=JSON.parse(accountStorage.getItem(storageKey));
   if(!s || s.version!==1 || !Array.isArray(s.skills)||!Array.isArray(s.options)||!Array.isArray(s.log))return null;
   if(s.phase==="won"){s.floor++;s.phase="route";s.options=["combat","elite"];s.enemy=null;s.room=null;}
   return s;
@@ -44,7 +45,7 @@ export default function TowerQuest({inWorld=false}){
  const {t}=useLanguage(),{token}=useAuth();
  const [run,setRun]=useState(load),[confirm,setConfirm]=useState(false),[profile,setProfile]=useState(null);
  useEffect(()=>{
-  try{if(run)localStorage.setItem(storageKey,JSON.stringify(run));}catch{/* storage unavailable */}
+  try{if(run)accountStorage.setItem(storageKey,JSON.stringify(run));}catch{/* storage unavailable */}
  },[run]);
  useEffect(()=>{
   if(!token){setProfile(null);return;}

@@ -2,7 +2,9 @@ import { useLanguage } from "../language/LanguageContext";
 import "./navigation-groups.css";
 import "../players/about.css";
 import { NavLink, Outlet, useLocation } from "react-router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { useAuth } from "../auth/AuthContext";
+import GuestNotice from "./GuestNotice";
 import Navbar from "./Navbar";
 
 const icons = {
@@ -36,6 +38,9 @@ function NavIcon({ name }) {
 export default function Layout() {
   const { t } = useLanguage();
   const { pathname } = useLocation();
+  const { token } = useAuth();
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => { setMenuOpen(false); }, [pathname]);
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   return (
     <div className="app-shell">
@@ -51,7 +56,8 @@ export default function Layout() {
             BlockQuest
           </span>
         </NavLink>
-        <nav className="primary-nav" aria-label="Main navigation">
+        <button className="mobile-menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen(!menuOpen)}>{t("Menu")} <span aria-hidden="true">{menuOpen ? "−" : "+"}</span></button>
+        <nav id="primary-navigation" className={`primary-nav ${menuOpen ? "primary-nav--open" : ""}`} aria-label="Main navigation">
           {[
             { label: "Learning", items: ["Learn", "Quests", "Challenges", "Practice"] },
             { label: "Play & Progress", items: ["World", "Arena", "Academy", "Arcade", "Shop", "Leaderboard", "Profile", "Membership"] },
@@ -76,7 +82,7 @@ export default function Layout() {
       </aside>
       <div className="main-column">
         <Navbar />
-        <main className="page-content"><Outlet /></main>
+        <main className="page-content">{!token && !["/login", "/register", "/auth/callback"].includes(pathname) && <GuestNotice />}<Outlet /></main>
         <footer className="site-footer"><span>© {new Date().getFullYear()} JianZhuo Tan. All rights reserved.</span>
           <NavLink to="/about">About</NavLink><NavLink to="/contact">Contact</NavLink></footer>
       </div>

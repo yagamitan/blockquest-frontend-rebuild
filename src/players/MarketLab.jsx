@@ -1,3 +1,4 @@
+import { accountStorage } from "./accountStorage";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { accountValue, feeFor, initialAccount, priceAt, scenarios, trade } from "./marketEngine";
@@ -9,7 +10,7 @@ const money = (cents) => (cents / 100).toLocaleString("en-US", { style: "currenc
 function loadLab() {
   const fresh = { selected: scenarios[0].id, accounts: Object.fromEntries(scenarios.map((s) => [s.id, initialAccount()])) };
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey));
+    const saved = JSON.parse(accountStorage.getItem(storageKey));
     if (!saved) return fresh;
     for (const scenario of scenarios) {
       const a = saved.accounts?.[scenario.id];
@@ -60,7 +61,7 @@ export default function MarketLab() {
   const amount = Number(quantity) * price;
 
   useEffect(() => {
-    try { localStorage.setItem(storageKey, JSON.stringify(lab)); } catch { return; }
+    try { accountStorage.setItem(storageKey, JSON.stringify(lab)); } catch { return; }
   }, [lab]);
 
   function updateAccount(next) {

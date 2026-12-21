@@ -283,7 +283,7 @@ export default function LessonDetail() {
           .slice(0, courseIndex)
           .find((item) => !completedIds.has(item.id));
 
-        setLockedBy(isAdmin ? null : firstIncompleteLesson || null);
+        setLockedBy(!token || isAdmin ? null : firstIncompleteLesson || null);
         setLesson(data);
         setSectionIndex(0);
       } catch (error) {

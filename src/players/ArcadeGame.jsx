@@ -1,3 +1,4 @@
+import { accountStorage } from "./accountStorage";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import GameViewport from "./GameViewport";
@@ -6,7 +7,7 @@ import "./game-viewport.css";
 const WIDTH=960, HEIGHT=540;
 const controls=new Set(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","a","d","w","s","j","z","k"," ","Shift"]);
 function normalize(key) { return key.length===1 ? key.toLowerCase():key; }
-function readBest(id) { try { return Number(localStorage.getItem("bq-best-"+id))||0; } catch { return 0; } }
+function readBest(id) { try { return Number(accountStorage.getItem("bq-best-"+id))||0; } catch { return 0; } }
 export default function ArcadeGame({ config }) {
   const canvas=useRef(null), game=useRef(null), input=useRef({keys:{},pressed:{},aim:null});
   const [hud,setHud]=useState(null), [mode,setMode]=useState("idle"), [best,setBest]=useState(()=>readBest(config.id));
@@ -42,7 +43,7 @@ export default function ArcadeGame({ config }) {
           changeMode(g.status); setHud(config.hud(g));
           if(g.status==="won" || g.status==="lost") {
             const high=Math.max(readBest(config.id),g.score);
-            try { localStorage.setItem("bq-best-"+config.id,String(high)); } catch { /* storage unavailable */ }
+            try { accountStorage.setItem("bq-best-"+config.id,String(high)); } catch { /* storage unavailable */ }
             setBest(high);
           }
         } else if(now-lastHud>110) { setHud(config.hud(g)); lastHud=now; }

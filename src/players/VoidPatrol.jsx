@@ -1,3 +1,4 @@
+import { accountStorage } from "./accountStorage";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { WIDTH, HEIGHT, newPatrol, updatePatrol, dashPatrol } from "./void-patrol-engine";
@@ -5,7 +6,7 @@ import { renderPatrol } from "./void-patrol-render";
 import "./void-patrol.css";
 
 function bestScore() {
-  try { return Number(localStorage.getItem("blockquest-void-best")) || 0; } catch { return 0; }
+  try { return Number(accountStorage.getItem("blockquest-void-best")) || 0; } catch { return 0; }
 }
 function snapshot(game) {
   return { status: game.status, score: game.score, wave: game.wave, hp: game.player.hp,
@@ -89,7 +90,7 @@ export default function VoidPatrol() {
       if ((current.status === "won" || current.status === "lost") && !saved) {
         saved = true;
         const high = Math.max(bestScore(), current.score);
-        try { localStorage.setItem("blockquest-void-best", String(high)); } catch { /* storage unavailable */ }
+        try { accountStorage.setItem("blockquest-void-best", String(high)); } catch { /* storage unavailable */ }
         setBest(high); setHud(snapshot(current));
       }
       if (current.status === "playing" && now - lastHud > 120) { setHud(snapshot(current)); lastHud = now; }

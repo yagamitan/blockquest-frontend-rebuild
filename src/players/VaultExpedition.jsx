@@ -1,3 +1,4 @@
+import { accountStorage } from "./accountStorage";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import GameViewport from "./GameViewport";
@@ -5,7 +6,7 @@ import { createVault, nextVault, updateVault } from "./vault-engine";
 import { createVaultRenderer } from "./vault-render";
 import "./game-viewport.css";
 
-function best(){try{return Number(localStorage.getItem("bq-best-vault"))||0;}catch{return 0;}}
+function best(){try{return Number(accountStorage.getItem("bq-best-vault"))||0;}catch{return 0;}}
 function mapDraw(canvas,g) {
   if(!canvas)return;
   const c=canvas.getContext("2d"), s=8;
@@ -44,7 +45,7 @@ export default function VaultExpedition(){
         if(g.status!=="playing"){
           change(g.status);setHud(snapshot(g));
           if(g.status==="won"||g.status==="lost"){
-            const h=Math.max(best(),g.score);try{localStorage.setItem("bq-best-vault",String(h));}catch{/* storage unavailable */}setHigh(h);
+            const h=Math.max(best(),g.score);try{accountStorage.setItem("bq-best-vault",String(h));}catch{/* storage unavailable */}setHigh(h);
           }
         }else if(now-lastHud>120){setHud(snapshot(g));lastHud=now;}
       }
