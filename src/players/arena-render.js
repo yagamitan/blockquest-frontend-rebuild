@@ -1,6 +1,6 @@
 import { cover } from "./arena-engine";
 
-function ship(c,img,x,y,angle,size,color,t) {
+function ship(c,img,x,y,angle,size,color) {
   c.save();c.translate(x,y);c.rotate(angle+Math.PI/2);
   const glow=c.createRadialGradient(0,size*.3,0,0,size*.3,size*.45);
   glow.addColorStop(0,color);glow.addColorStop(1,"transparent");c.fillStyle=glow;

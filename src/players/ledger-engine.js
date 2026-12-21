@@ -54,7 +54,7 @@ export function updateLedger(g,dt,input) {
       if (!e.hp) { g.score+=e===g.boss ? 800:120; burst(g,e.x+15,e.y+16,"#7cffe5",24); }
     }
   }
-  const oldY=p.y, oldBottom=p.y+46;
+  const oldBottom=p.y+46;
   p.vx=p.dash ? p.dir*740 : (Number(!!right)-Number(!!left))*225;
   p.x=clamp(p.x+p.vx*dt,0,LENGTH-28);
   if (p.dash && Math.random()<.7) burst(g,p.x+14,p.y+24,"#64fce2",2);

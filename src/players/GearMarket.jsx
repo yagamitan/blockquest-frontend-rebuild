@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import ExplorerFigure from "./ExplorerFigure";
 import GemWallet from "./GemWallet";
 import {GearPicture} from "./CompanionGear";
-import GearArt, { sets } from "./GearArt";
+import { sets } from "./GearArt";
 import "./gear-market.css";
 
 export default function GearMarket({ token }) {

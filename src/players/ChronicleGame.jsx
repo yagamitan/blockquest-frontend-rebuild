@@ -34,7 +34,7 @@ export default function ChronicleGame({profile}){
  function reward(){
    const pool=shuffle(Object.keys(cards)).slice(0,3);setRewards(pool);
  }
- function useCard(i){
+ function playCard(i){
    const next=play(state,i);setState(next);
    if(next.battle.result==="won")reward();
  }
@@ -73,7 +73,7 @@ export default function ChronicleGame({profile}){
       : <><div className="chronicle-turn"><strong>TURN {b.turn}</strong><span>{b.log}</span><span>Deck {b.draw.length} · Discard {b.discard.length}</span>
         <button onClick={()=>setState(s=>endTurn(s))}>{tr("End turn")}</button></div>
         <div className="chronicle-hand">{b.hand.map((k,i)=><button className={"chronicle-card "+cards[k].kind} key={i+"-"+k}
-          disabled={b.energy<cards[k].cost} onClick={()=>useCard(i)}>
+          disabled={b.energy<cards[k].cost} onClick={()=>playCard(i)}>
           <img src={`/images/chronicle/card-${cards[k].art}.webp`} alt=""/>
           <span className="card-cost">{cards[k].cost}</span><strong>{tr(cards[k].name)}</strong><small>{tr(cards[k].text)}</small>
         </button>)}</div>

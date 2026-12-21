@@ -28,10 +28,10 @@ export default function WorldWindow({token}) {
    if(!r.ok)throw Error("Could not remove message.");setFeed(f=>({...f,messages:f.messages.filter(m=>m.id!==id),announcements:f.announcements.filter(m=>m.id!==id)}));
   }catch(e){setError(e.message);}
  }
- if(!token)return <p><Link to="/login">{t("Log in")}</Link> {t("to join the world window.")}</p>;
- const entry=m=><li key={m.id}><strong>{m.username}</strong> <time dateTime={m.created_at}>{new Date(m.created_at).toLocaleString()}</time><p>{m.body}</p>
-  {feed?.admin&&<button onClick={()=>remove(m.id)}>{t("Remove")}</button>}</li>;
- return <section className="world-window"><h2>{t("World window")}</h2>
+ if(!token)return <section className="world-window"><header><small>GUILD COMMUNICATIONS</small><h2>{t("World window")}</h2></header><p><Link to="/login">{t("Log in")}</Link> {t("to join the world window.")}</p></section>;
+ const entry=m=><li key={m.id}><span className="world-message-avatar" aria-hidden="true">{m.username.slice(0,1).toUpperCase()}</span><div><strong>{m.username}</strong> <time dateTime={m.created_at}>{new Date(m.created_at).toLocaleString()}</time><p>{m.body}</p>
+  {feed?.admin&&<button onClick={()=>remove(m.id)}>{t("Remove")}</button>}</div></li>;
+ return <section className="world-window"><header><small>CHAINBOUND · GUILD COMMUNICATIONS</small><h2>{t("World window")}</h2></header>
   <div className="world-window__columns"><div><h3>{t("Announcements")}</h3>
    <ul>{feed?.announcements.map(entry)}</ul>{feed&&!feed.announcements.length&&<p>{t("No announcements yet.")}</p>}</div>
    <div><h3>{t("Explorer chat")}</h3><ul className="world-window__messages">{feed?.messages.map(entry)}</ul>

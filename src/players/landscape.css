@@ -37,3 +37,9 @@
 .chronicle .chronicle-reset{background:#253b4b;margin-top:12px}
 .chronicle-fighter{position:absolute;left:15%;bottom:12px;height:78%;width:22%;filter:drop-shadow(0 8px 9px #091426aa)}
 .chronicle-fighter svg{height:100%;width:100%}
+
+.map-encounter{display:flex;align-items:center;gap:16px;padding:12px 18px;background:radial-gradient(ellipse at 8% 50%,#345c62,#152b3a 65%);border:1px solid #c5a569;border-radius:13px;margin:12px}
+.map-encounter img{width:90px;height:80px;object-fit:contain;filter:drop-shadow(0 3px 7px #080f20)}
+.map-encounter small{color:#e7bf73;font-weight:700;letter-spacing:.08em}.map-encounter h3,.map-encounter p{margin:3px 0}
+.map-encounter-actions{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.map-encounter-actions button{padding:8px 12px;border:1px solid #91bdad;border-radius:8px;background:#20594e;color:#f4f4d8;cursor:pointer}

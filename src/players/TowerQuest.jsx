@@ -22,7 +22,9 @@ const relicArt={blade:"comet-boots",heart:"genesis-crystal",shield:"harbor-mantl
 function load(){
  try{
   const s=JSON.parse(localStorage.getItem(storageKey));
-  return s?.version===1&&Array.isArray(s.skills)&&Array.isArray(s.options)&&Array.isArray(s.log)?s:null;
+  if(!s || s.version!==1 || !Array.isArray(s.skills)||!Array.isArray(s.options)||!Array.isArray(s.log))return null;
+  if(s.phase==="won"){s.floor++;s.phase="route";s.options=["combat","elite"];s.enemy=null;s.room=null;}
+  return s;
  }catch{return null;}
 }
 function newRun(){
@@ -38,7 +40,7 @@ function itemInfo(item){
  if(item.type==="relic")return relics.find(x=>x.id===item.id);
  return item.type==="potion"?{name:"Health Potion",desc:"Restore 15 health in battle."}:{name:"Gold Pouch",desc:"Gain 15 gold."};
 }
-export default function TowerQuest(){
+export default function TowerQuest({inWorld=false}){
  const {t}=useLanguage(),{token}=useAuth();
  const [run,setRun]=useState(load),[confirm,setConfirm]=useState(false),[profile,setProfile]=useState(null);
  useEffect(()=>{
@@ -58,10 +60,10 @@ export default function TowerQuest(){
  const hero=profile||{appearance:{species:"human",style:"swept",skin:"#d9a278",hair:"#302b42"},equipped:{
   head:"apprentice-hood",body:"field-coat",legs:"field-trousers",feet:"field-boots",focus:"spark-focus",charm:"block-charm"}};
  return <section className="tower-page">
-  <Link className="tower-back" to="/arcade">← {t("Arcade Hall")}</Link>
+  <Link className="tower-back" to={inWorld?"/world":"/arcade"}>← {t(inWorld?"World Hall":"Arcade Hall")}</Link>
   <header className="tower-hero">
    <div><small>BLOCKQUEST · ROGUELIKE</small><h1>{t("Chainspire Tower")}</h1>
-    <p>{t("Climb twelve floors, choose your path and build a new strategy every run.")}</p>
+    <p>{t("Climb endlessly, choose your path and face a guardian every fourth floor.")}</p>
    </div>
   </header>
   {!run?<div className="tower-panel tower-intro">
@@ -74,14 +76,14 @@ export default function TowerQuest(){
    <button onClick={start}>{t("Start expedition")} →</button>
   </div>:<>
    <div className="tower-hud">
-    <div><small>{t("Floor")}</small><strong>{run.floor} / {FLOORS}</strong></div>
+    <div><small>{t("Floor")}</small><strong>{run.floor} / ∞</strong></div>
     <div><small>HP</small><strong>{run.hp} / {run.maxHp}</strong><progress value={run.hp} max={run.maxHp}/></div>
     <div><small>{t("Gold")}</small><strong>{run.gold}</strong></div>
     <div><small>{t("Potions")}</small><strong>{run.potions}</strong></div>
     <div><small>{t("Attack")}</small><strong>{run.attack}</strong></div>
    </div>
    <div className="tower-floor-track" aria-label={t("Floor")}>
-    {Array.from({length:FLOORS},(_,i)=><span key={i} className={i+1===run.floor?"current":i+1<run.floor?"cleared":""}>{i+1}</span>)}
+    {Array.from({length:FLOORS},(_,i)=>{const floor=Math.floor((run.floor-1)/FLOORS)*FLOORS+i+1;return <span key={floor} className={floor===run.floor?"current":floor<run.floor?"cleared":""}>{floor}</span>;})}
    </div>
    <div className="tower-panel">
     {run.phase==="route"&&<>

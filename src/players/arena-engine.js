@@ -1,4 +1,3 @@
-const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const cover=[{x:245,y:130,w:100,h:70},{x:615,y:340,w:100,h:70},
   {x:245,y:340,w:100,h:70},{x:615,y:130,w:100,h:70}];
 const solid=(x,y,r)=>x<30+r||x>930-r||y<30+r||y>510-r||

@@ -31,6 +31,7 @@ export default function VaultExpedition(){
   function next(){game.current=nextVault(game.current);setHud(snapshot(game.current));change("playing");canvas.current?.focus();}
   function pause(){if(modeRef.current==="playing")change("paused");else if(modeRef.current==="paused"){change("playing");canvas.current?.focus();}}
   useEffect(()=>{
+    const canvasNode=canvas.current;
     let renderer,frame,previous=0,lastHud=0;
     const preview=createVault(); game.current=preview;
     try{renderer=createVaultRenderer(canvas.current);}catch(e){setError(e.message);return;}
@@ -70,7 +71,7 @@ export default function VaultExpedition(){
     window.addEventListener("keydown",down);window.addEventListener("keyup",up);window.addEventListener("blur",blur);
     frame=requestAnimationFrame(draw);
     return ()=>{cancelAnimationFrame(frame);renderer.dispose();
-      if(document.pointerLockElement===canvas.current)document.exitPointerLock();
+      if(document.pointerLockElement===canvasNode)document.exitPointerLock();
       document.removeEventListener("mousemove",mouse);document.removeEventListener("pointerlockchange",lockChange);
       window.removeEventListener("keydown",down);
       window.removeEventListener("keyup",up);window.removeEventListener("blur",blur);};

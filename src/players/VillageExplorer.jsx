@@ -1,16 +1,24 @@
+import {WorldCharacterDialogue} from "./WorldDialogue";
 import {useEffect,useRef,useState} from "react";
 import WalkingFigure from "./WalkingFigure";
 import {stops,trails,places,nearestStop,trailRoute} from "./landscape";
 import {useLanguage} from "../language/LanguageContext";
 import "./landscape.css";
 
-export default function VillageExplorer({profile,onVisit,onSection}) {
+export default function VillageExplorer({profile,onVisit,onSection,onEncounter,encounterBusy}) {
   const {t}=useLanguage();
   const position=useRef([...(stops[profile?.lastPlace] || stops.harbor)]);
   const keys=useRef(new Set()), path=useRef([]), dialogRef=useRef(null), visitRef=useRef(onVisit);
   const [pos,setPos]=useState(position.current), [dialog,setDialog]=useState(null);
   const [target,setTarget]=useState(""), [zoom,setZoom]=useState(1), [facing,setFacing]=useState(1);
   const [walking,setWalking]=useState(false);
+  const [encounter,setEncounter]=useState(false);
+  const encounterEnabled=useRef(Boolean(onEncounter));encounterEnabled.current=Boolean(onEncounter);
+  const encounterRef=useRef(false), distance=useRef(0), threshold=useRef(200+Math.random()*180);
+  function dismissEncounter(){
+    encounterRef.current=false;setEncounter(false);
+    distance.current=0;threshold.current=240+Math.random()*220;
+  }
   dialogRef.current=dialog; visitRef.current=onVisit;
   const near=Object.keys(stops).find(k=>Math.hypot(pos[0]-stops[k][0],pos[1]-stops[k][1])<28);
   function interact(k) {
@@ -27,7 +35,7 @@ export default function VillageExplorer({profile,onVisit,onSection}) {
   useEffect(()=>{
     let frame,prev=0,paint=0;
     const down=e=>{
-      if(/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName) || dialogRef.current)return;
+      if(/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName) || dialogRef.current || encounterRef.current)return;
       const k=e.key.toLowerCase();
       if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].includes(k)) {
         e.preventDefault();keys.current.add(k);
@@ -42,7 +50,8 @@ export default function VillageExplorer({profile,onVisit,onSection}) {
     const tick=now=>{
       const dt=prev?Math.min(.04,(now-prev)/1000):0;prev=now;
       const p=position.current,k=keys.current;
-      if(!dialogRef.current) {
+      const oldX=p[0],oldY=p[1];
+      if(!dialogRef.current&&!encounterRef.current) {
         const dx=+(k.has("d")||k.has("arrowright"))-+(k.has("a")||k.has("arrowleft"));
         const dy=+(k.has("s")||k.has("arrowdown"))-+(k.has("w")||k.has("arrowup"));
         if(dx||dy) {
@@ -61,6 +70,14 @@ export default function VillageExplorer({profile,onVisit,onSection}) {
           if(d<=step||d<.5){p[0]=x;p[1]=y;path.current.shift();if(!path.current.length)setTarget("");}
           else {p[0]+=vx/d*step;p[1]+=vy/d*step;if(Math.abs(vx)>1)setFacing(Math.sign(vx));}
         } else setWalking(false);
+      }
+      const moved=Math.hypot(p[0]-oldX,p[1]-oldY);
+      if(encounterEnabled.current&&!dialogRef.current&&!encounterRef.current&&moved>0){
+        distance.current+=moved;
+        if(distance.current>=threshold.current){
+          encounterRef.current=true;setEncounter(true);keys.current.clear();path.current=[];
+          setTarget("");setWalking(false);
+        }
       }
       if(now-paint>32){setPos([...p]);paint=now;}
       frame=requestAnimationFrame(tick);
@@ -103,12 +120,16 @@ export default function VillageExplorer({profile,onVisit,onSection}) {
     <div className="village-bottom"><p>{t("WASD / arrows to walk · Click a destination · E to interact")}</p>
       {target && <span>{t("Walking to")} {t(places[target].name)}…</span>}
       {near && <button onClick={()=>interact(near)}>{t("Interact")} · {t(places[near].name)}</button>}</div>
+    {encounter&&<aside className="map-encounter" role="status">
+      <img src="/images/monsters/0.webp" alt=""/>
+      <div><small>{t("Wild encounter")}</small><h3>{t("Something is moving nearby.")}</h3>
+      <p>{t("A roaming creature blocks the trail. Fight or take a different route.")}</p></div>
+      <div className="map-encounter-actions">
+       <button disabled={encounterBusy} onClick={()=>onEncounter()}>{t("Fight")}</button>
+       <button disabled={encounterBusy} onClick={dismissEncounter}>{t("Avoid encounter")}</button>
+      </div>
+    </aside>}
     <div className="village-destinations">{Object.entries(places).map(([k,p])=><button key={k} onClick={()=>go(k)}>{t(p.name)}</button>)}</div>
-    {dialog && <div className="village-dialog" role="dialog" aria-label={places[dialog].name}>
-      <small>{t(places[dialog].npc)} · {t(places[dialog].name)}</small><h3>{t(places[dialog].name)}</h3><p>{t(places[dialog].story)}</p>
-      <button onClick={()=>{setDialog(null);onSection(dialog==="forge"?"forge":dialog==="citadel"?"arena":"chronicle");}}>
-        {t(dialog==="forge"?"Open forge":dialog==="citadel"?"Open trials":"Open Chronicle")} →</button>
-      <button onClick={()=>setDialog(null)}>{t("Continue exploring")}</button>
-    </div>}
+    {dialog && <WorldCharacterDialogue name={places[dialog].npc} onClose={()=>setDialog(null)} onSection={onSection}/>}
   </section>;
 }

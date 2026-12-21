@@ -1,20 +1,22 @@
-import TowerQuest from "./players/TowerQuest";
-import AcademyHall from "./players/AcademyHall";
-import WorldHall from "./players/WorldHall";
-import MembershipPage from "./players/MembershipPage";
-import AboutPage from "./players/AboutPage";
-import ContactPage from "./players/ContactPage";
-import AdminPage from "./players/AdminPage";
-import NewsPage from "./players/NewsPage";
-import MarketLab from "./players/MarketLab";
-import ArcadePage from "./players/ArcadePage";
-import VoidPatrol from "./players/VoidPatrol";
-import GameViewport from "./players/GameViewport";
-import VaultExpedition from "./players/VaultExpedition";
-import { LedgerLegends, ConsensusArena } from "./players/ArcadeTitles";
-import ShopPage from "./players/ShopPage";
-import PracticePage from "./players/PracticePage";
-import QuestPage from "./players/QuestPage";
+import {lazy,Suspense} from "react";
+const TowerQuest=lazy(()=>import("./players/TowerQuest"));
+const AcademyHall=lazy(()=>import("./players/AcademyHall"));
+const WorldHall=lazy(()=>import("./players/WorldHall"));
+const MembershipPage=lazy(()=>import("./players/MembershipPage"));
+const AboutPage=lazy(()=>import("./players/AboutPage"));
+const ContactPage=lazy(()=>import("./players/ContactPage"));
+const AdminPage=lazy(()=>import("./players/AdminPage"));
+const NewsPage=lazy(()=>import("./players/NewsPage"));
+const MarketLab=lazy(()=>import("./players/MarketLab"));
+const ArcadePage=lazy(()=>import("./players/ArcadePage"));
+const VoidPatrol=lazy(()=>import("./players/VoidPatrol"));
+const GameViewport=lazy(()=>import("./players/GameViewport"));
+const VaultExpedition=lazy(()=>import("./players/VaultExpedition"));
+const LedgerLegends=lazy(()=>import("./players/ArcadeTitles").then(m=>({default:m.LedgerLegends})));
+const ConsensusArena=lazy(()=>import("./players/ArcadeTitles").then(m=>({default:m.ConsensusArena})));
+const ShopPage=lazy(()=>import("./players/ShopPage"));
+const PracticePage=lazy(()=>import("./players/PracticePage"));
+const QuestPage=lazy(()=>import("./players/QuestPage"));
 import OAuthCallback from "./auth/OAuthCallback";
 import { Navigate, Route, Routes } from "react-router";
 import { useAuth } from "./auth/AuthContext";
@@ -33,6 +35,7 @@ function GuestOnly({ children }) {
 
 export default function App() {
   return (
+    <Suspense fallback={<p role="status">Loading BlockQuest…</p>}>
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<LessonList />} />
@@ -70,6 +73,7 @@ export default function App() {
         <Route path="*" element={<p>Page not found.</p>} />
       </Route>
     </Routes>
+    </Suspense>
   );
 }
 

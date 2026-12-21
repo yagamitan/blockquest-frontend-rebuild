@@ -1,6 +1,6 @@
 import { LocalText } from "../language/LanguageContext";
 import LiveNews from "./LiveNews";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router";
 import { useAuth } from "../auth/AuthContext";
 import "./explorer-platform.css";
@@ -15,17 +15,17 @@ export default function NewsPage({ manage = false }) {
   const [editing, setEditing] = useState(null);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
-  async function load() {
+  const load=useCallback(async()=>{
     const response = await fetch(API + "/news" + (manage ? "/manage" : ""), {
       headers: token ? { Authorization: "Bearer " + token } : {},
     });
     if (!response.ok) throw new Error("Could not load news.");
     setArticles(await response.json());
-  }
+  },[token,manage]);
   useEffect(() => {
     if (manage && !isAdmin) return;
     load().catch((error) => setMessage(error.message));
-  }, [token, manage, isAdmin]);
+  }, [load, isAdmin, manage]);
 
   async function save(event) {
     event.preventDefault();

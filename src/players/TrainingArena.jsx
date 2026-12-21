@@ -1,5 +1,5 @@
 import FounderCameo from "./FounderCameo";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router";
 import { useAuth } from "../auth/AuthContext";
 import "./training-arena.css";
@@ -11,7 +11,7 @@ export default function TrainingArena({mode="challenge"}) {
   const [result,setResult]=useState(null);
   const [message,setMessage]=useState("");
   const [busy,setBusy]=useState(false);
-  async function request(action="",body) {
+  const request=useCallback(async(action="",body)=>{
     const response=await fetch(API+"/training/"+mode+action,{
       method:action?"POST":"GET",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},
       ...(body?{body:JSON.stringify(body)}:{})
@@ -19,14 +19,13 @@ export default function TrainingArena({mode="challenge"}) {
     const data=await response.json().catch(()=>({message:"Could not reach training server."}));
     if (!response.ok) throw new Error(data.message||"Training request failed.");
     return data;
-  }
+  },[token,mode]);
   useEffect(()=>{
     let active=true;
     setState(null); setResult(null); setAnswers({}); setMessage("");
     if (token) request().then(data=>{if(active)setState(data);}).catch(e=>{if(active)setMessage(e.message);});
     return ()=>{active=false;};
-  // The session is reloaded when the account or mode changes.
-  },[token,mode]);
+  },[token,request]);
   async function start() {
     setBusy(true); setMessage("");
     try { setState(await request("/start")); setAnswers({}); setResult(null); }

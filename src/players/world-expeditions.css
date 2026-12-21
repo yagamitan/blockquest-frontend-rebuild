@@ -1,0 +1,78 @@
+.expedition-shell,.citizen-hall,.world-window{color:#e8f3ef;background:linear-gradient(145deg,#102d39,#0b1c2b);border:1px solid #476d71;border-radius:18px;padding:22px;margin:18px 0}
+.expedition-shell h2,.citizen-hall h2,.world-window h2{font-family:Georgia,serif;color:#f4d89d;font-size:1.8rem;margin:4px 0}
+.expedition-shell header small,.citizen-hall header small,.world-window header small{color:#87dccc;letter-spacing:.14em;font-weight:700}
+.expedition-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin:18px 0}
+.expedition-modes article{padding:125px 14px 14px;background:linear-gradient(0deg,#102a36 35%,#102a3610 80%),var(--scene) center top/auto 175px no-repeat,#102a36;border:1px solid #58797b;border-radius:12px;display:flex;flex-direction:column;align-items:flex-start}
+.expedition-modes h3,.expedition-session h3{color:#f6d99b;font-family:Georgia,serif;margin:4px 0}
+.expedition-modes p{flex:1}
+.expedition-session,.expedition-history{border-top:1px solid #426568;padding:14px 0}
+.expedition-members,.expedition-actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.expedition-members>div{display:grid;gap:4px;background:#163a45;padding:10px;border-radius:9px}
+.expedition-shell progress{width:100%;accent-color:#54cfb3}
+.expedition-shell input,.expedition-shell select{padding:9px;background:#122c38;color:#e7f3ee;border:1px solid #547c80;border-radius:8px}
+.expedition-shell form{display:flex;gap:8px;margin:12px 0}
+.expedition-log{max-height:180px;overflow:auto;border-left:2px solid #d9b56c;padding-left:12px;margin:12px 0;color:#bbd3d2}
+.expedition-log p{margin:3px 0}
+.citizen-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.world-page .citizen-list button{padding:0;overflow:hidden;text-align:left;background:radial-gradient(ellipse at 50% 30%,#39767a,#112a38 75%);border:1px solid #688781}
+.citizen-list img{display:block;width:100%;height:140px;object-fit:contain;object-position:center bottom}
+.citizen-list span{display:grid;padding:10px 12px;background:#173540}
+.citizen-list small,.dialogue-box small{color:#9cdaca}
+.citizen-dialog{padding:0;border:1px solid #b8995c;border-radius:18px;width:min(850px,92vw);max-width:92vw;background:#102735;color:#f4f1df;overflow:hidden}
+.citizen-dialog::backdrop{background:#06111cbb;backdrop-filter:blur(4px)}
+.dialogue-scene{min-height:460px;position:relative;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(0deg,#081b2bf5,transparent 70%),url("/images/guild-dialogue.webp") center/cover}
+.dialogue-portrait{position:absolute;bottom:125px;left:4%;width:45%;height:70%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 8px 14px #071625aa);pointer-events:none}
+.dialogue-box{position:relative;margin-top:240px;padding:14px 18px;border:1px solid #c5a56a;border-radius:12px;background:#102735ed;box-shadow:0 5px 24px #07152399}
+.dialogue-box h3{font:700 1.5rem Georgia,serif;color:#f6d69b;margin:2px 0}
+.dialogue-box p{margin:4px 0;line-height:1.55}
+.dialogue-choices{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.world-page .dialogue-close{position:absolute;top:12px;right:12px;z-index:2}
+.world-window{background:linear-gradient(120deg,#0d2935ed,#102335f5),url("/images/guild-dialogue.webp") center/cover}
+.world-window__columns>div{background:#0c2233aa;border:1px solid #466a73;border-radius:12px;padding:14px}
+.world-window .world-window__messages li{padding:9px 12px;margin:6px 0;background:#1b3e4b;border:1px solid #426570;border-radius:10px}
+.world-window .world-window__messages li strong{color:#f0cf8b}
+.world-window form input{background:#102935;color:#eff8f2;border:1px solid #678d90}
+.world-overview{display:grid;grid-template-columns:minmax(190px,.7fr) minmax(0,1.3fr);gap:14px;margin:16px 0;padding:16px;border:1px solid #53787d;border-radius:16px;background:linear-gradient(125deg,#153b46,#0e2434)}
+.world-overview .explorer-figure{height:200px;max-width:100%}
+.world-overview .overview-figure{display:grid;place-items:center;background:radial-gradient(ellipse,#286d73,transparent 72%)}
+.overview-slots{display:flex;gap:6px;flex-wrap:wrap}
+.overview-slots span{padding:5px 9px;border:1px solid #55787a;border-radius:7px;color:#c6e5dc;font-size:.83rem}
+@media(max-width:700px){.world-overview,.world-window__columns{grid-template-columns:1fr}.dialogue-scene{min-height:360px;padding:12px}.dialogue-box{margin-top:180px}.dialogue-portrait{height:55%;bottom:145px}}
+@media(prefers-reduced-motion:reduce){.citizen-dialog *{animation:none!important}}
+
+.world-activity-links{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
+.world-overview details{margin-top:12px}.world-overview summary{cursor:pointer;color:#f3d599;font-weight:700}
+.world-window{background:linear-gradient(110deg,#0c2432ee,#102d3bef),url("/images/guild-dialogue.webp") center/cover;border-color:#8d794d}
+.world-window h2,.world-window h3{font-family:Georgia,serif;color:#f5d69a}
+.world-window__columns>div{background:#0c2233df;border:1px solid #557178;border-radius:12px;padding:16px}
+.world-window .world-window__messages li{padding:10px 13px;margin:8px 0;background:#1b3e4b;border:1px solid #426570;border-radius:10px}
+.world-window .world-window__messages li strong{color:#f0cf8b}
+.world-window form input{background:#102935;color:#eff8f2;border:1px solid #678d90}
+.world-page .citizen-dialog .dialogue-close{position:absolute;top:12px;right:12px;z-index:2;border:1px solid #b8995c;background:#102735;color:#f4d89d;border-radius:50%;width:36px;height:36px;cursor:pointer}
+
+.expedition-battle-scene{min-height:220px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:16px;border:1px solid #8b815e;border-radius:12px;background:linear-gradient(0deg,#0b1b2bf2,transparent 80%),url("/images/world-atlas.webp") center/cover;overflow:hidden}
+.expedition-battle-scene--dungeon,.expedition-battle-scene--boss{background-image:linear-gradient(0deg,#0b1b2be8,transparent 85%),url("/images/chronicle/arena.webp")}
+.battle-allies{display:grid;gap:7px;width:35%;z-index:1}
+.battle-allies>div,.battle-enemy{display:grid;gap:4px;background:#102735dd;border:1px solid #678c88;border-radius:9px;padding:8px;color:#f8e1ae}
+.battle-enemy{width:34%;text-align:center;border-color:#b8975c}
+.battle-enemy img{width:100%;height:120px;object-fit:contain;filter:drop-shadow(0 5px 8px #06111c)}
+.expedition-battle-scene progress{height:9px;accent-color:#51d7bb}
+.battle-enemy progress{accent-color:#ec8065}
+
+.world-window header small{color:#9ce6d5;letter-spacing:.13em;font-weight:700}
+.world-window li{display:flex;align-items:flex-start;gap:9px}
+.world-message-avatar{flex:0 0 32px;height:32px;display:grid;place-items:center;background:linear-gradient(135deg,#277b78,#24354d);border:1px solid #bba36b;border-radius:50%;color:#ffe4a4;font-weight:800}
+.world-window li>div{min-width:0;flex:1}.world-window form{padding:10px;background:#0b2130b8;border:1px solid #4d7478;border-radius:10px}
+.quest-objective{padding:8px 12px;border-left:3px solid #c7a768;background:#1a3944;border-radius:5px}
+
+.expedition-reward{display:flex;align-items:center;gap:12px;padding:12px 16px;margin:12px 0;border:1px solid #c5a569;border-radius:12px;background:linear-gradient(110deg,#245b54,#192f40);color:#f5dfaa}.expedition-reward span{font-size:2rem}.expedition-reward p{margin:3px 0}
+
+.world-goals{margin:22px 0;padding:18px;background:linear-gradient(115deg,#163940,#142a3a);border:1px solid #658578;border-radius:16px;color:#e7efe7}
+.world-goals header small,.world-goals article small{color:#94d7c2;letter-spacing:.08em;font-weight:700}
+.world-goals h2,.world-goals h3{color:#f2d79d;margin:4px 0;font-family:Georgia,serif}
+.world-goals-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:10px;margin-top:12px}
+.world-goals article{display:flex;align-items:center;gap:12px;padding:10px;background:#102b37;border:1px solid #47696b;border-radius:12px}
+.world-goals article img{width:72px;height:76px;object-fit:contain;filter:drop-shadow(0 3px 5px #071923)}
+.world-goals article div{flex:1;min-width:0}.world-goals article p{margin:3px 0;font-size:.85rem}
+.world-goals progress{width:100%;accent-color:#60c5a9;height:8px}.world-goals button{margin-top:4px;padding:5px 9px;border:1px solid #6c9c8e;border-radius:7px;background:#20594e;color:#eff8e8;cursor:pointer}
+.world-goals button:disabled{opacity:.65;cursor:default}

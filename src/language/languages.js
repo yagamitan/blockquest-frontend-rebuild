@@ -1,3 +1,4 @@
+import {worldLabels} from "./world-labels";
 import { faceLabels } from "./face-labels";
 import { extraLabels } from "./extra-ui";
 import { catalog, descriptions } from "./catalog";
@@ -48,5 +49,5 @@ const words = {
 };
 export function label(key, language) {
   const i = languages.findIndex(([code]) => code === language) - 1;
-  return i >= 0 ? faceLabels[key]?.[i] || words[key]?.[i] || extraLabels[key]?.[i] || catalog[key]?.[i] || descriptions[key]?.[i] || key : key;
+  return i >= 0 ? worldLabels[key]?.[i] || faceLabels[key]?.[i] || words[key]?.[i] || extraLabels[key]?.[i] || catalog[key]?.[i] || descriptions[key]?.[i] || key : key;
 }

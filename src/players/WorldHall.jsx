@@ -1,3 +1,7 @@
+import WorldDialogue from "./WorldDialogue";
+import WorldExpeditions from "./WorldExpeditions";
+import WorldOverview from "./WorldOverview";
+import TowerQuest from "./TowerQuest";
 import ChronicleGame from "./ChronicleGame";
 import CharacterPresets from "./CharacterPresets";
 import { LocalText, useLanguage } from "../language/LanguageContext";
@@ -17,11 +21,6 @@ const API=import.meta.env.VITE_API;
 const defaultAppearance={species:"human",presentation:"neutral",skin:"#d9a278",hair:"#302b42",style:"swept",build:"average"};
 const labels={head:"Head",body:"Body",legs:"Legs",feet:"Feet",focus:"Arcane focus",charm:"Charm",wings:"Wings",pet:"Pet",aura:"Aura"};
 const spellLabels={pulse:"Arcane pulse",skill:"Class skill",prism:"Prism Wave",guard:"Guard",restore:"Recovery packet"};
-const stories=[
-  "Sean follows Mr. B through a harbor where each glowing block records a new arrival.",
-  "Nori has spotted two competing histories in the archive. Choose your spells before the fork spreads.",
-  "Wendy reports a stalled network. Reach the citadel and restore consensus with your class skills.",
-];
 const marks={
   head:"M8 23 Q8 6 24 6 Q40 6 40 23 L35 34 L31 22 L17 22 L13 34Z",
   body:"M15 8 L24 13 L33 8 L44 19 L37 27 L33 23 L35 42 H13 L15 23 L11 27 L4 19Z",
@@ -80,7 +79,7 @@ export default function WorldHall({initialTab="world"}) {
   const [tab,setTab]=useState(initialTab), [filter,setFilter]=useState("all");
   const [message,setMessage]=useState(""), [busy,setBusy]=useState(false);
   const [error,setError]=useState("");
-  useEffect(()=>{const requested=params.get("tab");setTab(["world","chronicle","forge","status","wardrobe","armory","window","arena","duels"].includes(requested)?requested:initialTab);},[initialTab,params]);
+  useEffect(()=>{const requested=params.get("tab");setTab(["world","chronicle","forge","status","wardrobe","armory","window","arena","duels","expeditions","tower"].includes(requested)?requested:initialTab);},[initialTab,params]);
   const visit=useCallback(async place=>{
     if(!token) return;
     try {
@@ -126,6 +125,19 @@ export default function WorldHall({initialTab="world"}) {
       window.dispatchEvent(new Event("blockquest-player-updated"));
     } catch(e) {setError(e.message);} finally {setBusy(false);}
   }
+  async function enterWildEncounter(){
+    if(!token||busy)return;
+    setBusy(true);setError("");
+    const headers={Authorization:"Bearer "+token,"Content-Type":"application/json"};
+    try{
+      const created=await fetch(API+"/world-adventures",{method:"POST",headers,body:JSON.stringify({mode:"field"})});
+      if(!created.ok)throw Error(await created.text());
+      const run=await created.json();
+      const started=await fetch(API+"/world-adventures/"+run.id,{method:"POST",headers,body:JSON.stringify({action:"start"})});
+      if(!started.ok)throw Error(await started.text());
+      setTab("expeditions");setParams({tab:"expeditions",run:run.id});
+    }catch(e){setError(e.message);}finally{setBusy(false);}
+  }
   const profile=data?.profile;
   const active=profile?.battle?.status==="active";
   const figure=draft && tab==="forge" ? {...profile,appearance:draft.appearance} : profile || {appearance:defaultAppearance};
@@ -139,16 +151,33 @@ export default function WorldHall({initialTab="world"}) {
       <p><LocalText>From Genesis Harbor to the Validator Citadel, explore the world behind the lessons.</LocalText></p>
     </header>
     <div className="world-tabs" aria-label="World sections">
-      {[["world","World map"],["chronicle","Story cards"],["forge","Character forge"],["status","Explorer status"],["wardrobe","Equipment vault"],["armory","Armory"],["window","World window"],["arena","Guardian trials"],["duels","Arena & rankings"]].map(([key,label])=>
+      {[["world","World map"],["expeditions","Expeditions & party"],["tower","Endless tower"],["chronicle","Story cards"],["forge","Character forge"],["status","Explorer status"],["wardrobe","Equipment vault"],["armory","Armory"],["window","World window"],["arena","Guardian trials"],["duels","Arena & rankings"]].map(([key,label])=>
         <button key={key} aria-pressed={tab===key} onClick={()=>{setTab(key);setParams({tab:key});setMessage("");setError("");}}>{t(label)}</button>)}
     </div>
     {!token && <div className="world-notice"><Link to="/login"><LocalText>Log in</LocalText></Link> to save your character and enter trials.</div>}
     {error && <p role="alert">{error} <button onClick={()=>reload().catch(e=>setError(e.message))}>{t("Reload")}</button></p>}
     {message && <p className="world-notice" role="status">{message}</p>}
     {token && !data && !error && <p><LocalText>Loading your explorer...</LocalText></p>}
-    {tab==="world" && (!token || data ? <VillageExplorer profile={profile}
-      onVisit={visit} onSection={setTab}/> : <p><LocalText>Loading village...</LocalText></p>)}
-    {tab==="world" && <WorldWindow token={token}/>}
+    {tab==="world" && <>
+     <div className="world-dashboard">
+      {!token || data ? <VillageExplorer profile={profile} onVisit={visit} onEncounter={token?enterWildEncounter:undefined} encounterBusy={busy} onSection={key=>{setTab(key);setParams({tab:key});}}/> : <p>Loading village...</p>}
+      {data ? <WorldOverview data={data} busy={busy} onSave={act}/> : !token && <aside className="world-guest-guide">
+       <img src="/images/mr-b.png" alt="Mr. B"/>
+       <div><small>GUILD GUIDE</small><h2>Mr. B’s guide</h2>
+       <p>Log in to save your explorer, equip gear and join expeditions with friends.</p>
+       <Link className="world-link" to="/login">{t("Log in")} →</Link></div>
+      </aside>}
+     </div>
+     <div className="world-activity-links">
+      {[[ "expeditions","Wilds, quests & dungeons"],["tower","Endless tower"],["chronicle","Story chronicle"],["duels","Arena & rankings"]].map(([key,label])=><button key={key} onClick={()=>{setTab(key);setParams({tab:key});}}>{t(label)} →</button>)}
+     </div>
+     <div className="world-social-grid">
+      <WorldDialogue onSection={key=>{setTab(key);setParams({tab:key});}}/>
+      <WorldWindow token={token}/>
+     </div>
+    </>}
+    {tab==="expeditions" && <WorldExpeditions profile={profile}/>}
+    {tab==="tower" && <TowerQuest inWorld/>}
     {tab==="window" && <WorldWindow token={token}/>}
     {tab==="status" && (data ? <section className="world-panel"><h2>{t("Explorer status")}</h2><div className="figure-stage"><ExplorerFigure player={profile}/></div><p>Lv. {data.level} · HP {data.stats.hp} · Power {data.stats.power} · Armor {data.stats.armor}</p><p>{t(data.classes[profile.classKey].name)}</p><button onClick={()=>{setTab("wardrobe");setParams({tab:"wardrobe"});}}>{t("Manage equipment")}</button></section> : <Link to="/login">{t("Log in")}</Link>)}
     {tab==="wardrobe" && (data ? <Wardrobe data={data} busy={busy} onSave={act}/> : <p><Link to="/login">{t("Log in")}</Link></p>)}

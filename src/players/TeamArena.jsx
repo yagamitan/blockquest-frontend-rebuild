@@ -10,7 +10,6 @@ const arenas={
     colors:["#292944","#434367","#595682"]},
 };
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function blocked(x,y,r,walls) {
   return x<r || y<r || x>W-r || y>H-r || walls.some(([a,b,w,h])=>x+r>a && x-r<a+w && y+r>b && y-r<b+h);
 }

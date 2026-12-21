@@ -14,7 +14,7 @@ export default function AdminPage() {
   const headers = { Authorization: "Bearer " + token, "Content-Type": "application/json" };
   useEffect(() => {
     if (!isAdmin) return;
-    fetch(API + "/admin/lessons", { headers }).then((response) => {
+    fetch(API + "/admin/lessons", { headers: {Authorization:"Bearer "+token} }).then((response) => {
       if (!response.ok) throw new Error("Could not load the admin desk.");
       return response.json();
     }).then(setLessons).catch((error) => setMessage(error.message));

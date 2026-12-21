@@ -34,7 +34,6 @@ const foes=[
  {name:"Fork Knight",art:2,hp:28,attack:7}
 ];
 const boss={name:"Tower Guardian",art:5,hp:42,attack:8};
-const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function random(s){s.seed=(Math.imul(s.seed,1664525)+1013904223)>>>0;return s.seed/4294967296;}
 function pick(s,items){return items[Math.floor(random(s)*items.length)];}
 function shuffled(s,items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(random(s)*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -54,7 +53,7 @@ function rewards(s){
  return shuffled(s,available).slice(0,3);
 }
 function finishRoom(s){
- if(s.floor>=FLOORS){s.phase="won";log(s,"Tower cleared");return;}
+ if(s.floor%FLOORS===0)log(s,"Tower milestone reached",s.floor);
  s.floor++;s.phase="route";s.room=null;s.enemy=null;s.options=roomOptions(s);s.offers=[];s.event=null;
 }
 function reward(s){

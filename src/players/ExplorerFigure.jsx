@@ -14,7 +14,7 @@ export default function ExplorerFigure({player,className=""}) {
  const painted=true;
  const headStyle=a.species==="automaton"?5:a.species==="fox"?(a.style==="long"?4:3):
    a.style==="short"?0:a.style==="long"?1:a.presentation==="feminine"||a.face&&a.face!=="oval"?2:-1;
- const si=Math.max(0,skins.indexOf(a.skin)); 
+
  const skinIndex=a.skin ? Math.max(0,skins.indexOf(a.skin)) : 1;
  const hi=Math.max(0,hairs.indexOf(a.hair)), ei=Math.max(0,eyes.indexOf(a.eyes));
  const hood=e.head==="apprentice-hood";
