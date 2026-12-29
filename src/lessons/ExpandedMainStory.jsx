@@ -5,6 +5,28 @@ import { useLanguage } from "../language/language-hooks";
 import "./expanded-story.css";
 
 const scenes = {
+  34: [
+    ["Sean", "My dragon is inside Bitcoin?", "Bitcoin Guide", "The content is in transaction data. Ordinal software tracks it."],
+    ["Nori", "These balances disagree.", "Mr. B", "Compare indexer rules and block heights before trusting either."],
+    ["Sean", "Can I send a rune like any ordinary coin?", "Bitcoin Guide", "Use a wallet that understands its output balances."],
+    ["Sean", "The postage costs more than the dragon!", "Mr. B", "Block space is busy. Your dragon has expensive taste."],
+    ["Sean", "Can my coffee travel through Lightning?", "Bitcoin Guide", "Payment channels have their own liquidity rules."],
+  ],
+  35: [
+    ["Sean", "I updated my wallet. Is the network upgraded?", "Ethereum Guide", "Nodes also need compatible protocol software."],
+    ["Puddle", "I packed many receipts into one batch.", "Mr. B", "Blobs help rollups publish data for less overhead."],
+    ["Sean", "Are we sampling the cake?", "Ethereum Guide", "Data sampling. Please keep your hands off the instrument."],
+    ["Sean", "Why is the exit taking so long?", "Puddle", "Check the rollup's proof and withdrawal rules."],
+    ["Wendy", "That bridge has an upgrade key.", "Mr. B", "Check who controls it before crossing."],
+  ],
+  36: [
+    ["Bitcoin Guide", "I track unspent outputs.", "Ethereum Guide", "I work with account state and contracts."],
+    ["Solana Guide", "These tasks use different accounts.", "Nori", "They can run in parallel if access does not conflict."],
+    ["Ava", "This outpost sets its own validator rules.", "Mr. B", "Then who guards the messages between outposts?"],
+    ["Wendy", "The ticker matches on both chains.", "Sean", "That does not prove the assets share the same custody."],
+    ["Mira", "The roadmap looks exciting.", "Tally", "Check release notes and actual usage before drawing conclusions."],
+  ],
+
   30: [
     ["Sean", "This looks like a normal website.", "Mr. B", "The interesting part is who approves the action."],
     ["Sean", "I connected. Did I approve everything?", "Wendy", "Read the next request before signing."],
@@ -41,7 +63,7 @@ export default function ExpandedMainStory({ order, section }) {
   const dialogue = scenes[order]?.[section];
   if (!dialogue) return null;
   return <aside className="expanded-story">
-    {section === 0 ? <ComicFrame src={`/images/main-field-${order}.png`} alt="BlockQuest field scene" dialogue={dialogue} /> :
+    {section === 0 && order < 34 ? <ComicFrame src={`/images/main-field-${order}.png`} alt="BlockQuest field scene" dialogue={dialogue} /> :
       <div className="expanded-story__dialogue">
         <div className="expanded-story__speaker"><StudioPortrait name={dialogue[0]} /><p><strong>{dialogue[0]}</strong> {t(dialogue[1])}</p></div>
         <button type="button" aria-expanded={reveal} onClick={() => setReveal(!reveal)}>

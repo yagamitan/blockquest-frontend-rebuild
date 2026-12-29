@@ -4,32 +4,7 @@ import { LocalText } from "../language/LanguageContext";
 import { useLanguage } from "../language/language-hooks";
 import "./adventure-atlas.css";
 
-const regions = [
-  {
-    name: "Golden Passage", art: "/images/quest-golden-pass.png",
-    route: "M210 246 C300 250 390 246 480 239 S560 225 605 211 Q670 198 700 173 T750 150",
-    sites: [
-      { x: 210, y: 246, name: "Genesis Harbor", kind: "beacon", decor: "lanterns", offset: -78, effect: "The harbor beacon awakens and lights the passage." },
-      { x: 750, y: 150, name: "Ledger Crossing", kind: "gate", decor: "blossom", offset: 75, effect: "The crossing opens and a second gate shines across the valley." },
-    ],
-  },
-  {
-    name: "Sapphire Citadel", art: "/images/quest-city.png",
-    route: "M270 226 C400 230 435 252 545 244 S640 225 730 226",
-    sites: [
-      { x: 270, y: 226, name: "Custody Gate", kind: "vault", decor: "crystals", offset: -78, effect: "The vault seals activate and the gate gains its protective glow." },
-      { x: 730, y: 226, name: "Consensus Spire", kind: "spire", decor: "lanterns", offset: 78, effect: "The spire lights up and energy travels along the citadel bridge." },
-    ],
-  },
-  {
-    name: "Astral Observatory", art: "/images/quest-observatory.png",
-    route: "M360 270 Q430 238 500 233 Q580 245 660 263",
-    sites: [
-      { x: 500, y: 233, name: "Supply Observatory", kind: "observatory", decor: "portal", offset: 82, effect: "The observatory opens and its star rings begin to turn." },
-      { x: 660, y: 263, name: "Astral Crossing", kind: "gate", decor: "crystals", offset: 75, effect: "The crossing opens and lights the route beyond the observatory." },
-    ],
-  },
-];
+import { regions } from "./atlas-regions";
 
 function SiteStructure({ site, state }) {
   return <g transform={`translate(${site.x} ${site.y})`} className={`atlas-structure atlas-structure--${state}`}>
@@ -49,7 +24,7 @@ function SiteStructure({ site, state }) {
 }
 
 export default function AdventureAtlas({ page, pageCount, lessons, unlocked, completed, token, preview, mapDrag, movePage }) {
-  const region = regions[page % regions.length];
+  const region = regions[Math.min(page, regions.length - 1)];
   const [selected, setSelected] = useState(() => {
     const next = lessons.findIndex((lesson, index) => unlocked(index) && !completed(lesson));
     return next < 0 ? 0 : next;
@@ -60,7 +35,7 @@ export default function AdventureAtlas({ page, pageCount, lessons, unlocked, com
   const site = region.sites[index] || region.sites[0];
   const finished = lessons.filter(completed).length;
   const routeProgress = lessons.length <= 1 ? 0 : Math.min(1, Math.max(0, finished - 1) / (lessons.length - 1));
-  const regionAt = direction => regions[(page + direction) % regions.length];
+  const regionAt = direction => regions[Math.min(regions.length - 1, Math.max(0, page + direction))];
   function RegionButton({ direction }) {
     const target = regionAt(direction);
     return <button type="button" className={`atlas-region-link atlas-region-link--${direction > 0 ? "next" : "previous"}`}

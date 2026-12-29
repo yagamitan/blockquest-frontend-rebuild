@@ -3,6 +3,9 @@ import { useLanguage } from "../language/language-hooks";
 import "./companion-notes.css";
 
 const notes = {
+  34: [["Bitcoin Guide", "Ordinal software tracks inscriptions."], ["Nori", "Indexers interpret BRC-20 operations."]],
+  35: [["Ethereum Guide", "Protocol upgrades require compatible nodes."], ["Puddle", "Rollup security depends on its design."]],
+  36: [["Solana Guide", "Independent account access enables parallel execution."], ["Ava", "Avalanche L1s can set validator rules."]],
   1: [["Ava", "A shared ledger is a record. Follow who checks it."], ["Bitcoin Guide", "Bitcoin is one example of a crypto asset."], ["Nori", "Public records can reveal activity without revealing a name."]],
   2: [["Nori", "Peers relay blocks. Each node can check the rules."], ["Bitcoin Guide", "Proof of work makes proposing blocks costly."], ["Ethereum Guide", "Ethereum uses proof of stake today."]],
   15: [["Wendy", "Keep recovery phrases private and offline."], ["Nori", "Check the destination network before sending."], ["Wendy", "A familiar logo can hide a phishing request."]],

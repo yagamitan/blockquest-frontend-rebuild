@@ -354,7 +354,7 @@ export default function LessonDetail() {
               : null;
   const showComic = Boolean(comicScenes) && lesson.lesson_order === 1;
   const showMainStory = [2, 15, 16, 17, 18, 19].includes(lesson.lesson_order);
-  const showExpandedStory = lesson.path_key === "main" && [30, 31, 32, 33].includes(lesson.lesson_order);
+  const showExpandedStory = lesson.path_key === "main" && [30, 31, 32, 33, 34, 35, 36].includes(lesson.lesson_order);
   const hasStoryComic = lesson.path_key !== "main";
   const endingScene = isLastSection && lesson.id === 1 ? lessonComics[7][2] : null;
   const comicScenesToShow = endingScene

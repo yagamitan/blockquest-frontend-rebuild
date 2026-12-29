@@ -1,4 +1,5 @@
 import AdventureAtlas from "./AdventureAtlas";
+import { getRegionName } from "./atlas-regions";
 import { LocalText } from "../language/LanguageContext";
 import { useLanguage } from "../language/language-hooks";
 
@@ -125,8 +126,7 @@ export default function LessonList() {
   }
 
   const mapDrag = useMapDrag(moveMapPage);
-  const mapNames = ["Golden Passage", "Sapphire Citadel", "Astral Observatory"];
-  const mapName = mapNames[currentPage % mapNames.length];
+  const mapName = getRegionName(currentPage);
   const sectionCompleted = visibleLessons.slice(pageStart, pageStart + 2).filter(l => progressByLessonId.get(l.id)).length;
 
   return (
