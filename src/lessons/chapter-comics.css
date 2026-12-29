@@ -1,0 +1,29 @@
+.chapter-panel { margin: 0; overflow: hidden; border: 2px solid #b68d51; border-radius: 12px; background: #122630; }
+.chapter-panel__art { position: relative; isolation: isolate; }
+.chapter-panel__art > img { display: block; width: 100%; height: auto; }
+.chapter-panel__speech { position: absolute; inset: auto 8px 9px; display: flex; gap: 8px; align-items: end; justify-content: space-between; pointer-events: none; }
+.chapter-panel__speech p { position: relative; margin: 0; padding: 7px 11px; max-width: 48%; border: 2px solid #263142; border-radius: 17px; background: #fff8e9; color: #192536 !important; box-shadow: 0 2px 0 #14233466; font-size: clamp(.78rem, 1.05vw, 1rem); font-weight: 650; line-height: 1.25; }
+.chapter-panel__speech p:nth-child(2) { margin-bottom: 13px; background: #e4f6ed; }
+.chapter-panel__speech p::before { content: ""; position: absolute; top: -7px; left: 18px; width: 10px; height: 10px; background: inherit; border-left: 2px solid #263142; border-top: 2px solid #263142; transform: rotate(45deg); }
+.chapter-panel__speech strong { display: block; color: #48564d !important; font-size: .7em; letter-spacing: .06em; text-transform: uppercase; }
+.chapter-panel__speech span { display: block; }
+.chapter-panel--ink .chapter-panel__art > img { filter: grayscale(1) contrast(1.12); }
+.chapter-panel--ink .chapter-panel__speech p { background: white; color: #171717 !important; border-color: #222; }
+.chapter-pair { display: grid; gap: 12px; }
+.ink-strip { margin: 14px 0; padding: 8px; border: 2px solid #9d9b94; border-radius: 8px; background: #eeeae1; }
+.ink-strip h3 { margin: 0 0 7px; color: #272722; font-size: .85rem; letter-spacing: .08em; }
+.ink-strip__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.ink-strip__panel { position: relative; overflow: hidden; min-height: 120px; border: 2px solid #222; background: repeating-linear-gradient(135deg,#e8e4db 0 4px,#f8f5ed 4px 8px); }
+.ink-strip__panel img { display: block; width: 100%; height: 130px; object-fit: cover; filter: grayscale(1) contrast(1.2); }
+.ink-strip__panel p { position: absolute; bottom: 5px; left: 5px; right: 5px; margin: 0; padding: 5px 8px; border: 1.5px solid #222; border-radius: 12px; background: white; color: #181818 !important; font-size: .76rem; line-height: 1.22; font-weight: 650; }
+.ink-strip__panel strong { display: block; font-size: .65rem; text-transform: uppercase; }
+.companion-comic { position: relative; overflow: hidden; min-height: 235px; border: 2px solid #b68d51; border-radius: 12px; background: radial-gradient(ellipse at 50% 45%,#237c86,#102a3a 70%); }
+.companion-comic__diagram { display: block; width: 100%; height: 235px; }
+.companion-comic__crew { position: absolute; bottom: 58px; left: 8%; right: 8%; display: flex; justify-content: space-between; pointer-events: none; }
+.companion-comic__crew img { width: 68px; height: 68px; object-fit: cover; border: 2px solid #e9c680; border-radius: 50%; background: #173743; }
+.companion-comic .chapter-panel__speech { bottom: 7px; }
+@media (max-width: 600px) {
+  .chapter-panel__speech { inset: auto 4px 5px; gap: 4px; }
+  .chapter-panel__speech p { padding: 4px 6px; font-size: .73rem; border-radius: 11px; }
+  .chapter-panel__speech p:nth-child(2) { margin-bottom: 5px; }
+}

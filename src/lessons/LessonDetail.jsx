@@ -1,7 +1,10 @@
 import { useTranslatedLesson, useLanguage } from "../language/language-hooks";
 import FounderCameo from "../players/FounderCameo";
 import StoryComic from "./StoryComic";
-import ExpandedMainStory from "./ExpandedMainStory";
+import ChapterComics from "./ChapterComics";
+import CompanionComic from "./CompanionComic";
+import FirstChapterComics from "./FirstChapterComics";
+import InkStrip from "./InkStrip";
 import CompanionNotes from "./CompanionNotes";
 import MainStoryComic, { SceneLoading } from "./MainStoryComic";
 import FieldInsight from "./FieldInsight";
@@ -12,7 +15,7 @@ import { branchScenes } from "./branchScenes";
 import BlockchainDiagram from "./BlockchainDiagram";
 import { tokenomicsScenes, walletScenes } from "./walletScenes";
 import { blockchainScenes } from "./blockchainScenes";
-import { Fragment, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "../auth/auth-context";
 import { Link, useParams, useSearchParams } from "react-router";
 
@@ -441,24 +444,17 @@ export default function LessonDetail() {
         </div>
         <div className="lesson-scene-sequence">
           {hasStoryComic && !showMainStory && <StoryComic path={lesson.path_key} lessonOrder={lesson.lesson_order} section={sectionIndex} />}
-          {showExpandedStory && <ExpandedMainStory key={sectionIndex} order={lesson.lesson_order} section={sectionIndex} />}
+          {showExpandedStory && <ChapterComics order={lesson.lesson_order} section={sectionIndex} />}
           {showMainStory && <MainStoryComic order={lesson.lesson_order} section={sectionIndex} />}
           {(hasStoryComic || showMainStory || showExpandedStory) && !isLastSection && <SceneLoading />}
-          {showComic && (
-            <aside className="lesson-comic" aria-label="Connected comic scenes">
-              {comicScenesToShow.map((scene, index) => (
-                <Fragment key={scene.src}>
-                  <img src={scene.src} alt={scene.alt} />
-                  {lesson.id === 1 && sectionIndex < 7 && index === 0 && (
-                    <div className="lesson-comic-interstitial">
-                      <SceneLoading />
-                    </div>
-                  )}
-                </Fragment>
-              ))}
-            </aside>
-          )}
-          {isLastSection && (
+          {showComic && <FirstChapterComics scenes={comicScenesToShow} section={sectionIndex} />}
+        {!showComic && !showExpandedStory && (
+          <div className="chapter-pair">
+            {!showMainStory && !hasStoryComic && <CompanionComic path={lesson.path_key} order={lesson.lesson_order} section={sectionIndex} variant={0} />}
+            <CompanionComic path={lesson.path_key} order={lesson.lesson_order} section={sectionIndex} />
+          </div>
+        )}
+        {showExpandedStory && sectionIndex === 4 && <InkStrip order={lesson.lesson_order} />}        {isLastSection && (
             <section className="exam-launch" aria-label="Start the final exam">
               <div className="exam-launch__copy">
                 <p className="quiz-kicker">FINAL GATE · CHAPTER CHECKPOINT</p>
