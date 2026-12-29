@@ -3,7 +3,7 @@ import SocialLogin from "./SocialLogin";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 
-import { useAuth } from "./AuthContext";
+import { useAuth } from "./auth-context";
 
 /** A form that allows users to register for a new account */
 export default function Register() {

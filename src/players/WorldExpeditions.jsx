@@ -1,8 +1,8 @@
 import WorldGoals from "./WorldGoals";
 import WorldBattle from "./WorldBattle";
 import {useCallback,useEffect,useState} from "react";
-import {useAuth} from "../auth/AuthContext";
-import {useLanguage} from "../language/LanguageContext";
+import { useAuth } from "../auth/auth-context";
+import { useLanguage } from "../language/language-hooks";
 import {Link,useSearchParams} from "react-router";
 import "./world-expeditions.css";
 

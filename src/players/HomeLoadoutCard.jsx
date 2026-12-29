@@ -1,7 +1,7 @@
 import {useEffect,useState} from "react";
 import {Link} from "react-router";
-import {useLanguage} from "../language/LanguageContext";
-import {useAuth} from "../auth/AuthContext";
+import { useLanguage } from "../language/language-hooks";
+import { useAuth } from "../auth/auth-context";
 import ExplorerFigure from "./ExplorerFigure";
 import "./wardrobe.css";
 export default function HomeLoadoutCard(){

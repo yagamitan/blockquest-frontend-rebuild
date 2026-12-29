@@ -1,9 +1,9 @@
-import { useLanguage } from "../language/LanguageContext";
+import { useLanguage } from "../language/language-hooks";
 import { useEffect, useState } from "react";
 import ExplorerFigure from "./ExplorerFigure";
 import GemWallet from "./GemWallet";
 import {GearPicture} from "./CompanionGear";
-import { sets } from "./GearArt";
+import { sets } from "./gear-sets";
 import "./gear-market.css";
 
 export default function GearMarket({ token }) {

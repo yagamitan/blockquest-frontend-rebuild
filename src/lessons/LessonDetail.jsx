@@ -1,4 +1,4 @@
-import { useTranslatedLesson, useLanguage } from "../language/LanguageContext";
+import { useTranslatedLesson, useLanguage } from "../language/language-hooks";
 import FounderCameo from "../players/FounderCameo";
 import StoryComic from "./StoryComic";
 import MainStoryComic, { SceneLoading } from "./MainStoryComic";
@@ -10,7 +10,7 @@ import BlockchainDiagram from "./BlockchainDiagram";
 import { tokenomicsScenes, walletScenes } from "./walletScenes";
 import { blockchainScenes } from "./blockchainScenes";
 import { Fragment, useEffect, useState } from "react";
-import { useAuth } from "../auth/AuthContext";
+import { useAuth } from "../auth/auth-context";
 import { Link, useParams, useSearchParams } from "react-router";
 
 const API = import.meta.env.VITE_API;

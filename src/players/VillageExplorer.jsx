@@ -2,7 +2,7 @@ import {WorldCharacterDialogue} from "./WorldDialogue";
 import {useEffect,useRef,useState} from "react";
 import WalkingFigure from "./WalkingFigure";
 import {stops,trails,places,nearestStop,trailRoute} from "./landscape";
-import {useLanguage} from "../language/LanguageContext";
+import { useLanguage } from "../language/language-hooks";
 import "./landscape.css";
 
 export default function VillageExplorer({profile,onVisit,onSection,onEncounter,encounterBusy}) {

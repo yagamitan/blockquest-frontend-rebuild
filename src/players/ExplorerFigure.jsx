@@ -1,6 +1,7 @@
 import { useId } from "react";
 import AuraArt from "./AuraArt";
-import {Wings, Pet, premiumArt} from "./CompanionGear";
+import { Wings, Pet } from "./CompanionGear";
+import { premiumArt } from "./premium-art";
 import LegacyExplorerFigure from "./LegacyExplorerFigure";
 
 const skins=["#f3d2af","#d9a278","#a96f4f","#704735","#53362d"];

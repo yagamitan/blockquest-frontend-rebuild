@@ -1,0 +1,202 @@
+.lesson-home .welcome-banner {
+  min-height: clamp(175px, 15vw, 245px);
+  border-color: #9e844e;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 3px #0b2732, 0 8px 20px #020b1480;
+}
+.lesson-home .welcome-banner__copy h1 {
+  font-size: clamp(2rem, 3.1vw, 3.8rem);
+  color: #f8e3ae;
+  text-shadow: 0 2px 3px #00131e, 0 0 22px #e4bc6338;
+}
+.lesson-home .welcome-banner__subtitle {
+  display: inline-block;
+  border: 1px solid #9f804c;
+  padding: 4px 15px;
+  color: #f6d38a;
+  letter-spacing: .18em;
+}
+.lesson-home .quest-map-panel {
+  border: 1px solid #af9055;
+  border-radius: 5px;
+  background: #09232c;
+  box-shadow: 0 10px 26px #020b1490, inset 0 0 0 3px #18363b;
+}
+.lesson-home .quest-map-panel__header {
+  padding: 13px 19px;
+  background: linear-gradient(100deg, #143e42, #0a2730 70%);
+  border-bottom: 1px solid #a88950;
+}
+.lesson-home .quest-map-panel__header h2 {
+  color: #f4d593;
+  font-size: clamp(1.55rem, 2.2vw, 2.35rem);
+  text-shadow: 0 2px 3px #031720;
+}
+.lesson-home .quest-map-panel__landscape {
+  min-height: clamp(320px, 32vw, 475px);
+  padding: clamp(85px, 10vw, 155px) 5% 35px;
+  background: linear-gradient(180deg, #051b2410 45%, #061c2970 100%),
+    url("/images/night-quest-map.png") center 58% / cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.lesson-home .quest-map-panel__landscape .quest-map-panel__featured {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(16px, 4vw, 70px);
+  max-width: 790px;
+  margin: 0 auto;
+}
+.lesson-home .quest-map-panel__featured .map-lesson {
+  grid-column: auto;
+  max-width: none;
+  min-height: 140px;
+  align-items: flex-start;
+  padding: 15px;
+  border: 1px solid #a18b58;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #102e36f5, #081e2be8);
+  box-shadow: 0 8px 22px #020c17b0, inset 0 0 0 2px #19383b;
+}
+.lesson-home .quest-map-panel__featured .map-lesson:first-child {
+  transform: translateY(22px);
+  border-color: #62e7cf;
+  background: linear-gradient(135deg, #12534cf5, #082f39ed);
+  box-shadow: 0 0 20px #21cdbb66, 0 8px 22px #020c1790, inset 0 0 0 2px #29726c;
+}
+.lesson-home .quest-map-panel__featured .map-lesson:nth-child(2) { transform: translateY(-20px); }
+.lesson-home .quest-map-panel__featured .map-lesson h3 {
+  color: #ffebc0;
+  font-size: clamp(1.15rem, 1.6vw, 1.65rem);
+}
+.lesson-home .quest-map-panel__featured .map-lesson p { color: #d0e1dc; }
+.lesson-home .map-lesson__action {
+  color: #062922;
+  background: linear-gradient(#7af4d8, #24bca8);
+  border: 1px solid #a4ffe6;
+  box-shadow: 0 0 12px #32d7bb65;
+}
+.lesson-home .quest-map-panel__stamp { display: none; }
+.quest-continuation {
+  padding: 10px 16px;
+  border-top: 1px solid #86764d;
+  background: linear-gradient(110deg, #12353b, #09212b);
+}
+.quest-continuation summary {
+  cursor: pointer;
+  color: #eed6a0;
+  font: 700 1rem Georgia, serif;
+}
+.quest-continuation summary span {
+  margin-left: 8px;
+  color: #a8c8c4;
+  font: 500 .75rem system-ui, sans-serif;
+}
+.quest-continuation .quest-map-panel__lessons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 10px;
+}
+.lesson-home .quest-guide {
+  border: 1px solid #aa8c50;
+  border-radius: 5px;
+  background: linear-gradient(#0b2732, #071c26);
+  box-shadow: inset 0 0 0 3px #19343b, 0 8px 20px #020b1480;
+}
+.lesson-home .quest-guide__scene {
+  min-height: 150px;
+  background: linear-gradient(0deg, #08252bbb, #08252b20),
+    url("/images/b-guide-observatory.png") center / cover;
+  border: 1px solid #897348;
+  border-radius: 8px;
+}
+.lesson-home .quest-guide__scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.lesson-home .quest-guide__message {
+  border-color: #a58b54;
+  background: linear-gradient(145deg, #173c41, #0a2630);
+}
+.lesson-home .side-quests__heading {
+  padding: 7px 2px;
+  border-bottom: 1px solid #8d774c;
+}
+.lesson-home .side-quests__heading h2 { color: #f4d593; }
+.lesson-home .side-quest {
+  min-height: 128px;
+  border: 1px solid #9a8051;
+  border-radius: 5px 13px 5px 13px;
+  background: #0b2a33;
+  box-shadow: 0 4px 10px #020d1680, inset 0 0 0 2px #18363b;
+}
+.lesson-home .side-quest__art {
+  flex-basis: 43%;
+  mask-image: linear-gradient(90deg, #000 70%, transparent);
+}
+.lesson-home .side-quest__copy h3 { color: #f6dda7; }
+.lesson-home .side-quest:hover {
+  border-color: #e7c780;
+  box-shadow: 0 0 15px #d6ad4944;
+}
+.lesson-home .side-quest__copy a {
+  border: 1px solid #947d4d;
+  border-radius: 12px;
+  padding: 4px 9px;
+  color: #f4d58f;
+}
+@media (max-width: 900px) {
+  .lesson-home .quest-map-panel__landscape { padding: 55px 14px 25px; }
+  .quest-continuation .quest-map-panel__lessons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .lesson-home .quest-map-panel__landscape .quest-map-panel__featured,
+  .quest-continuation .quest-map-panel__lessons { grid-template-columns: 1fr; }
+  .lesson-home .quest-map-panel__featured .map-lesson:first-child,
+  .lesson-home .quest-map-panel__featured .map-lesson:nth-child(2) { transform: none; }
+  .lesson-home .quest-map-panel__featured .map-lesson { min-height: 0; }
+}
+.lesson-home .side-quest {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+.lesson-home .side-quest__art {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 53%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  mask-image: linear-gradient(90deg, #000 32%, transparent 84%);
+  pointer-events: none;
+}
+.lesson-home .side-quest__art--defi {
+  background-image: url("/images/night-defi.png");
+}
+.lesson-home .side-quest__copy {
+  flex: 1;
+  min-width: 0;
+  margin-left: 42%;
+  padding: 12px 10px 12px 0;
+}
+.lesson-home .quest-continuation .map-lesson:first-child {
+  grid-column: auto;
+  min-height: 0;
+  align-items: flex-start;
+  padding: 12px;
+  border-color: #557777;
+  background: #10313a;
+  box-shadow: none;
+}
+.lesson-home .quest-continuation .map-lesson:first-child .map-lesson__icon {
+  width: 32px;
+  height: 32px;
+  flex-basis: 32px;
+  background: #183c43;
+  color: #dfd3b4;
+}

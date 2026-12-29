@@ -1,4 +1,4 @@
-import {useLanguage} from "../language/LanguageContext";
+import { useLanguage } from "../language/language-hooks";
 import ExplorerFigure from "./ExplorerFigure";
 import Wardrobe from "./Wardrobe";
 export default function WorldOverview({data,busy,onSave}){

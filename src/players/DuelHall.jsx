@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { useAuth } from "../auth/AuthContext";
+import { useAuth } from "../auth/auth-context";
 import ExplorerFigure from "./ExplorerFigure";
 import TeamArena from "./TeamArena";
 const API=import.meta.env.VITE_API;

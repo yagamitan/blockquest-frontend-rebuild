@@ -1,6 +1,6 @@
 import {useCallback,useEffect,useState} from "react";
-import {useAuth} from "../auth/AuthContext";
-import {useLanguage} from "../language/LanguageContext";
+import { useAuth } from "../auth/auth-context";
+import { useLanguage } from "../language/language-hooks";
 const api=import.meta.env.VITE_API;
 export default function WorldGoals(){
  const {token}=useAuth(),{t}=useLanguage();

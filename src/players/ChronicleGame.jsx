@@ -1,7 +1,7 @@
 import { accountStorage } from "./accountStorage";
 import {useEffect,useState} from "react";
 import {Link} from "react-router";
-import {useLanguage} from "../language/LanguageContext";
+import { useLanguage } from "../language/language-hooks";
 import {cards,chapters,sides,fresh,start,play,endTurn,intent,shuffle} from "./chronicle-engine";
 import ExplorerFigure from "./ExplorerFigure";
 import "./landscape.css";

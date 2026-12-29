@@ -1,6 +1,6 @@
 import {useEffect,useState} from "react";
 import {Link} from "react-router";
-import {useLanguage} from "../language/LanguageContext";
+import { useLanguage } from "../language/language-hooks";
 import ExplorerFigure from "./ExplorerFigure";
 import {GearPicture} from "./CompanionGear";
 import "./wardrobe.css";

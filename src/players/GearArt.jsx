@@ -1,15 +1,5 @@
 import { useId } from "react";
 
-export const sets = {
-  "Grand Fleet": ["pirate-hat","pirate-coat"],
-  "Hidden Village": ["shinobi-visor","shinobi-jacket"],
-  "Soul Reaper": ["soul-robe","soul-greaves"],
-  "Cyber Knight": ["cyber-visor","cyber-knight","cyber-greaves"],
-  "Crimson Knight": ["crimson-visor","crimson-knight","crimson-greaves"],
-  "Nebula Regalia": ["oracle-crown","nebula-coat","prism-leggings"],
-  "Harbor Sentinel": ["fork-visor","harbor-mantle","validator-greaves"],
-  "Festival Circuit": ["penguin-cap","pixel-robe","pudding-shoes"],
-};
 const colors={Common:"#83b4b4",Rare:"#53bce9",Epic:"#b894ff",Legendary:"#f3b95c"};
 export default function GearArt({item}) {
  const id=useId().replaceAll(":",""),c=colors[item.rarity]||colors.Common;

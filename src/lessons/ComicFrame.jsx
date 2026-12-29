@@ -1,4 +1,4 @@
-import { useLanguage } from "../language/LanguageContext";
+import { useLanguage } from "../language/language-hooks";
 
 export default function ComicFrame({ src, alt, dialogue }) {
   const { t } = useLanguage();

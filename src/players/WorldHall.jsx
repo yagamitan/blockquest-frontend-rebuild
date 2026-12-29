@@ -4,7 +4,8 @@ import WorldOverview from "./WorldOverview";
 import TowerQuest from "./TowerQuest";
 import ChronicleGame from "./ChronicleGame";
 import CharacterPresets from "./CharacterPresets";
-import { LocalText, useLanguage } from "../language/LanguageContext";
+import { LocalText } from "../language/LanguageContext";
+import { useLanguage } from "../language/language-hooks";
 import VillageExplorer from "./VillageExplorer";
 import DuelHall from "./DuelHall";
 import "./village.css";
@@ -13,7 +14,7 @@ import { Link, useSearchParams } from "react-router";
 import Wardrobe from "./Wardrobe";
 import WorldWindow from "./WorldWindow";
 import {GearPicture} from "./CompanionGear";
-import { useAuth } from "../auth/AuthContext";
+import { useAuth } from "../auth/auth-context";
 import ExplorerFigure from "./ExplorerFigure";
 import "./world-hall.css";
 

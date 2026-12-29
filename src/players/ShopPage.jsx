@@ -4,7 +4,7 @@ import { Avatar } from "./Avatar";
 import "./relic-extra.css";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { useAuth } from "../auth/AuthContext";
+import { useAuth } from "../auth/auth-context";
 import "./relic-shop.css";
 
 const API = import.meta.env.VITE_API;

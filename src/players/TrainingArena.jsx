@@ -1,7 +1,7 @@
 import FounderCameo from "./FounderCameo";
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router";
-import { useAuth } from "../auth/AuthContext";
+import { useAuth } from "../auth/auth-context";
 import "./training-arena.css";
 const API=import.meta.env.VITE_API;
 export default function TrainingArena({mode="challenge"}) {

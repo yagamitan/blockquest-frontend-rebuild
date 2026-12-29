@@ -1,7 +1,7 @@
-import { useTranslatedLesson, useLanguage } from "../language/LanguageContext";
+import { useTranslatedLesson, useLanguage } from "../language/language-hooks";
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
-import { useAuth } from "../auth/AuthContext";
+import { useAuth } from "../auth/auth-context";
 
 const API = import.meta.env.VITE_API;
 

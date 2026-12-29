@@ -1,5 +1,5 @@
 import {useEffect,useState} from "react";
-import {useLanguage} from "../language/LanguageContext";
+import { useLanguage } from "../language/language-hooks";
 import "./academy-pulse.css";
 const API=import.meta.env.VITE_API;
 export default function AcademyPulse(){

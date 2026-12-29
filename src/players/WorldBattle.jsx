@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {useLanguage} from "../language/LanguageContext";
+import { useLanguage } from "../language/language-hooks";
 import ExplorerFigure from "./ExplorerFigure";
 import "./world-battle.css";
 const intent=(e,round)=>{

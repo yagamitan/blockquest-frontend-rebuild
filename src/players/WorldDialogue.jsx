@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from "react";
-import {useLanguage} from "../language/LanguageContext";
+import { useLanguage } from "../language/language-hooks";
 import "./world-expeditions.css";
 
 const citizens=[

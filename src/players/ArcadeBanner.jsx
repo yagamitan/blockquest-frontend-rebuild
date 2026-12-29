@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { useLanguage } from "../language/LanguageContext";
+import { useLanguage } from "../language/language-hooks";
 import "./arcade-banner.css";
 
 export default function ArcadeBanner() {

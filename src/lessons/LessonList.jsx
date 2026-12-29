@@ -1,10 +1,12 @@
-import { LocalText, useLanguage } from "../language/LanguageContext";
+import { LocalText } from "../language/LanguageContext";
+import { useLanguage } from "../language/language-hooks";
 import HomeLoadoutCard from "../players/HomeLoadoutCard";
 import WorldEntrance from "../players/WorldEntrance";
 import ArcadeBanner from "../players/ArcadeBanner";
 import { Link } from "react-router";
 import { useEffect, useState } from "react";
-import { useAuth } from "../auth/AuthContext";
+import { useAuth } from "../auth/auth-context";
+
 
 const API = import.meta.env.VITE_API;
 
@@ -134,40 +136,9 @@ export default function LessonList() {
   );
   const nextLesson = lessons[nextLessonIndex];
 
-  return (
-    <section className="lesson-page lesson-home">
-      <div className="welcome-banner">
-        <div className="welcome-banner__copy">
-          <h1><LocalText>Welcome to BlockQuest!</LocalText></h1>
-          <p className="welcome-banner__subtitle"><LocalText>A Crypto Education RPG</LocalText></p>
-          <p><LocalText>Learn blockchain step by step, build real skills, and grow your crypto knowledge with fun quests.</LocalText></p>
-        </div>
-        <div className="welcome-banner__character">
-          <p className="welcome-banner__dialogue">
-            <strong><LocalText>Hi, Explorer! I’m Mr. B!</LocalText></strong>
-            I’ll be your blockchain guide. Let’s build your crypto knowledge step by step!
-          </p>
-
-        </div>
-      </div>
-
-      <WorldEntrance />
-      {error && <p className="home-error" role="status">{showingPreview ? "Learning server is unavailable. Showing a lesson preview." : error}</p>}
-
-      <div className="home-dashboard">
-        <div className="home-dashboard__main">
-          <section className="quest-map-panel" aria-labelledby="main-quest-title">
-            <div className="quest-map-panel__header">
-              <h2 id="main-quest-title"><span aria-hidden="true">⚑</span> {t("Main Quest")}</h2>
-              <p><LocalText>Build your blockchain foundations one lesson at a time.</LocalText></p>
-              <div className="quest-map-panel__progress">
-                <strong>Progress: {progressPercent}%</strong>
-                <span className="quest-map-panel__track"><span style={{ width: `${progressPercent}%` }} /></span>
-              </div>
-            </div>
-            <div className="quest-map-panel__landscape">
-              <ul className="quest-map-panel__lessons">
-                {visibleLessons.map((lesson, index) => {
+  function renderMapLessons(items, offset) {
+    return items.map((lesson, position) => {
+      const index = position + offset;
                   const unlocked = !showingPreview && isLessonUnlocked(index);
                   const completed = progressByLessonId.get(lesson.id);
                   return (
@@ -187,10 +158,49 @@ export default function LessonList() {
                       </div>
                     </li>
                   );
-                })}
+    });
+  }
+
+  return (
+    <section className="lesson-page lesson-home">
+      <div className="welcome-banner">
+        <div className="welcome-banner__copy">
+          <h1><LocalText>Welcome to BlockQuest!</LocalText></h1>
+          <p className="welcome-banner__subtitle"><LocalText>A Crypto Education RPG</LocalText></p>
+          <p><LocalText>Learn blockchain step by step, build real skills, and grow your crypto knowledge with fun quests.</LocalText></p>
+        </div>
+        <div className="welcome-banner__character">
+          <p className="welcome-banner__dialogue">
+            <strong><LocalText>Hi, Explorer! I’m Mr. B!</LocalText></strong>
+            I’ll be your blockchain guide. Let’s build your crypto knowledge step by step!
+          </p>
+
+        </div>
+      </div>
+
+      {error && <p className="home-error" role="status">{showingPreview ? "Learning server is unavailable. Showing a lesson preview." : error}</p>}
+
+      <div className="home-dashboard">
+        <div className="home-dashboard__main">
+          <section className="quest-map-panel" aria-labelledby="main-quest-title">
+            <div className="quest-map-panel__header">
+              <h2 id="main-quest-title"><span aria-hidden="true">⚑</span> {t("Main Quest")}</h2>
+              <p><LocalText>Build your blockchain foundations one lesson at a time.</LocalText></p>
+              <div className="quest-map-panel__progress">
+                <strong>Progress: {progressPercent}%</strong>
+                <span className="quest-map-panel__track"><span style={{ width: `${progressPercent}%` }} /></span>
+              </div>
+            </div>
+            <div className="quest-map-panel__landscape">
+              <ul className="quest-map-panel__lessons quest-map-panel__featured">
+                {renderMapLessons(visibleLessons.slice(0, 2), 0)}
               </ul>
               <span className="quest-map-panel__stamp" aria-hidden="true"><LocalText>MAIN QUEST</LocalText></span>
             </div>
+            {visibleLessons.length > 2 && <details className="quest-continuation" open={nextLessonIndex >= 2 || undefined}>
+              <summary>More chapters <span>{visibleLessons.length - 2} lessons</span></summary>
+              <ul className="quest-map-panel__lessons">{renderMapLessons(visibleLessons.slice(2), 2)}</ul>
+            </details>}
           </section>
 
           <ArcadeBanner />
@@ -218,6 +228,7 @@ export default function LessonList() {
               ))}
             </div>
           </section>
+          <WorldEntrance />
         </div>
 
         <aside className="quest-guide" aria-labelledby="home-guide-title">

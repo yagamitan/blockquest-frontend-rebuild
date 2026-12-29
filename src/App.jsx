@@ -19,7 +19,7 @@ const PracticePage=lazy(()=>import("./players/PracticePage"));
 const QuestPage=lazy(()=>import("./players/QuestPage"));
 import OAuthCallback from "./auth/OAuthCallback";
 import { Navigate, Route, Routes } from "react-router";
-import { useAuth } from "./auth/AuthContext";
+import { useAuth } from "./auth/auth-context";
 import Layout from "./layout/Layout";
 import Login from "./auth/Login";
 import Register from "./auth/Register";

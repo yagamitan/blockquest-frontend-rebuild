@@ -76,8 +76,9 @@ export default function AboutPage() {
       <div className="founder-bio">
         <p className="feature-kicker"><LocalText>ACADEMY LEADERSHIP</LocalText></p>
         <h2><LocalText>JianZhuo Tan</LocalText></h2>
-        <p>Founder &amp; Principal</p>
-        <p><LocalText>Guides the educational vision and development of BlockQuest.</LocalText></p>
+        <p>Founder &amp; Academy Director</p>
+        <p><LocalText>Jianzhuo Tan has been involved in blockchain and cryptocurrency for nearly a decade as an investor and industry participant. His experience includes blockchain-related venture capital (VC) activities, and he has been in contact with teams from various blockchain and crypto projects.</LocalText></p>
+        <p><LocalText>He founded BlockQuest to make blockchain education more engaging through storytelling, interactive lessons, and RPG-inspired learning.</LocalText></p>
       </div>
     </section>
     {departments.map(department => <section className="team-department" key={department.title}>

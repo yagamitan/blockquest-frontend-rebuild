@@ -1,4 +1,4 @@
-import { useLanguage } from "../language/LanguageContext";
+import { useLanguage } from "../language/language-hooks";
 import { Link } from "react-router";
 import "./arcade-hall.css";
 

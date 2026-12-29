@@ -6,7 +6,7 @@ import "./relic-motion.css";
 import { getTitle, titles } from "./titles";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { useAuth } from "../auth/AuthContext";
+import { useAuth } from "../auth/auth-context";
 
 const API = import.meta.env.VITE_API;
 

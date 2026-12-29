@@ -1,9 +1,10 @@
-import { LanguagePicker, useLanguage } from "../language/LanguageContext";
+import { LanguagePicker } from "../language/LanguageContext";
+import { useLanguage } from "../language/language-hooks";
 import { Avatar } from "../players/Avatar";
 import { getTitle } from "../players/titles";
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router";
-import { useAuth } from "../auth/AuthContext";
+import { useAuth } from "../auth/auth-context";
 
 const API = import.meta.env.VITE_API;
 const XP_PER_LESSON = 100;

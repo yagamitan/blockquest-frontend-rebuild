@@ -1,9 +1,9 @@
-import { useLanguage } from "../language/LanguageContext";
+import { useLanguage } from "../language/language-hooks";
 import "./navigation-groups.css";
 import "../players/about.css";
 import { NavLink, Outlet, useLocation } from "react-router";
 import { useEffect, useState } from "react";
-import { useAuth } from "../auth/AuthContext";
+import { useAuth } from "../auth/auth-context";
 import GuestNotice from "./GuestNotice";
 import Navbar from "./Navbar";
 

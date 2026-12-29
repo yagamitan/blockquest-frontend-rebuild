@@ -1,8 +1,8 @@
 import { accountStorage } from "./accountStorage";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { useLanguage } from "../language/LanguageContext";
-import { useAuth } from "../auth/AuthContext";
+import { useLanguage } from "../language/language-hooks";
+import { useAuth } from "../auth/auth-context";
 import ExplorerFigure from "./ExplorerFigure";
 import { createTower, towerAction, FLOORS, skills, relics, events } from "./tower-engine";
 import "./tower-quest.css";

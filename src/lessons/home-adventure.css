@@ -1,0 +1,132 @@
+.lesson-home .welcome-banner {
+  min-height: clamp(190px, 16vw, 275px);
+  border-color: #587d79;
+  box-shadow: inset 0 1px #b0e9d733, 0 8px 24px #020e17a6;
+}
+.lesson-home .welcome-banner__copy { max-width: 51%; }
+.lesson-home .welcome-banner__copy h1 { letter-spacing: -.045em; }
+.lesson-home .welcome-banner__copy > p:last-child { max-width: 38ch; }
+.lesson-home .welcome-banner__dialogue {
+  padding: 12px 14px;
+  border-color: #ac925b;
+  background: #082c35ed;
+  box-shadow: 0 4px 18px #03172399;
+  font-family: system-ui, sans-serif;
+  font-weight: 500;
+}
+.lesson-home .quest-map-panel__landscape {
+  display: block;
+  min-height: 340px;
+  padding: 14px clamp(16px, 2vw, 32px) 36px;
+  background: linear-gradient(180deg, #061c2a24, #051d2a18 55%, #061c2a55),
+    url("/images/night-quest-map.png") center / cover no-repeat;
+}
+.quest-route {
+  position: relative;
+  height: 66px;
+  margin: 0 4% 9px;
+  pointer-events: none;
+}
+.quest-route svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.quest-route__line {
+  fill: none;
+  stroke: #f2cb78;
+  stroke-width: 2;
+  stroke-dasharray: 4 5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 4px #e5a93f);
+}
+.quest-route__node {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #e1bc73;
+  border-radius: 50%;
+  background: #13373e;
+  box-shadow: 0 0 0 3px #0b2535aa;
+}
+.quest-route__node--open {
+  background: #57efd3;
+  border-color: #b3ffe6;
+  box-shadow: 0 0 0 3px #0a343b, 0 0 15px #43eacb;
+}
+.lesson-home .quest-map-panel__lessons {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.lesson-home .map-lesson {
+  gap: 9px;
+  padding: 12px;
+  border-color: #64817e;
+  background: linear-gradient(135deg, #10343cf0, #09232de8);
+  box-shadow: 0 4px 12px #03131b80;
+}
+.lesson-home .map-lesson--open,
+.lesson-home .map-lesson--preview {
+  border-color: #4bd7c1;
+  background: linear-gradient(135deg, #10504bee, #092b35ed);
+  box-shadow: 0 0 14px #28b99e44, 0 4px 12px #03131b80;
+}
+.lesson-home .map-lesson__icon { width: 32px; height: 32px; flex-basis: 32px; }
+.lesson-home .map-lesson__locked { font-family: system-ui, sans-serif; font-size: .7rem; }
+.lesson-home .side-quests__heading { margin: 4px 0 10px; }
+.lesson-home .side-quest {
+  --route-accent: #6ad9c2;
+  min-width: 0;
+  min-height: 126px;
+  border-color: #426765;
+  border-top-color: var(--route-accent);
+  background: linear-gradient(120deg, #10363e, #08222d);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.lesson-home .side-quest:has(.side-quest__art--bitcoin) { --route-accent: #e8b465; }
+.lesson-home .side-quest:has(.side-quest__art--ethereum) { --route-accent: #8f9feb; }
+.lesson-home .side-quest:has(.side-quest__art--defi) { --route-accent: #78d5c2; }
+.lesson-home .side-quest:has(.side-quest__art--tokenomics) { --route-accent: #d4ae68; }
+.lesson-home .side-quest:has(.side-quest__art--trading) { --route-accent: #72d5a8; }
+.lesson-home .side-quest:has(.side-quest__art--networks) { --route-accent: #b39eea; }
+.lesson-home .side-quest__art { flex-basis: 36%; }
+.lesson-home .side-quest__copy { padding: 9px 8px 9px 0; }
+.lesson-home .side-quest__copy a {
+  display: inline-block;
+  margin-top: 7px;
+  color: #a0f0dc;
+  font: 700 .78rem/1.4 system-ui, sans-serif;
+  text-decoration: none;
+}
+.lesson-home .side-quest__copy a:hover,
+.lesson-home .side-quest__copy a:focus-visible { text-decoration: underline; }
+.lesson-home .quest-guide {
+  border-color: #887a50;
+  background: linear-gradient(160deg, #15383d, #081f29);
+  box-shadow: 0 5px 18px #020e1780;
+}
+.lesson-home .quest-guide__scene {
+  background: radial-gradient(ellipse at 50% 65%, #28605c, #102b36 70%);
+}
+.lesson-home .quest-guide__message, .lesson-home .quest-guide__progress {
+  border-color: #486461;
+  background: #0a2731;
+}
+.lesson-home :is(a, button):focus-visible { outline: 2px solid #91f5d9; outline-offset: 3px; }
+@media (max-width: 1200px) {
+  .lesson-home .quest-map-panel__lessons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lesson-home .side-quests__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .lesson-home .welcome-banner { min-height: 150px; }
+  .lesson-home .welcome-banner__copy { max-width: 100%; }
+  .lesson-home .quest-map-panel__landscape { min-height: 0; padding: 12px 12px 26px; }
+  .quest-route { display: none; }
+  .lesson-home .quest-map-panel__lessons { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .lesson-home .map-lesson { padding: 12px; }
+  .lesson-home .side-quests__grid { grid-template-columns: minmax(0, 1fr); }
+  .lesson-home .side-quest { min-height: 105px; }
+  .lesson-home .side-quest__copy a, .lesson-home .map-lesson__action { min-height: 36px; align-content: center; }
+  .lesson-home .quest-guide { position: static; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lesson-home .side-quest { transition: none; }
+}
