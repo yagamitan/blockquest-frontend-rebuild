@@ -1,0 +1,43 @@
+.home-arcade-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 108px;
+  margin: 14px 0;
+  padding: 13px 23px;
+  border: 1px solid #ac925f;
+  border-radius: 14px;
+  background: #102b39;
+  color: #edf5ec;
+  box-shadow: 0 5px 16px #06192550;
+}
+.home-arcade-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #102b39 0%, #102b39f5 42%, #102b3960 72%, #102b3920 100%),
+    url("/images/vault-key-art.png") right 45% / auto 260% no-repeat;
+}
+.home-arcade-banner__label { color: #8be2d1; font-size: .68rem; font-weight: 800; letter-spacing: .13em; }
+.home-arcade-banner h2 { margin: 3px 0; color: #f4d499; font: 700 1.45rem/1.15 Georgia, serif; }
+.home-arcade-banner p { margin: 0; font-size: .9rem; line-height: 1.4; }
+.home-arcade-banner__link {
+  flex-shrink: 0;
+  padding: 8px 13px;
+  border: 1px solid #87d8c0;
+  border-radius: 9px;
+  background: #134b48ed;
+  color: #f0fff3 !important;
+  text-decoration: none;
+  font-weight: 700;
+}
+.home-arcade-banner__link:hover { background: #20655b; }
+@media (max-width: 560px) {
+  .home-arcade-banner { align-items: flex-start; flex-direction: column; gap: 9px; padding: 12px 15px; }
+  .home-arcade-banner::before { background-size: auto, auto 180%; }
+}

@@ -68,7 +68,7 @@ export function SceneLoading() {
 
 export default function MainStoryComic({ order, section }) {
   const lines = dialogue[order];
-  if (!lines) return null;
+  if (!lines || section >= lines.length) return null;
   const index = Math.min(section, lines.length - 1);
   return <aside className="course-story" aria-label="Illustrated story">
     <ComicFrame src={`/images/course-scenes/${order}-${index}.jpg`} alt={`BlockQuest story scene ${section + 1}`} dialogue={lines[index]} />

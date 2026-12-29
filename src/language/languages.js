@@ -7,6 +7,21 @@ export const languages = [
   ["es", "Español"], ["ja", "日本語"], ["ko", "한국어"], ["de", "Deutsch"], ["fr", "Français"],
 ];
 const words = {
+  "Try the first lesson of each path and its quiz as a guest. Records and rewards are not saved. Register to unlock the full paths and save progress.": [
+    "访客可体验每条学习路线的第一课及测验。记录和奖励不会保存。注册后可解锁完整路线并保存进度。",
+    "訪客可體驗每條學習路線的第一課及測驗。記錄和獎勵不會儲存。註冊後可解鎖完整路線並儲存進度。",
+    "Como invitado puedes probar la primera lección y su cuestionario de cada ruta. No se guardan registros ni recompensas. Regístrate para desbloquear las rutas completas.",
+    "ゲストは各学習ルートの最初のレッスンとクイズを体験できます。記録や報酬は保存されません。登録すると全ルートを解放できます。",
+    "게스트는 각 경로의 첫 수업과 퀴즈를 체험할 수 있습니다. 기록과 보상은 저장되지 않습니다. 가입하면 전체 경로를 열고 진행 상황을 저장할 수 있습니다.",
+    "Als Gast kannst du die erste Lektion und das Quiz jedes Lernpfads ausprobieren. Ergebnisse und Belohnungen werden nicht gespeichert. Registriere dich für alle Lektionen.",
+    "En tant qu’invité, essayez la première leçon et son quiz de chaque parcours. Les résultats et récompenses ne sont pas enregistrés. Inscrivez-vous pour tout débloquer."
+  ],
+  "Register to unlock": ["注册后解锁","註冊後解鎖","Regístrate para desbloquear","登録して解除","가입 후 잠금 해제","Zum Freischalten registrieren","Inscrivez-vous pour débloquer"],
+  "Trial chapter locked": ["试学章节已锁定","試學章節已鎖定","Capítulo de prueba bloqueado","体験版の章はロック中","체험 수업 잠김","Testkapitel gesperrt","Chapitre d’essai verrouillé"],
+  "Register to unlock the rest of this learning path.": ["注册后解锁该路线的其余课程。","註冊後解鎖此路線的其餘課程。","Regístrate para desbloquear el resto de esta ruta.","登録するとこのルートの続きを解放できます。","가입하면 이 경로의 나머지 수업이 열립니다.","Registriere dich, um diesen Lernpfad freizuschalten.","Inscrivez-vous pour débloquer la suite du parcours."],
+  "Arcade Hall": ["街机大厅","街機大廳","Sala arcade","アーケードホール","아케이드 홀","Arcade-Halle","Salle d’arcade"],
+  "Take a break with crypto-themed games and challenges.": ["体验加密主题小游戏与挑战，放松一下。","體驗加密主題小遊戲與挑戰，放鬆一下。","Descansa con juegos y desafíos de criptografía.","暗号資産をテーマにしたゲームやチャレンジでひと休み。","암호화폐 테마 게임과 도전으로 잠시 쉬어 가세요.","Entspanne dich mit Krypto-Spielen und Herausforderungen.","Faites une pause avec des jeux et défis crypto."],
+  "Explore games": ["探索游戏","探索遊戲","Explorar juegos","ゲームを見る","게임 둘러보기","Spiele entdecken","Découvrir les jeux"],
   Menu: ["菜单","選單","Menú","メニュー","메뉴","Menü","Menu"],
   "Guest mode": ["访客模式","訪客模式","Modo invitado","ゲストモード","게스트 모드","Gastmodus","Mode invité"],
   "Explore lessons and try quizzes as a guest. Your progress, scores and rewards will not be saved. Create an account to keep your records and unlock account features.": [

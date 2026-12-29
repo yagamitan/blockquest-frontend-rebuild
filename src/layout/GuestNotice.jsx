@@ -7,7 +7,7 @@ export default function GuestNotice() {
     <aside className="guest-notice" aria-label={t("Guest mode")}>
       <div>
         <strong>{t("Guest mode")}</strong>
-        <p>{t("Explore lessons and try quizzes as a guest. Your progress, scores and rewards will not be saved. Create an account to keep your records and unlock account features.")}</p>
+        <p>{t("Try the first lesson of each path and its quiz as a guest. Records and rewards are not saved. Register to unlock the full paths and save progress.")}</p>
       </div>
       <Link to="/register">{t("Register")}</Link>
     </aside>

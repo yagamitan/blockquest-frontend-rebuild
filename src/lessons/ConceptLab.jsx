@@ -52,6 +52,7 @@ export default function ConceptLab({ path = "main", section = 0, order }) {
   const cases = lessonLabs[order] || labs[path] || labs.main;
   const [choice, setChoice] = useState(null);
   const [revealed, setRevealed] = useState(false);
+  if (section >= cases.length) return null;
   const [scene, answer, reason] = cases[section % cases.length];
   const options = section % 2
     ? ["Rely on the headline alone.", answer]

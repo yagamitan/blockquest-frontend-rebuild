@@ -12,7 +12,8 @@ const artPaths=["defi","bitcoin","ethereum","wallets","tokenomics","trading","ne
 export default function QuestDiagram({path,section=0}){
  const id=useId().replaceAll(":","");
  const set=diagrams[path]||diagrams.networks;
- const labels=set[section%set.length];
+ if(section>=set.length)return null;
+ const labels=set[section];
  return <figure className="quest-diagram">
    {section===0 && artPaths.includes(path) && <img className="quest-diagram__art" src={path==="defi"?"/images/course-scenes/18-0.jpg":"/images/paths/"+path+".png"} alt={path+" field illustration featuring Mr. B"} loading="lazy"/>}
    <svg viewBox="0 0 480 116" role="img" aria-label={labels.join(" → ")}>

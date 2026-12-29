@@ -103,3 +103,37 @@
 .lesson-detail-page .lesson-comic,
 .lesson-detail-page .lesson-comic-layout--ending .lesson-scene-sequence { background: #0b232c; border-color: #8d794f; }
 .lesson-detail-page :focus-visible { outline-color: #f3cd77; }
+
+.lesson-detail-page .lesson-reading-card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(20px, 2.5vw, 36px);
+  border: 1px solid #476766;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #18343c, #102932);
+}
+.lesson-detail-page .lesson-reading-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, #66d9c4, #cfac68 55%, transparent);
+}
+.reading-card-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  color: #a8d7ca;
+  font: 700 .72rem/1.3 system-ui, sans-serif;
+  letter-spacing: .12em;
+}
+.lesson-detail-page .lesson-reading-card h2 {
+  color: #f1d69d;
+  font-size: clamp(1.4rem, 2.1vw, 2rem);
+  line-height: 1.22;
+}
+.lesson-detail-page .lesson-reading-card p {
+  color: #e1e9e5;
+  line-height: 1.8;
+}

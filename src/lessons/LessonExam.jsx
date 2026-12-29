@@ -39,6 +39,7 @@ export default function LessonExam() {
           fetch(`${API}/lessons`, { signal: controller.signal }),
         ]);
 
+        if (lessonResponse.status === 403) throw new Error(token ? "Complete the previous lesson exam in this path to unlock this chapter." : "Register to unlock the rest of this learning path.");
         if (!lessonResponse.ok || !lessonsResponse.ok) {
           throw new Error("Could not load this challenge.");
         }
@@ -49,7 +50,7 @@ export default function LessonExam() {
         ]);
         if (!Array.isArray(lessonData.questions) || lessonData.questions.length !== 10) {
           throw new Error(
-            `This chapter needs 10 exam questions, but the backend returned ${lessonData.questions?.length ?? 0}. Start blockquest-backend-rebuild-local and run npm run db:seed.`,
+            `This chapter needs 10 exam questions, but the backend returned ${lessonData.questions?.length ?? 0}. Please try again later.`,
           );
         }
         const pathLessons = lessons.filter((item) => (item.path_key || "main") === (lessonData.path_key || "main"));
@@ -120,7 +121,7 @@ export default function LessonExam() {
         <section className="exam-load-error" role="alert">
           <p className="quiz-kicker">CHECKPOINT UNAVAILABLE</p>
           <h1>The questions did not make it through the portal.</h1>
-          <p>{loadingError}</p>
+          <p>{t(loadingError)}</p>
           <Link className="exam-launch__button" to={`/lessons/${id}`}>
             Back to the lesson <span aria-hidden="true">→</span>
           </Link>
@@ -145,7 +146,7 @@ export default function LessonExam() {
           <p className="quiz-kicker">BOSS BATTLE</p>
           <h1>{lesson.title}: {t("Final Challenge")}</h1>
           <p>
-            10 questions. Get at least {passingScore} right to clear the boss and unlock the next chapter.
+            10 questions. Get at least {passingScore} right to clear the boss. {token ? "Your next chapter will unlock." : "Register to unlock the rest of the path."}
           </p>
           <div className="quiz-progress-row">
             <span>{answeredCount} of {questions.length} answered</span>
@@ -266,7 +267,7 @@ export default function LessonExam() {
             </div>
 
             {result.completed ? (
-              nextLessonId ? (
+              token && nextLessonId ? (
                 <Link className="lesson-card__action" to={`/lessons/${nextLessonId}`}>
                   Start next chapter <span aria-hidden="true">→</span>
                 </Link>

@@ -1,6 +1,7 @@
 import { LocalText, useLanguage } from "../language/LanguageContext";
 import HomeLoadoutCard from "../players/HomeLoadoutCard";
 import WorldEntrance from "../players/WorldEntrance";
+import ArcadeBanner from "../players/ArcadeBanner";
 import { Link } from "react-router";
 import { useEffect, useState } from "react";
 import { useAuth } from "../auth/AuthContext";
@@ -122,9 +123,9 @@ export default function LessonList() {
     : 0;
 
   function isLessonUnlocked(index) {
-    return !token || isAdmin || index === 0 || lessons
-      .slice(0, index)
-      .every((lesson) => progressByLessonId.get(lesson.id));
+    if (index === 0 || isAdmin) return true;
+    if (!token) return false;
+    return lessons.slice(0, index).every((lesson) => progressByLessonId.get(lesson.id));
   }
 
   const nextLessonIndex = lessons.findIndex(
@@ -181,7 +182,7 @@ export default function LessonList() {
                             {t(completed ? "Review Lesson" : "Open Lesson")} <span aria-hidden="true">→</span>
                           </Link>
                         ) : (
-                          <span className="map-lesson__locked">🔒 {showingPreview ? "Preview" : "Pass the previous exam"}</span>
+                          <span className="map-lesson__locked">🔒 {showingPreview ? "Preview" : !token ? t("Trial: first lesson only. Register to continue.") : t("Pass the previous exam")}</span>
                         )}
                       </div>
                     </li>
@@ -191,6 +192,8 @@ export default function LessonList() {
               <span className="quest-map-panel__stamp" aria-hidden="true"><LocalText>MAIN QUEST</LocalText></span>
             </div>
           </section>
+
+          <ArcadeBanner />
 
           <section className="side-quests" aria-labelledby="side-quests-title">
             <div className="side-quests__heading">
@@ -208,7 +211,7 @@ export default function LessonList() {
                     {(() => {
                       const target = catalog.find((item) => item.path_key === route.scene);
                       return target ? <Link to={`/lessons/${target.id}`}><LocalText>Open path →</LocalText></Link>
-                        : <span>{target ? t("Log in to explore") : "🔒 " + t("Coming soon")}</span>;
+                        : <span>🔒 {t("Coming soon")}</span>;
                     })()}
                   </div>
                 </article>

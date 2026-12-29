@@ -1,0 +1,38 @@
+.lesson-home .quest-map-panel__lessons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+.lesson-home .map-lesson {
+  min-width: 0;
+  max-width: none;
+  align-items: flex-start;
+  padding: 14px;
+  background: linear-gradient(135deg, rgb(12 47 55 / 95%), rgb(7 29 39 / 91%));
+  border-color: #827348;
+}
+.lesson-home .map-lesson--open,
+.lesson-home .map-lesson--preview {
+  border-color: #42d8c4;
+  background: linear-gradient(135deg, rgb(11 75 75 / 96%), rgb(7 36 45 / 94%));
+}
+.lesson-home .map-lesson__copy { min-width: 0; flex: 1; }
+.lesson-home .map-lesson__icon { flex-shrink: 0; }
+.lesson-home .map-lesson__locked {
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.35;
+}
+.lesson-home .quest-map-panel__landscape {
+  padding: clamp(16px, 2vw, 32px);
+  background-size: cover;
+}
+@media (max-width: 600px) {
+  .lesson-home .quest-map-panel__lessons { grid-template-columns: 1fr; gap: 10px; }
+  .lesson-home .map-lesson { padding: 12px; }
+  .lesson-home .quest-map-panel__header { flex-wrap: wrap; }
+}
+
+.lesson-home .map-lesson h3 { overflow-wrap: anywhere; font-size: clamp(1.05rem, 1.35vw, 1.4rem); }
+.lesson-home .map-lesson p { line-height: 1.5; }

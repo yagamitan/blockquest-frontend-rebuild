@@ -197,7 +197,7 @@ function renderInlineMarkdown(text) {
   });
 }
 
-function renderLessonContent(content) {
+function renderLessonContent(content, section, total, briefingLabel) {
   const [firstLine, ...remainingLines] = content.split("\n");
   const heading = firstLine.startsWith("## ") ? firstLine.slice(3) : null;
   const body = heading ? remainingLines.join("\n") : content;
@@ -208,6 +208,7 @@ function renderLessonContent(content) {
 
   return (
     <section className="lesson-reading-card">
+      <div className="reading-card-meta"><span>✦ {briefingLabel}</span><span>{String(section + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}</span></div>
       {heading && <h2>{heading}</h2>}
       {paragraphs.map((paragraph, index) => (
         <p key={index}>{renderInlineMarkdown(paragraph)}</p>
@@ -255,6 +256,14 @@ export default function LessonDetail() {
             : Promise.resolve(null),
         ]);
 
+        if (response.status === 403 && !token) {
+          setError("trial-locked");
+          return;
+        }
+        if (response.status === 403 && token) {
+          setError("chapter-locked");
+          return;
+        }
         if (!response.ok) {
           throw new Error("Could not load this lesson.");
         }
@@ -297,6 +306,10 @@ export default function LessonDetail() {
     return () => controller.abort();
   }, [id, token, logout, isAdmin]);
 
+  if (error === "chapter-locked") return <section className="exam-notice"><h1>{t("Chapter locked")}</h1><p>{t("Complete the previous lesson exam in this path to unlock this chapter.")}</p><Link to="/">{t("Back to lessons")}</Link></section>;
+  if (error === "trial-locked") {
+    return <section className="exam-notice"><h1>{t("Trial chapter locked")}</h1><p>{t("Register to unlock the rest of this learning path.")}</p><Link className="lesson-card__action" to="/register">{t("Register")}</Link> <Link to="/">{t("Back to lessons")}</Link></section>;
+  }
   if (error) {
     return <p role="alert">{error}</p>;
   }
@@ -388,7 +401,7 @@ export default function LessonDetail() {
         }
       >
         <div className="lesson-content">
-          {renderLessonContent(lessonSections[sectionIndex])}
+          {renderLessonContent(lessonSections[sectionIndex], sectionIndex, lessonSections.length, t("FIELD BRIEFING"))}
           {lesson.lesson_order !== 1 && <ConceptLab key={lesson.id + "-" + sectionIndex} path={lesson.path_key} order={lesson.lesson_order} section={sectionIndex} />}
           {lesson.lesson_order === 2 && <BlockchainDiagram section={sectionIndex} />}
           {lesson.path_key !== "main" && <QuestDiagram path={lesson.path_key} lessonOrder={lesson.lesson_order} section={sectionIndex} />}

@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { label, languages } from "./languages";
+import courseTranslations from "./course-translations.json";
 
 const Context = createContext(null);
 const loaders = {
@@ -40,7 +41,9 @@ export function LanguageProvider({ children }) {
     }).catch(() => { if (active) setError("Translation could not be loaded. Please try again."); });
     return () => { active = false; };
   }, [language]);
-  const dictionary = loaded?.code === language ? loaded.dictionary : null;
+  const dictionary = loaded?.code === language
+    ? { ...loaded.dictionary, ...courseTranslations[language] }
+    : null;
   const t = key => {
     const fixed = label(key, language);
     return fixed !== key ? fixed : translate(key, dictionary);
