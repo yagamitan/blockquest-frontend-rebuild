@@ -1,0 +1,155 @@
+.lesson-home .quest-map-panel {
+  container-type: inline-size;
+}
+.lesson-home .quest-map-panel__landscape--paged {
+  display: block;
+  flex: none;
+  padding: 0;
+  min-height: 0;
+  background: #102d38;
+}
+.lesson-home .quest-map-panel__landscape--paged::before { content: none; }
+.lesson-home .map-scene-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+  animation: map-scene-arrive 850ms ease both;
+}
+@keyframes map-scene-arrive {
+  from { opacity: .2; }
+  to { opacity: 1; }
+}
+.lesson-home .quest-map-panel__landscape .map-page-lessons {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: none;
+  pointer-events: none;
+}
+.lesson-home .quest-map-panel__landscape .map-page-lessons .map-lesson {
+  position: absolute;
+  top: 68%;
+  left: 28.5%;
+  width: 29%;
+  transform: translate(-50%, -100%);
+  pointer-events: auto;
+  animation: map-card-arrive 650ms ease both;
+}
+.lesson-home .quest-map-panel__landscape .map-page-lessons .map-lesson:nth-child(2) {
+  left: 71%;
+}
+.lesson-home .quest-map-panel__landscape.map-scene--1 .map-page-lessons .map-lesson {
+  top: 65%;
+  left: 27%;
+}
+.lesson-home .quest-guide {
+  contain: size;
+  min-height: 0;
+  height: 100%;
+}
+.lesson-home .quest-guide__scene {
+  flex: 1 1 0;
+  min-height: 90px;
+  height: auto;
+}
+.lesson-home .quest-guide { gap: 5px; padding: 9px; }
+.lesson-home .quest-guide__message, .lesson-home .quest-guide__progress { padding: 6px; }
+.lesson-home .quest-guide__message p, .lesson-home .quest-guide__progress p { font-size: .78rem; }
+.lesson-home .quest-guide__next { margin-top: 0; }
+.lesson-home .quest-map-panel__landscape.map-scene--1 .map-page-lessons .map-lesson:nth-child(2) {
+  left: 73%;
+}
+.lesson-home .quest-map-panel__landscape.map-scene--2 .map-page-lessons .map-lesson {
+  top: 67%;
+  left: 50%;
+}
+@keyframes map-card-arrive {
+  from { opacity: 0; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+.lesson-home .quest-map-panel__landscape .map-page-lessons .map-lesson::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -13px;
+  height: 12px;
+  width: 1px;
+  background: linear-gradient(#f4d18a, #f4d18a55);
+}
+.lesson-home .quest-map-panel__header {
+  background: linear-gradient(180deg, #071c29e8, #071c2960 72%, transparent);
+}
+.lesson-home .quest-map-panel__featured .map-lesson h3 {
+  font-size: clamp(1rem, 1.25vw, 1.3rem);
+}
+.lesson-home .quest-map-panel__featured .map-lesson p {
+  font-size: .8rem;
+}
+.lesson-home .quest-map-panel__landscape .map-page-lessons .map-lesson {
+  padding: 10px 12px;
+  display: block;
+}
+.lesson-home .quest-map-panel__landscape .map-page-lessons .map-lesson__icon {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  width: 24px;
+  height: 24px;
+  font-size: .8rem;
+}
+.lesson-home .quest-map-panel__landscape .map-page-lessons .map-lesson p {
+  display: none;
+}
+.lesson-home .quest-map-panel__landscape .map-page-lessons .map-lesson__locked {
+  padding: 3px 7px;
+  font-size: .72rem;
+}
+.lesson-home .quest-map-panel__landscape .map-page-lessons .map-lesson h3 {
+  margin: 3px 0;
+}
+@container (max-width: 800px) {
+  .lesson-home .quest-map-panel__header {
+    position: relative;
+    background: #102e38;
+    padding: 9px 12px;
+  }
+  .lesson-home .quest-map-panel__landscape .map-page-lessons {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px;
+    background: #102e38;
+  }
+  .lesson-home .quest-map-panel__landscape .map-page-lessons .map-lesson {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    transform: none;
+  }
+  .lesson-home .quest-map-panel__landscape .map-page-lessons .map-lesson::after {
+    display: none;
+  }
+  .lesson-home .quest-map-panel__landscape .map-page-lessons .map-lesson p {
+    display: block;
+  }
+}
+@container (max-width: 480px) {
+  .lesson-home .quest-map-panel__landscape .map-page-lessons { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .lesson-home .quest-guide { contain: none; height: auto; }
+  .lesson-home .quest-guide__scene { flex: none; height: 150px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lesson-home .map-scene-art,
+  .lesson-home .quest-map-panel__landscape .map-page-lessons .map-lesson { animation: none; }
+}

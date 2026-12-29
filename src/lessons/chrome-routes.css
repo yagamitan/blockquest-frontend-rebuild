@@ -1,0 +1,88 @@
+#navbar {
+  position: relative;
+  isolation: isolate;
+  border-bottom: 1px solid #aa884f;
+  box-shadow: inset 0 -3px 0 #153e45, 0 4px 14px #03141c66;
+}
+#navbar::before, #navbar::after,
+.sidebar-brand::before, .sidebar-brand::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background: url("/images/chrome-corner.svg") left top / contain no-repeat;
+}
+#navbar::before, #navbar::after { top: 1px; width: 36px; height: 28px; opacity: .85; }
+#navbar::before { left: 1px; }
+#navbar::after { right: 1px; transform: scaleX(-1); }
+.sidebar { isolation: isolate; }
+.sidebar::after {
+  content: "";
+  position: absolute;
+  top: 8px; bottom: 8px; right: 2px; width: 5px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #7c633a 0 1px, transparent 1px 3px, #c29d5f 3px 4px, transparent 4px);
+  opacity: .7;
+}
+.sidebar .sidebar-brand { position: relative; padding: 7px 5px 9px; }
+.sidebar-brand::before, .sidebar-brand::after { top: 0; width: 27px; height: 22px; opacity: .9; }
+.sidebar-brand::before { left: 0; }
+.sidebar-brand::after { right: 0; transform: scaleX(-1); }
+.sidebar .nav-link {
+  position: relative;
+  border-radius: 3px 10px 3px 10px;
+}
+.app-shell .sidebar .nav-link.selected {
+  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 50%, calc(100% - 11px) 100%, 0 100%);
+  border: 1px solid #55d8c1;
+  background: linear-gradient(100deg, #146060, #0d343e 85%);
+  box-shadow: inset 3px 0 0 #d8b46d, inset 0 2px 0 #42a99b;
+  padding-right: 15px;
+}
+.sidebar .nav-group-label { position: relative; }
+.sidebar .nav-group-label::after {
+  content: "";
+  display: block;
+  height: 1px;
+  margin-top: 5px;
+  background: linear-gradient(90deg, #b18d51, #b18d5144 70%, transparent);
+}
+#navbar .player-level {
+  border-radius: 3px 10px 3px 10px;
+  box-shadow: inset 0 0 0 2px #0b2731, inset 0 0 0 3px #967844;
+}
+.route-atlas { margin-top: 14px; color: #d4e3db; }
+.route-atlas > header { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.route-atlas > header small { color: #9cc9bd; letter-spacing: .15em; font-size: .65rem; }
+.route-atlas h2, .route-atlas h3 { color: #f2d79e; font-family: Georgia, serif; }
+.route-atlas h2 { margin: 1px 0; font-size: clamp(1.55rem, 2vw, 2.1rem); }
+.route-atlas > header p { margin: 0; font-size: .82rem; color: #aabfba; }
+.route-atlas__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.route-atlas__card {
+  overflow: hidden; min-width: 0;
+  border: 1px solid #987c49;
+  border-radius: 4px 15px 4px 15px;
+  background: linear-gradient(135deg, #173842, #0b2430);
+  box-shadow: inset 0 0 0 2px #142d36, 0 4px 12px #06151d66;
+  transition: border-color .2s, transform .2s;
+}
+.route-atlas__card:hover { border-color: #76dac2; transform: translateY(-2px); }
+.route-atlas__card > img { display: block; width: 100%; aspect-ratio: 3 / 1; object-fit: cover; border-bottom: 1px solid #8c764a; }
+.route-atlas__card > div { padding: 10px 12px 12px; }
+.route-atlas__card h3 { margin: 0 0 3px; font-size: 1.2rem; }
+.route-atlas__card p { margin: 0 0 8px; color: #c4d4ce; font-size: .82rem; line-height: 1.4; }
+.route-atlas__links { display: flex; flex-wrap: wrap; gap: 5px; }
+.route-atlas__links a, .route-atlas__links span {
+  padding: 4px 8px; border: 1px solid #7d704b; border-radius: 3px 8px 3px 8px;
+  color: #f1d69b; background: #0a2832; text-decoration: none; font-size: .75rem;
+}
+.route-atlas__links a:hover, .route-atlas__links a:focus-visible { color: #a6ffe6; border-color: #70dac1; }
+@media (max-width: 1050px) { .route-atlas__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .route-atlas__grid { grid-template-columns: 1fr; }
+  .route-atlas > header { align-items: start; flex-direction: column; gap: 2px; }
+  .sidebar::after, #navbar::before, #navbar::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-atlas__card { transition: none; }
+  .route-atlas__card:hover { transform: none; }
+}

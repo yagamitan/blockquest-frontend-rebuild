@@ -1,8 +1,11 @@
+import AdventureAtlas from "./AdventureAtlas";
 import { LocalText } from "../language/LanguageContext";
 import { useLanguage } from "../language/language-hooks";
-import HomeLoadoutCard from "../players/HomeLoadoutCard";
+
+import useMapDrag from "./use-map-drag";
 import WorldEntrance from "../players/WorldEntrance";
 import ArcadeBanner from "../players/ArcadeBanner";
+import HomeDiscover from "./HomeDiscover";
 import { Link } from "react-router";
 import { useEffect, useState } from "react";
 import { useAuth } from "../auth/auth-context";
@@ -10,44 +13,7 @@ import { useAuth } from "../auth/auth-context";
 
 const API = import.meta.env.VITE_API;
 
-const electiveRoutes = [
-  {
-    scene: "bitcoin",
-    title: "Bitcoin",
-    description:
-      "Explore Bitcoin, proof of work, mining, and how the network records transactions.",
-  },
-  {
-    scene: "ethereum",
-    title: "Ethereum & Smart Contracts",
-    description:
-      "Learn how Ethereum works and how smart contracts power tokens and apps.",
-  },
-  {
-    scene: "defi",
-    title: "DeFi & Decentralized Exchanges",
-    description:
-      "Explore liquidity pools, swaps, lending and the risks behind DeFi protocols.",
-  },
-  {
-    scene: "tokenomics",
-    title: "Tokenomics & Market Data",
-    description:
-      "Learn about circulating supply, total supply, and market capitalization.",
-  },
-  {
-    scene: "trading",
-    title: "Trading & Technical Analysis",
-    description:
-      "Explore exchanges, charts, spot trading, and risk management.",
-  },
-  {
-    scene: "networks",
-    title: "Networks & Ecosystems",
-    description:
-      "Compare blockchain networks, including Solana, Avalanche, and Layer 2s.",
-  },
-];
+import SideQuestRoutes from "./SideQuestRoutes";
 
 export default function LessonList() {
   const { t } = useLanguage();
@@ -55,6 +21,13 @@ export default function LessonList() {
   const [progress, setProgress] = useState([]);
   const [lessons, setLessons] = useState([]);
   const [catalog, setCatalog] = useState([]);
+  const [mapPage, setMapPage] = useState(() => {
+    try {
+      return Number(sessionStorage.getItem("blockquest-main-map-page")) || 0;
+    } catch {
+      return 0;
+    }
+  });
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -68,7 +41,7 @@ export default function LessonList() {
 
         const data = await response.json();
         setCatalog(data);
-        setLessons(data.filter((lesson) => (lesson.path_key || "main") === "main"));
+        setLessons(data.filter((lesson) => (lesson.path_key || "main") === "main").sort((a, b) => a.lesson_order - b.lesson_order));
       } catch (error) {
         setError(error.message);
       }
@@ -135,45 +108,44 @@ export default function LessonList() {
       isLessonUnlocked(index) && !progressByLessonId.get(lesson.id),
   );
   const nextLesson = lessons[nextLessonIndex];
+  const pageCount = Math.max(1, Math.ceil(visibleLessons.length / 2));
+  const firstIncomplete = lessons.findIndex(lesson => !progressByLessonId.get(lesson.id));
+  const unlockedPage = isAdmin || firstIncomplete < 0 ? pageCount - 1 : Math.floor(firstIncomplete / 2);
+  const currentPage = Math.max(0, Math.min(mapPage, pageCount - 1));
+  const pageStart = currentPage * 2;
 
-  function renderMapLessons(items, offset) {
-    return items.map((lesson, position) => {
-      const index = position + offset;
-                  const unlocked = !showingPreview && isLessonUnlocked(index);
-                  const completed = progressByLessonId.get(lesson.id);
-                  return (
-                    <li className={`map-lesson ${unlocked ? "map-lesson--open" : "map-lesson--locked"} ${showingPreview && index === 0 ? "map-lesson--preview" : ""}`} key={lesson.id ?? lesson.title}>
-                      <span className="map-lesson__icon" aria-hidden="true">{completed ? "✓" : unlocked ? "▤" : "🔒"}</span>
-                      <div className="map-lesson__copy">
-                        <span className="map-lesson__number">Lesson {index + 1}</span>
-                        <h3><LocalText>{lesson.title}</LocalText></h3>
-                        <p><LocalText>{lesson.summary}</LocalText></p>
-                        {unlocked ? (
-                          <Link className="map-lesson__action" to={`/lessons/${lesson.id}`}>
-                            {t(completed ? "Review Lesson" : "Open Lesson")} <span aria-hidden="true">→</span>
-                          </Link>
-                        ) : (
-                          <span className="map-lesson__locked">🔒 {showingPreview ? "Preview" : !token ? t("Trial: first lesson only. Register to continue.") : t("Pass the previous exam")}</span>
-                        )}
-                      </div>
-                    </li>
-                  );
-    });
+  function moveMapPage(direction) {
+    const nextPage = Math.max(0, Math.min(pageCount - 1, currentPage + direction));
+    setMapPage(nextPage);
+    try {
+      sessionStorage.setItem("blockquest-main-map-page", String(nextPage));
+    } catch {
+      // Map navigation still works when browser storage is unavailable.
+    }
   }
+
+  const mapDrag = useMapDrag(moveMapPage);
+  const mapNames = ["Golden Passage", "Sapphire Citadel", "Astral Observatory"];
+  const mapName = mapNames[currentPage % mapNames.length];
+  const sectionCompleted = visibleLessons.slice(pageStart, pageStart + 2).filter(l => progressByLessonId.get(l.id)).length;
 
   return (
     <section className="lesson-page lesson-home">
       <div className="welcome-banner">
+            <span className="bq-ornate-frame" aria-hidden="true" />
         <div className="welcome-banner__copy">
           <h1><LocalText>Welcome to BlockQuest!</LocalText></h1>
-          <p className="welcome-banner__subtitle"><LocalText>A Crypto Education RPG</LocalText></p>
-          <p><LocalText>Learn blockchain step by step, build real skills, and grow your crypto knowledge with fun quests.</LocalText></p>
+          <p className="welcome-banner__subtitle"><LocalText>Learn Blockchain Through an Epic RPG Adventure</LocalText></p>
+          <div className="welcome-banner__features">
+            <span>▤ <LocalText>Learn</LocalText></span>
+            <span>⚔ <LocalText>Quest</LocalText></span>
+            <span>◇ <LocalText>Earn XP</LocalText></span>
+            <span>♜ <LocalText>Level Up</LocalText></span>
+          </div>
+          {!token && <p className="welcome-banner__trial"><LocalText>Guest preview: first lesson of each path. Register to save progress.</LocalText></p>}
         </div>
         <div className="welcome-banner__character">
-          <p className="welcome-banner__dialogue">
-            <strong><LocalText>Hi, Explorer! I’m Mr. B!</LocalText></strong>
-            I’ll be your blockchain guide. Let’s build your crypto knowledge step by step!
-          </p>
+
 
         </div>
       </div>
@@ -183,71 +155,63 @@ export default function LessonList() {
       <div className="home-dashboard">
         <div className="home-dashboard__main">
           <section className="quest-map-panel" aria-labelledby="main-quest-title">
+            <span className="bq-ornate-frame" aria-hidden="true" />
             <div className="quest-map-panel__header">
               <h2 id="main-quest-title"><span aria-hidden="true">⚑</span> {t("Main Quest")}</h2>
-              <p><LocalText>Build your blockchain foundations one lesson at a time.</LocalText></p>
+              <p><LocalText>{mapName}</LocalText> · <LocalText>Region</LocalText> {currentPage + 1}</p>
               <div className="quest-map-panel__progress">
                 <strong>Progress: {progressPercent}%</strong>
                 <span className="quest-map-panel__track"><span style={{ width: `${progressPercent}%` }} /></span>
               </div>
             </div>
-            <div className="quest-map-panel__landscape">
-              <ul className="quest-map-panel__lessons quest-map-panel__featured">
-                {renderMapLessons(visibleLessons.slice(0, 2), 0)}
-              </ul>
-              <span className="quest-map-panel__stamp" aria-hidden="true"><LocalText>MAIN QUEST</LocalText></span>
+            <AdventureAtlas key={currentPage + ":" + completedCount} page={currentPage} pageCount={pageCount}
+              lessons={visibleLessons.slice(pageStart, pageStart + 2)}
+              unlocked={index => isLessonUnlocked(pageStart + index)}
+              completed={lesson => Boolean(progressByLessonId.get(lesson.id))}
+              token={token} preview={showingPreview} mapDrag={mapDrag} movePage={moveMapPage} />
+            <div className="map-world-status" role="status" aria-live="polite">
+              <strong>✦ <LocalText>{mapName}</LocalText> · {sectionCompleted}/{Math.min(2, visibleLessons.length - pageStart)} <LocalText>beacons lit</LocalText></strong>
+              <span className="map-world-status__hint"><LocalText>{currentPage < unlockedPage ? "Drag left or use the arrow for the next region." : "Select a location to inspect it. Drag or use the arrows to preview other regions."}</LocalText></span>
             </div>
-            {visibleLessons.length > 2 && <details className="quest-continuation" open={nextLessonIndex >= 2 || undefined}>
-              <summary>More chapters <span>{visibleLessons.length - 2} lessons</span></summary>
-              <ul className="quest-map-panel__lessons">{renderMapLessons(visibleLessons.slice(2), 2)}</ul>
-            </details>}
+            {currentPage < pageCount - 1 && !showingPreview &&
+              visibleLessons.slice(pageStart, pageStart + 2).every((lesson) => progressByLessonId.get(lesson.id)) &&
+              <div className="map-page-complete" role="status">
+                <span>Section complete! The next map is ready.</span>
+                <button type="button" onClick={() => moveMapPage(1)}>Continue to next map →</button>
+              </div>}
+            {pageCount > 1 && <nav className="map-page-nav" aria-label="Main quest map sections">
+              <span aria-live="polite">Map section {currentPage + 1} / {pageCount} · Lessons {pageStart + 1}–{Math.min(pageStart + 2, visibleLessons.length)} of {visibleLessons.length}</span>
+            </nav>}
+            {currentPage < pageCount - 1 && currentPage >= unlockedPage && <p className="map-unlock-hint">Complete this section to unlock its lessons. Other regions can be previewed.</p>}
           </section>
 
+
+
+          <SideQuestRoutes catalog={catalog} />
+          <HomeDiscover />
           <ArcadeBanner />
-
-          <section className="side-quests" aria-labelledby="side-quests-title">
-            <div className="side-quests__heading">
-              <h2 id="side-quests-title"><span aria-hidden="true">✥</span> {t("Side Quests")}</h2>
-              <p><LocalText>Explore specialized crypto topics and plan your next learning route.</LocalText></p>
-              <span className="side-quests__stamp" aria-hidden="true"><LocalText>CHAPTER ROUTES</LocalText></span>
-            </div>
-            <div className="side-quests__grid">
-              {electiveRoutes.map((route) => (
-                <article className="side-quest" key={route.scene}>
-                  <div className={`side-quest__art side-quest__art--${route.scene}`} aria-hidden="true" />
-                  <div className="side-quest__copy">
-                    <h3><LocalText>{route.title}</LocalText></h3>
-                    <p><LocalText>{route.description}</LocalText></p>
-                    {(() => {
-                      const target = catalog.find((item) => item.path_key === route.scene);
-                      return target ? <Link to={`/lessons/${target.id}`}><LocalText>Open path →</LocalText></Link>
-                        : <span>🔒 {t("Coming soon")}</span>;
-                    })()}
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
           <WorldEntrance />
         </div>
 
         <aside className="quest-guide" aria-labelledby="home-guide-title">
-          <h2 id="home-guide-title">✦ {t("B’s Guide")}</h2>
-          <div className="quest-guide__scene">
-            <img src="/images/night-guide.png" alt="Mr. B sitting with his lantern" />
-          </div>
+            <span className="bq-ornate-frame" aria-hidden="true" />
+          <h2 id="home-guide-title">▤ {t("B’s Guide")}</h2>
+          <p className="quest-guide__subtitle"><LocalText>Tips from Your Journey Companion</LocalText></p>
           <div className="quest-guide__message">
             <strong>{nextLesson ? "You’re doing great!" : lessons.length ? "Quest complete!" : "Welcome, Explorer!"}</strong>
             <p>{nextLesson
               ? "Keep going! Every lesson brings you closer to mastering the blockchain basics."
               : lessons.length ? "Main Quest cleared. I expected nothing less. Mostly." : "Your learning adventure starts with the first lesson."}</p>
           </div>
+          <div className="quest-guide__scene">
+            <img src="/images/mr-b-whitehair-guide.png" alt="Mr. B sitting with his lantern" />
+          </div>
           <div className="quest-guide__progress">
             <strong>▥ {t("Course progress")}</strong>
             <span className="quest-map-panel__track"><span style={{ width: `${progressPercent}%` }} /></span>
             <p>{completedCount} of {lessons.length} lessons completed</p>
           </div>
-          <HomeLoadoutCard/>
+
           {nextLesson && <Link className="quest-guide__next" to={`/lessons/${nextLesson.id}`}><LocalText>Continue quest →</LocalText></Link>}
         </aside>
       </div>

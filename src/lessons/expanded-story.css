@@ -1,0 +1,19 @@
+.expanded-story { margin: 1rem 0; }
+.expanded-story__dialogue {
+  background: #102731;
+  color: #edf4f4;
+  border: 1px solid #486b72;
+  border-radius: 12px;
+  padding: 1rem;
+}
+.expanded-story__dialogue strong { color: #e5c581; margin-right: .4rem; }
+.expanded-story__speaker { display: flex; align-items: center; gap: .7rem; }
+.expanded-story__speaker .studio-portrait { width: 56px; flex: 0 0 56px; }
+.expanded-story__dialogue button {
+  background: #174b50;
+  color: #bffbf0;
+  border: 1px solid #4a9b94;
+  border-radius: 8px;
+  padding: .45rem .8rem;
+  cursor: pointer;
+}

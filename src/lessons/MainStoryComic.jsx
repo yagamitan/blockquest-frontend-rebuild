@@ -60,10 +60,14 @@ const dialogue = {
   ]
 };
 
-export const loadingArt = "/images/lessons/blockquest-loading-motion.gif";
-
 export function SceneLoading() {
-  return <div className="course-scene-loading"><img src={loadingArt} alt="Loading the next scene" /></div>;
+  return <div className="course-scene-loading bq-scene-transition" role="img" aria-label="Loading the next scene">
+    <div className="bq-scene-transition__poses" aria-hidden="true">
+      {[0, 1, 2, 3].map(i => <img key={i} src={`/images/mr-b-loading-${i}.png`} alt="" style={{ animationDelay: `${i * .9}s` }} />)}
+    </div>
+    <div className="bq-scene-transition__track" aria-hidden="true"><span /></div>
+    <strong aria-hidden="true">Loading<span className="bq-scene-transition__dots">.........</span></strong>
+  </div>;
 }
 
 export default function MainStoryComic({ order, section }) {

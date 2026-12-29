@@ -1,0 +1,17 @@
+.companion-note {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .85rem 1rem;
+  margin: 1rem 0;
+  border: 1px solid #466c76;
+  border-left: 3px solid #d5ad62;
+  border-radius: 10px;
+  background: linear-gradient(110deg, #102d36, #101f2b);
+  color: #e6edf0;
+}
+.companion-note__portrait { width: 70px; flex: 0 0 70px; }
+.companion-note small, .companion-note strong { display: block; }
+.companion-note small { color: #8bcfc7; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
+.companion-note strong { color: #f0d292; }
+.companion-note p { margin: .2rem 0 0; line-height: 1.45; font-size: .94rem; }

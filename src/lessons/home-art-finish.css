@@ -1,0 +1,88 @@
+.lesson-home .welcome-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(185px, 17vw, 275px);
+  border: 1px solid #b59757;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 40% 100%, #154554, #071d2b 62%);
+  box-shadow: inset 0 0 0 3px #142e38, 0 8px 24px #020e1780;
+}
+.lesson-home .welcome-banner::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0 0 0 auto;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 3 / 1;
+  max-width: 83%;
+  z-index: -1;
+  background: url("/images/blockquest-hero-art.png") right center / auto 100% no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #000 18%);
+}
+.lesson-home .welcome-banner__copy {
+  position: relative;
+  z-index: 1;
+  max-width: 48%;
+  padding-left: clamp(20px, 3vw, 55px);
+}
+.lesson-home .welcome-banner__copy h1 {
+  color: #ffe5ad;
+  font-size: clamp(2rem, 3.05vw, 3.65rem);
+  text-shadow: 0 2px 3px #001521, 0 0 22px #dbb35e35;
+}
+.lesson-home .welcome-banner__subtitle {
+  border: 0;
+  border-top: 1px solid #bd9856;
+  border-bottom: 1px solid #bd9856;
+  background: linear-gradient(90deg, transparent, #0a494b, transparent);
+  color: #f3d291;
+}
+.lesson-home .welcome-banner__character {
+  right: 22%;
+  width: clamp(130px, 14%, 215px);
+}
+.lesson-home .welcome-banner__dialogue {
+  border-radius: 24px 24px 8px 24px;
+  background: #0b3038ed;
+  border: 1px solid #d8b46c;
+}
+.lesson-home .quest-map-panel,
+.lesson-home .quest-guide,
+.lesson-home .side-quest {
+  border-color: #aa8c54;
+  box-shadow: inset 0 0 0 2px #263e40, 0 5px 16px #020c1680;
+}
+.lesson-home .quest-map-panel__header h2,
+.lesson-home .quest-guide h2,
+.lesson-home .side-quests__heading h2 {
+  letter-spacing: .015em;
+  text-shadow: 0 2px 2px #061922, 0 0 14px #ddab4a33;
+}
+.lesson-home .quest-guide {
+  background: linear-gradient(160deg, #183b40, #081e29 75%);
+}
+.lesson-home .quest-guide__scene {
+  background: radial-gradient(ellipse at 50% 75%, #236c69, #0b2734 70%);
+  border-radius: 10px;
+}
+.lesson-home .quest-guide__scene img {
+  left: 3%;
+  width: 94%;
+  filter: drop-shadow(0 3px 8px #00121c);
+}
+.lesson-home .side-quest {
+  background: linear-gradient(110deg, #153e43, #091f2a);
+  border-radius: 10px 3px 10px 3px;
+}
+@media (max-width: 900px) {
+  .lesson-home .welcome-banner__character { display: none; }
+  .lesson-home .welcome-banner__copy { max-width: 60%; }
+}
+@media (max-width: 600px) {
+  .lesson-home .welcome-banner { min-height: 165px; }
+  .lesson-home .welcome-banner::before { opacity: .45; max-width: 100%; }
+  .lesson-home .welcome-banner__copy { max-width: 85%; padding: 12px; }
+  .lesson-home .welcome-banner__copy h1 { font-size: 1.8rem; }
+}

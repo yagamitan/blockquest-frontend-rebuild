@@ -1,0 +1,128 @@
+.lesson-home .home-dashboard {
+  grid-template-columns: minmax(0, 1fr) clamp(210px, 20%, 300px);
+  align-items: stretch;
+  gap: 12px;
+}
+.lesson-home .home-dashboard__main { display: contents; }
+.lesson-home .quest-map-panel {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.lesson-home .quest-guide { grid-column: 2; grid-row: 1; position: relative; top: auto; }
+.lesson-home .side-quests { grid-column: 1 / -1; grid-row: 2; min-width: 0; }
+.lesson-home .home-dashboard__main > :not(.quest-map-panel):not(.side-quests) {
+  grid-column: 1 / -1;
+}
+.lesson-home .quest-map-panel__header {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  background: linear-gradient(180deg, #071c29ed, #071c2980 70%, transparent);
+  border: 0;
+  padding: 12px 16px 22px;
+  pointer-events: none;
+}
+.lesson-home .quest-map-panel__header h2 {
+  background: linear-gradient(150deg, #146a60, #0b383a);
+  border-color: #d6ae62;
+  color: #ffe5af;
+}
+.lesson-home .quest-map-panel__landscape--paged {
+  flex: 1;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(300px, 25vw, 405px);
+  padding: 76px 4% 28px;
+  background: #102d38;
+  justify-content: center;
+  transition: none;
+}
+.lesson-home .quest-map-panel__landscape--paged::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #08253685, #08253640 48%, #08253652),
+    url("/images/final-quest-map.png") center / cover no-repeat;
+  transform: scale(1.12) translateX(calc((50% - var(--map-position, 50%)) * .09));
+  transition: transform 900ms ease-in-out;
+}
+.lesson-home .quest-map-panel__landscape .quest-map-panel__featured {
+  max-width: 760px;
+  width: 88%;
+  gap: clamp(20px, 5vw, 85px);
+}
+.lesson-home .quest-map-panel__featured .map-lesson {
+  min-height: 0;
+  padding: 11px 13px;
+  gap: 8px;
+  background: linear-gradient(145deg, #103a40e8, #081f2be8);
+  border-radius: 12px;
+}
+.lesson-home .quest-map-panel__featured .map-lesson--open {
+  background: linear-gradient(145deg, #15534de8, #092c35eb);
+}
+.lesson-home .quest-map-panel__featured .map-lesson h3 {
+  font-size: clamp(1.05rem, 1.4vw, 1.4rem);
+  line-height: 1.15;
+}
+.lesson-home .quest-map-panel__featured .map-lesson p { font-size: .82rem; line-height: 1.35; }
+.lesson-home .quest-map-panel__featured .map-lesson__icon {
+  width: 34px;
+  height: 34px;
+  flex-basis: 34px;
+}
+.lesson-home .map-page-nav { padding: 5px 10px; gap: 12px; background: #09232c; }
+.lesson-home .map-page-nav button { width: 28px; height: 28px; font-size: 1rem; }
+.lesson-home .quest-guide {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: linear-gradient(180deg, #102f38, #081e29);
+}
+.lesson-home .quest-guide h2 {
+  background: linear-gradient(135deg, #5b462b, #253735);
+  border-color: #b99a57;
+  color: #ffe1a0;
+}
+.lesson-home .quest-guide__scene {
+  flex: none;
+  min-height: 120px;
+  height: clamp(125px, 11vw, 175px);
+  margin: 0;
+  border: 0;
+  background: url("/images/b-guide-observatory.png") center / cover;
+}
+.lesson-home .quest-guide__message, .lesson-home .quest-guide__progress {
+  margin: 0;
+  padding: 9px;
+}
+.lesson-home .side-quests__grid { gap: 10px; }
+.lesson-home .side-quest { min-height: 112px; }
+.lesson-home .side-quest__art { width: 49%; mask-image: linear-gradient(90deg, #000 52%, transparent 100%); }
+.lesson-home .side-quest__copy {
+  margin-left: 42%;
+  padding-left: 8px;
+  background: linear-gradient(90deg, #0b2a3300, #0b2a33e8 16%, #0b2a33 65%);
+}
+.lesson-home .side-quest__copy h3 { line-height: 1.15; }
+@media (max-width: 900px) {
+  .lesson-home .home-dashboard { grid-template-columns: minmax(0, 1fr); }
+  .lesson-home .quest-map-panel, .lesson-home .quest-guide,
+  .lesson-home .side-quests { grid-column: 1; grid-row: auto; }
+  .lesson-home .quest-guide { order: 2; }
+  .lesson-home .side-quests { order: 1; }
+}
+@media (max-width: 600px) {
+  .lesson-home .quest-map-panel__header { position: relative; background: #102e38; padding: 8px; }
+  .lesson-home .quest-map-panel__landscape--paged { padding: 20px 10px; }
+  .lesson-home .quest-map-panel__landscape .quest-map-panel__featured { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lesson-home .quest-map-panel__landscape--paged::before { transition: none; }
+}

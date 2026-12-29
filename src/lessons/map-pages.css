@@ -1,0 +1,57 @@
+
+.lesson-home .quest-map-panel__landscape--paged {
+  background-size: auto 115%;
+  background-position: var(--map-position, center) center;
+  transition: background-position 900ms ease-in-out;
+}
+.map-page-lessons { animation: map-page-arrive 700ms ease both; }
+@keyframes map-page-arrive {
+  from { opacity: 0; translate: 20px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+.map-page-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  color: #f5dba4;
+  background: #09232c;
+  border-top: 1px solid #806b43;
+  font-size: .9rem;
+  text-align: center;
+}
+.map-page-nav button {
+  border: 1px solid #c7a562;
+  border-radius: 50%;
+  background: #123e42;
+  color: #ffe6ac;
+  width: 36px;
+  height: 36px;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+.map-page-nav button:disabled { opacity: .35; cursor: default; }
+.map-page-nav button:focus-visible { outline: 2px solid #71ead6; outline-offset: 3px; }
+.map-page-complete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  background: #123e42;
+  color: #ffe6ac;
+}
+.map-page-complete button {
+  border: 1px solid #c7a562;
+  border-radius: 8px;
+  background: #17635a;
+  color: #fff0c8;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lesson-home .quest-map-panel__landscape--paged { transition: none; }
+  .map-page-lessons { animation: none; }
+}

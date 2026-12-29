@@ -25,3 +25,20 @@ createRoot(document.getElementById("root")).render(
   </AuthProvider>
   </LanguageProvider>,
 );
+
+import "./lessons/map-pages.css";
+
+import "./lessons/home-reference.css";
+
+import "./lessons/map-scene-layout.css";
+import "./lessons/home-art-finish.css";
+
+import "./lessons/reference-finish.css";
+
+import "./lessons/world-polish.css";
+
+import "./lessons/royal-map.css";
+
+import "./lessons/unified-theme.css";
+
+import "./lessons/chrome-routes.css";

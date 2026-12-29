@@ -1,0 +1,65 @@
+.app-shell.app-shell--inner {
+  color: #e5efeb;
+  background: #091c28;
+  --inner-gold: #ead09a;
+}
+.app-shell.app-shell--inner .main-column,
+.app-shell.app-shell--inner .page-content {
+  color: #e5efeb;
+  background: radial-gradient(ellipse at 90% 0%, #183e49, #0b2330 42%, #091c28 82%);
+}
+.app-shell.app-shell--inner .sidebar,
+.app-shell.app-shell--inner #navbar,
+.app-shell.app-shell--inner .site-footer {
+  color: #e5efeb;
+  background-color: #0b222e;
+  border-color: #405762;
+}
+.app-shell.app-shell--inner .nav-link { color: #d9e6df; }
+.app-shell.app-shell--inner .nav-link:hover,
+.app-shell.app-shell--inner .nav-link.selected { color: #a0f3da; background: #174a49; }
+.app-shell.app-shell--inner .nav-group-label { color: #d5b77d; }
+.app-shell--inner .academy-hall { background: transparent; padding: 0; }
+.app-shell--inner .academy-hero {
+  border-color: #ae925a;
+  background-image: linear-gradient(90deg, #071d29f5, #0b293ba8 55%, #14364b33), url('/images/b-guide-observatory.png');
+}
+.app-shell--inner :is(.feature-page, .player-page, .lesson-detail-page) { color: #e5efeb; }
+.app-shell--inner :is(.feature-page, .player-page, .lesson-detail-page) :is(h1, h2, h3) { color: var(--inner-gold); }
+.app-shell--inner :is(.feature-page, .player-page, .lesson-detail-page) :is(.feature-card, .lesson-content section) {
+  background: linear-gradient(135deg, #143742, #0b2531);
+  color: #e5efeb;
+  border-color: #46616a;
+}
+.app-shell--inner .lesson-content section p { color: #d1e0db; }
+.home-discover {
+  margin-top: 18px; padding: 18px;
+  color: #dcebe5; background: linear-gradient(125deg, #133842, #0b2430);
+  border: 1px solid #8b7448; border-radius: 5px 18px 5px 18px;
+}
+.home-discover header, .home-discover__team { display: flex; align-items: center; gap: 12px; }
+.home-discover header { justify-content: space-between; flex-wrap: wrap; }
+.home-discover h2, .home-discover strong { color: #f2d69e; }
+.home-discover h2 { margin: 3px 0 10px; font: 700 1.65rem Georgia, serif; }
+.home-discover small { color: #a7d5c9; font-size: .75rem; }
+.home-discover a { color: #9cebd5; text-decoration: none; }
+.home-discover a:hover { color: #fff0bd; }
+.home-discover__stories { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 9px; }
+.home-discover__stories a, .home-discover__team {
+  padding: 12px; border: 1px solid #45616a; background: #102c36;
+  border-radius: 4px 12px 4px 12px;
+}
+.home-discover__stories a { display: grid; gap: 5px; }
+.home-discover__stories a span { justify-self: end; }
+.home-discover__team { margin-top: 12px; }
+.home-discover__team > span { color: #e9c580; font-size: 1.7rem; }
+.home-discover__team div { flex: 1; display: grid; }
+.lesson-home .side-quest__art--web3 { background-image: url("/images/night-ethereum.png"); }
+.lesson-home .side-quest__art--nft { background-image: url("/images/night-defi.png"); }
+.lesson-home .side-quest__art--nodes { background-image: url("/images/night-networks.png"); }
+.home-discover__stories a { overflow: hidden; position: relative; }
+.home-discover__stories a img { width: 100%; height: 85px; object-fit: cover; border-radius: 3px 8px 3px 8px; }
+.sidebar .primary-nav { scrollbar-width: thin; scrollbar-color: #8f794c #0b222e; }
+.sidebar .primary-nav::-webkit-scrollbar { width: 5px; }
+.sidebar .primary-nav::-webkit-scrollbar-thumb { background: #8f794c; border-radius: 8px; }
+.sidebar .primary-nav::-webkit-scrollbar-track { background: #0b222e; }

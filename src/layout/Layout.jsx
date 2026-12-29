@@ -37,13 +37,16 @@ function NavIcon({ name }) {
 
 export default function Layout() {
   const { t } = useLanguage();
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const { token } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => { setMenuOpen(false); }, [pathname]);
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth" });
+    else window.scrollTo(0, 0);
+  }, [pathname, hash]);
   return (
-    <div className="app-shell">
+    <div className={pathname === "/" ? "app-shell" : "app-shell app-shell--inner"}>
       <aside className="sidebar">
         <NavLink className="sidebar-brand" to="/">
           <img className="brand-logo" src="/images/blockquest-logo.gif" alt="" />
@@ -59,20 +62,16 @@ export default function Layout() {
         <button className="mobile-menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen(!menuOpen)}>{t("Menu")} <span aria-hidden="true">{menuOpen ? "−" : "+"}</span></button>
         <nav id="primary-navigation" className={`primary-nav ${menuOpen ? "primary-nav--open" : ""}`} aria-label="Main navigation">
           {[
-            { label: "Learning", items: ["Learn", "Quests", "Challenges", "Practice"] },
-            { label: "Play & Progress", items: ["World", "Arena", "Academy", "Arcade", "Shop", "Leaderboard", "Profile", "Membership"] },
-            { label: "BlockQuest", items: ["News", "About", "Contact"] },
-          ].map((group) => (
-            <div className="nav-group" key={group.label}>
-              <span className="nav-group-label">{t(group.label)}</span>
-              {group.items.map((name) => (
-                <NavLink key={name} to={name === "Learn" ? "/" : `/${name.toLowerCase()}`} end={name === "Learn"}
-                  className={({ isActive }) => `nav-link ${isActive ? "selected" : ""}`}>
-                  <NavIcon name={name} /><span>{t(name)}</span>
-                </NavLink>
-              ))}
-            </div>
-          ))}
+            { label: "Learning", items: [["Home", "/", "Learn"], ["Quest Map", "/quests", "Quests"], ["Lessons", "/#main-quest-title", "Learn"], ["Side Quests", "/#side-quests-title", "Challenges"], ["Practice", "/practice", "Practice"], ["Challenges", "/challenges", "Challenges"]] },
+            { label: "World & Rewards", items: [["World", "/world", "World"], ["Arcade", "/arcade", "Arcade"], ["Shop", "/shop", "Shop"], ["Leaderboard", "/leaderboard", "Leaderboard"], ["Profile", "/profile", "Profile"], ["Membership", "/membership", "Membership"]] },
+            { label: "Community", items: [["Academy", "/academy", "Academy"], ["News", "/news", "News"], ["About", "/about", "About"], ["Contact", "/contact", "Contact"]] }
+          ].map(group => <div className="nav-group" key={group.label}>
+            <span className="nav-group-label">{t(group.label)}</span>
+            {group.items.map(([label, href, icon]) => <NavLink key={label} to={href}
+              className={() => "nav-link " + ((href.includes("#") ? pathname === "/" && hash === href.slice(1) : pathname === href && (href !== "/" || !hash)) ? "selected" : "")}>
+              <NavIcon name={icon} /><span>{t(label)}</span>
+            </NavLink>)}
+          </div>)}
         </nav>
         <div className="sidebar-landmark" aria-hidden="true" />
         <div className="sidebar-note">
@@ -82,7 +81,7 @@ export default function Layout() {
       </aside>
       <div className="main-column">
         <Navbar />
-        <main className="page-content">{!token && !["/login", "/register", "/auth/callback"].includes(pathname) && <GuestNotice />}<Outlet /></main>
+        <main className="page-content">{!token && !["/", "/login", "/register", "/auth/callback"].includes(pathname) && <GuestNotice />}<Outlet /></main>
         <footer className="site-footer"><span>© {new Date().getFullYear()} JianZhuo Tan. All rights reserved.</span>
           <NavLink to="/about">About</NavLink><NavLink to="/contact">Contact</NavLink></footer>
       </div>

@@ -1,7 +1,10 @@
 import { useTranslatedLesson, useLanguage } from "../language/language-hooks";
 import FounderCameo from "../players/FounderCameo";
 import StoryComic from "./StoryComic";
+import ExpandedMainStory from "./ExpandedMainStory";
+import CompanionNotes from "./CompanionNotes";
 import MainStoryComic, { SceneLoading } from "./MainStoryComic";
+import FieldInsight from "./FieldInsight";
 import ConceptLab from "./ConceptLab";
 import QuestDiagram from "./QuestDiagram";
 import "./quest-diagram.css";
@@ -100,13 +103,6 @@ const lessonComics = {
       alt: "A dramatic manga-style teaser points the team toward the next quest: how a blockchain works.",
     },
   ],
-};
-
-const loadingGifs = {
-  0: "/images/lessons/blockquest-loading-motion.gif",
-  1: "/images/lessons/blockquest-loading-page-2.gif",
-  3: "/images/lessons/blockquest-loading-page-4.gif",
-  5: "/images/lessons/blockquest-loading-page-6.gif",
 };
 
 const keyTermsByLesson = {
@@ -358,6 +354,7 @@ export default function LessonDetail() {
               : null;
   const showComic = Boolean(comicScenes) && lesson.lesson_order === 1;
   const showMainStory = [2, 15, 16, 17, 18, 19].includes(lesson.lesson_order);
+  const showExpandedStory = lesson.path_key === "main" && [30, 31, 32, 33].includes(lesson.lesson_order);
   const hasStoryComic = lesson.path_key !== "main";
   const endingScene = isLastSection && lesson.id === 1 ? lessonComics[7][2] : null;
   const comicScenesToShow = endingScene
@@ -395,17 +392,19 @@ export default function LessonDetail() {
       />
       <div
         className={
-          (showComic || hasStoryComic || showMainStory)
+          (showComic || hasStoryComic || showMainStory || showExpandedStory)
             ? `lesson-comic-layout${endingScene ? " lesson-comic-layout--ending" : ""}`
             : undefined
         }
       >
         <div className="lesson-content">
           {renderLessonContent(lessonSections[sectionIndex], sectionIndex, lessonSections.length, t("FIELD BRIEFING"))}
-          {lesson.lesson_order !== 1 && <ConceptLab key={lesson.id + "-" + sectionIndex} path={lesson.path_key} order={lesson.lesson_order} section={sectionIndex} />}
+          <FieldInsight order={lesson.lesson_order} section={sectionIndex} last={isLastSection} />
+          {lesson.lesson_order !== 1 && !showExpandedStory && <ConceptLab key={lesson.id + "-" + sectionIndex} path={lesson.path_key} order={lesson.lesson_order} section={sectionIndex} />}
           {lesson.lesson_order === 2 && <BlockchainDiagram section={sectionIndex} />}
           {lesson.path_key !== "main" && <QuestDiagram path={lesson.path_key} lessonOrder={lesson.lesson_order} section={sectionIndex} />}
           {sectionIndex === 0 && lesson.lesson_order === 1 && <FounderCameo path={lesson.path_key} />}
+          <CompanionNotes order={lesson.lesson_order} path={lesson.path_key} section={sectionIndex} />
           {pageKeyTerms.length > 0 && (
             <aside className="lesson-key-terms" aria-label="Key terms for this page">
               <p className="lesson-key-terms__title">{translateLabel("KEY TERMS")}</p>
@@ -442,8 +441,9 @@ export default function LessonDetail() {
         </div>
         <div className="lesson-scene-sequence">
           {hasStoryComic && !showMainStory && <StoryComic path={lesson.path_key} lessonOrder={lesson.lesson_order} section={sectionIndex} />}
+          {showExpandedStory && <ExpandedMainStory key={sectionIndex} order={lesson.lesson_order} section={sectionIndex} />}
           {showMainStory && <MainStoryComic order={lesson.lesson_order} section={sectionIndex} />}
-          {(hasStoryComic || showMainStory) && !isLastSection && <SceneLoading />}
+          {(hasStoryComic || showMainStory || showExpandedStory) && !isLastSection && <SceneLoading />}
           {showComic && (
             <aside className="lesson-comic" aria-label="Connected comic scenes">
               {comicScenesToShow.map((scene, index) => (
@@ -451,11 +451,7 @@ export default function LessonDetail() {
                   <img src={scene.src} alt={scene.alt} />
                   {lesson.id === 1 && sectionIndex < 7 && index === 0 && (
                     <div className="lesson-comic-interstitial">
-                      <img
-                        className="lesson-comic-interstitial-image"
-                        src={loadingGifs[sectionIndex % 2 === 0 ? 0 : sectionIndex]}
-                        alt="Loading the next lesson scene."
-                      />
+                      <SceneLoading />
                     </div>
                   )}
                 </Fragment>
