@@ -8,13 +8,24 @@ export function AuthProvider({ children }) {
   const [token, setToken] = useState(sessionStorage.getItem("token"));
 
   const [isAdmin, setIsAdmin] = useState(false);
+  const [sessionExpired, setSessionExpired] = useState(false);
   useEffect(() => {
     setIsAdmin(false);
     if (!token) return;
     const controller = new AbortController();
     fetch(API + "/users/me", { headers: { Authorization: "Bearer " + token }, signal: controller.signal })
-      .then((response) => response.ok ? response.json() : null)
-      .then((user) => setIsAdmin(Boolean(user?.is_admin)))
+      .then(async (response) => {
+        if (controller.signal.aborted) return;
+        if (response.status === 401) {
+          setSessionExpired(true);
+          setToken(null);
+          return;
+        }
+        if (response.ok) {
+          const user = await response.json();
+          if (!controller.signal.aborted) setIsAdmin(Boolean(user?.is_admin));
+        }
+      })
       .catch(() => {});
     return () => controller.abort();
   }, [token]);
@@ -34,6 +45,7 @@ export function AuthProvider({ children }) {
     });
     const result = await response.text();
     if (!response.ok) throw Error(result);
+    setSessionExpired(false);
     setToken(result);
   };
 
@@ -45,6 +57,7 @@ export function AuthProvider({ children }) {
     });
     const result = await response.text();
     if (!response.ok) throw Error(result);
+    setSessionExpired(false);
     setToken(result);
   };
 
@@ -56,6 +69,7 @@ export function AuthProvider({ children }) {
     });
     const result = await response.text();
     if (!response.ok) throw Error(result);
+    setSessionExpired(false);
     setToken(result);
   }, []);
 
@@ -64,6 +78,6 @@ export function AuthProvider({ children }) {
     sessionStorage.removeItem("token");
   }, []);
 
-  const value = { token, isAdmin, register, login, logout, exchangeCode };
+  const value = { token, isAdmin, sessionExpired, register, login, logout, exchangeCode };
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

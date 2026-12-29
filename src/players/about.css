@@ -85,3 +85,12 @@
   .about-founder .founder-bio > :nth-child(-n+3) { grid-column: 2; margin: 0; }
   .about-founder .founder-bio > p:nth-child(n+4) { grid-column: 1 / -1; margin: 6px 0 0; }
 }
+
+.about-page .team-card { align-items: center; min-width: 0; }
+.about-page .team-card img.team-art { width: 96px; height: 96px; flex: 0 0 96px; object-fit: contain; }
+.about-page .team-card-copy { overflow-wrap: anywhere; }
+.about-page .team-department a { color: #9ce6d5; }
+@media (max-width: 560px) {
+  .about-page .team-card { gap: 10px; padding: 10px; }
+  .about-page .team-card img.team-art, .about-page .team-art { width: 70px; height: 70px; flex-basis: 70px; }
+}

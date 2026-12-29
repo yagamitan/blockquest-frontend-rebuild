@@ -1,8 +1,10 @@
 import { useLanguage } from "../language/language-hooks";
 import "./navigation-groups.css";
+import "./nav-polish.css";
+import RouteErrorBoundary from "./RouteErrorBoundary";
 import "../players/about.css";
-import { NavLink, Outlet, useLocation } from "react-router";
-import { useEffect, useState } from "react";
+import { Link, NavLink, Outlet, useLocation } from "react-router";
+import { Suspense, useEffect, useState } from "react";
 import { useAuth } from "../auth/auth-context";
 import GuestNotice from "./GuestNotice";
 import Navbar from "./Navbar";
@@ -38,13 +40,26 @@ function NavIcon({ name }) {
 export default function Layout() {
   const { t } = useLanguage();
   const { pathname, hash } = useLocation();
-  const { token } = useAuth();
+  const { token, sessionExpired } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
-  useEffect(() => { setMenuOpen(false); }, [pathname]);
+  useEffect(() => { setMenuOpen(false); }, [pathname, hash]);
   useEffect(() => {
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth" });
-    else window.scrollTo(0, 0);
+    if (!hash) { window.scrollTo(0, 0); return; }
+    const scroll = () => {
+      const target = document.getElementById(hash.slice(1));
+      if (!target) return false;
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      return true;
+    };
+    if (scroll()) return;
+    const observer = new MutationObserver(() => { if (scroll()) observer.disconnect(); });
+    observer.observe(document.body, { childList: true, subtree: true });
+    const timeout = window.setTimeout(() => observer.disconnect(), 5000);
+    return () => { observer.disconnect(); window.clearTimeout(timeout); };
   }, [pathname, hash]);
+  const selected = href => href.includes("#")
+    ? pathname === "/" && hash === href.slice(1)
+    : pathname === href && (href !== "/" || !hash);
   return (
     <div className={pathname === "/" ? "app-shell" : "app-shell app-shell--inner"}>
       <aside className="sidebar">
@@ -67,10 +82,10 @@ export default function Layout() {
             { label: "Community", items: [["Academy", "/academy", "Academy"], ["News", "/news", "News"], ["About", "/about", "About"], ["Contact", "/contact", "Contact"]] }
           ].map(group => <div className="nav-group" key={group.label}>
             <span className="nav-group-label">{t(group.label)}</span>
-            {group.items.map(([label, href, icon]) => <NavLink key={label} to={href}
-              className={() => "nav-link " + ((href.includes("#") ? pathname === "/" && hash === href.slice(1) : pathname === href && (href !== "/" || !hash)) ? "selected" : "")}>
+            {group.items.map(([label, href, icon]) => <Link key={label} to={href} aria-current={selected(href) ? "page" : undefined} onClick={() => setMenuOpen(false)}
+              className={"nav-link " + (selected(href) ? "selected" : "")}>
               <NavIcon name={icon} /><span>{t(label)}</span>
-            </NavLink>)}
+            </Link>)}
           </div>)}
         </nav>
         <div className="sidebar-landmark" aria-hidden="true" />
@@ -81,7 +96,8 @@ export default function Layout() {
       </aside>
       <div className="main-column">
         <Navbar />
-        <main className="page-content">{!token && !["/", "/login", "/register", "/auth/callback"].includes(pathname) && <GuestNotice />}<Outlet /></main>
+        <main className="page-content">
+          {sessionExpired && !token && <p className="guest-notice" role="status">{t("Your session expired. Please log in again.")} <Link to="/login">{t("Log in")}</Link></p>}{!token && !["/", "/login", "/register", "/auth/callback"].includes(pathname) && <GuestNotice />}<RouteErrorBoundary key={pathname}><Suspense fallback={<p role="status">Loading page…</p>}><Outlet /></Suspense></RouteErrorBoundary></main>
         <footer className="site-footer"><span>© {new Date().getFullYear()} JianZhuo Tan. All rights reserved.</span>
           <NavLink to="/about">About</NavLink><NavLink to="/contact">Contact</NavLink></footer>
       </div>

@@ -1,0 +1,17 @@
+export const teamLabels = {
+  "Your session expired. Please log in again.": ["登录已过期，请重新登录。","登入已過期，請重新登入。","Tu sesión ha caducado. Inicia sesión de nuevo.","セッションが期限切れです。再度ログインしてください。","세션이 만료되었습니다. 다시 로그인하세요.","Deine Sitzung ist abgelaufen. Bitte erneut anmelden.","Votre session a expiré. Veuillez vous reconnecter."],
+  "This page could not be opened": ["无法打开此页面","無法開啟此頁面","No se pudo abrir esta página","ページを開けませんでした","페이지를 열 수 없습니다","Diese Seite konnte nicht geöffnet werden","Impossible d’ouvrir cette page"],
+  "Try refreshing the page or return to the learning map.": ["请刷新页面或返回学习地图。","請重新整理頁面或返回學習地圖。","Actualiza la página o vuelve al mapa de aprendizaje.","再読み込みするか学習マップに戻ってください。","새로고침하거나 학습 지도로 돌아가세요.","Aktualisiere die Seite oder kehre zur Lernkarte zurück.","Actualisez la page ou revenez à la carte d’apprentissage."],
+  "Refresh page": ["刷新页面","重新整理頁面","Actualizar página","ページを更新","페이지 새로고침","Seite aktualisieren","Actualiser la page"],
+  "World Residents": ["世界居民","世界居民","Habitantes del mundo","世界の住人","세계 주민","Weltbewohner","Habitants du monde"],
+  "Characters who appear in the world hall and story quests.": ["在世界大厅和剧情任务中登场的角色。","在世界大廳和劇情任務中登場的角色。","Personajes del salón mundial y las misiones de historia.","ワールドホールや物語クエストに登場するキャラクター。","월드 홀과 스토리 퀘스트에 등장하는 캐릭터입니다.","Figuren aus der Welthalle und den Story-Quests.","Personnages du hall du monde et des quêtes narratives."],
+  "Captain Mira": ["米拉船长","米拉船長","Capitana Mira","ミラ船長","미라 선장","Kapitänin Mira","Capitaine Mira"],
+  "Rook": ["鲁克","魯克","Rook","ルーク","룩","Rook","Rook"],
+  "Archivist Vale": ["档案员维尔","檔案員維爾","Archivista Vale","記録官ヴェイル","기록관 베일","Archivar Vale","Archiviste Vale"],
+  "Cartographer": ["地图绘制师","地圖繪製師","Cartógrafa","地図製作者","지도 제작자","Kartografin","Cartographe"],
+  "Field mechanic": ["外勤机械师","外勤機械師","Mecánico de campo","野外整備士","현장 정비사","Feldmechaniker","Mécanicien de terrain"],
+  "Story keeper": ["故事档案守护者","故事檔案守護者","Guardián de historias","物語の記録官","이야기 기록관","Hüter der Geschichten","Gardien des récits"],
+  "Captain Mira charts safe routes through the world and helps explorers plan their expeditions.": ["米拉船长绘制安全路线，协助探索者规划远征。","米拉船長繪製安全路線，協助探索者規劃遠征。","La capitana Mira traza rutas seguras y ayuda a planificar expediciones.","ミラ船長は安全な経路を描き、遠征の計画を助けます。","미라 선장은 안전한 경로를 그리고 원정을 돕습니다.","Kapitänin Mira zeichnet sichere Routen und hilft bei der Expeditionsplanung.","La capitaine Mira trace les routes sûres et aide à préparer les expéditions."],
+  "Rook maintains field equipment and explains how to prepare a loadout before a trial.": ["鲁克维护外勤装备，讲解挑战前如何准备装备。","魯克維護外勤裝備，講解挑戰前如何準備裝備。","Rook mantiene el equipo y explica cómo prepararlo antes de una prueba.","ルークは装備を整備し、試練前の準備を教えます。","룩은 장비를 정비하고 시험 전 준비 방법을 알려 줍니다.","Rook wartet Ausrüstung und erklärt die Vorbereitung auf Prüfungen.","Rook entretient l’équipement et explique comment se préparer aux épreuves."],
+  "Vale preserves the academy's records and introduces story quests in the world hall.": ["维尔守护学院档案，在世界大厅介绍剧情任务。","維爾守護學院檔案，在世界大廳介紹劇情任務。","Vale conserva los archivos y presenta misiones narrativas en el salón mundial.","ヴェイルは記録を守り、ワールドホールで物語クエストを紹介します。","베일은 기록을 보존하고 월드 홀에서 이야기 퀘스트를 소개합니다.","Vale bewahrt die Archive und stellt Story-Quests in der Welthalle vor.","Vale conserve les archives et présente les quêtes narratives dans le hall du monde."],
+};

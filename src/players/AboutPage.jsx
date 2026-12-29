@@ -2,6 +2,7 @@ import { LocalText } from "../language/LanguageContext";
 import StudioPortrait from "./StudioPortrait";
 import { Link } from "react-router";
 import "./about.css";
+import { worldResidents } from "./world-residents";
 
 const departments = [
   {
@@ -56,11 +57,12 @@ const departments = [
 
 function CharacterCard({ member }) {
   return <article className="team-card">
-    <StudioPortrait name={member.name} className="team-art" />
+    {member.image ? <img className="team-art" src={member.image} alt="" loading="lazy" />
+      : <StudioPortrait name={member.name} className="team-art" />}
     <div className="team-card-copy">
-      <small>{member.role}</small>
-      <h3>{member.name}</h3>
-      <p>{member.bio}</p>
+      <small><LocalText>{member.role}</LocalText></small>
+      <h3><LocalText>{member.name}</LocalText></h3>
+      <p><LocalText>{member.bio}</LocalText></p>
     </div>
   </article>;
 }
@@ -82,11 +84,20 @@ export default function AboutPage() {
       </div>
     </section>
     {departments.map(department => <section className="team-department" key={department.title}>
-      <header><h2>{department.title}</h2><p>{department.description}</p></header>
+      <header><h2><LocalText>{department.title}</LocalText></h2><p><LocalText>{department.description}</LocalText></p></header>
       <div className="about-cast">
         {department.members.map(member => <CharacterCard key={member.name} member={member} />)}
       </div>
     </section>)}
+    <section className="team-department">
+      <header><h2><LocalText>World Residents</LocalText></h2>
+        <p><LocalText>Characters who appear in the world hall and story quests.</LocalText></p></header>
+      <div className="about-cast">
+        {worldResidents.filter(resident => ["Captain Mira", "Rook", "Archivist Vale"].includes(resident.name))
+          .map(resident => <CharacterCard key={resident.name} member={{...resident, image: resident.art, bio: resident.bio}} />)}
+      </div>
+      <p><Link to="/world"><LocalText>Visit the World Hall →</LocalText></Link></p>
+    </section>
     <p className="team-disclaimer"><LocalText>Story companions are fictional learning guides. More characters may join as the story grows.</LocalText></p>
     <p><Link to="/contact"><LocalText>Contact the team →</LocalText></Link></p>
   </section>;
