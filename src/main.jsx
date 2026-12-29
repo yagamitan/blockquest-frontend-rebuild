@@ -42,3 +42,5 @@ import "./lessons/royal-map.css";
 import "./lessons/unified-theme.css";
 
 import "./lessons/chrome-routes.css";
+
+import "./lessons/home-refinement.css";
