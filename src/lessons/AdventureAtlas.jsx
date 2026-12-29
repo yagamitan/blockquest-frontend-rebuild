@@ -26,6 +26,7 @@ const regions = [
     route: "M360 270 Q430 238 500 233 Q580 245 660 263",
     sites: [
       { x: 500, y: 233, name: "Supply Observatory", kind: "observatory", decor: "portal", offset: 82, effect: "The observatory opens and its star rings begin to turn." },
+      { x: 660, y: 263, name: "Astral Crossing", kind: "gate", decor: "crystals", offset: 75, effect: "The crossing opens and lights the route beyond the observatory." },
     ],
   },
 ];
@@ -137,7 +138,7 @@ export default function AdventureAtlas({ page, pageCount, lessons, unlocked, com
       <p className="atlas-detail__instruction"><LocalText>Choose a lesson location</LocalText></p>
       <div className="atlas-detail__places" aria-label="Adventure locations">
         {lessons.map((item, i) => <button key={item.id ?? i} type="button" aria-pressed={index === i} onClick={() => setSelected(i)}>
-          <span>{completed(item) ? "✓" : i + 1}</span> <LocalText>{region.sites[i].name}</LocalText>
+          <span>{completed(item) ? "✓" : i + 1}</span> <LocalText>{(region.sites[i] || region.sites[0]).name}</LocalText>
         </button>)}
       </div>
       <div className="atlas-detail__body">
